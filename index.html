@@ -16,14 +16,12 @@
             --deep-red: #D32F2F;
             --dark-red: #B71C1C;
             --accent-blue: #0D47A1;
+            --surface: #FFFFFF;
+            --surface-soft: #FAFAFA;
+            --border-soft: #EAEAEA;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 
         body {
             background: linear-gradient(135deg, var(--primary-gold) 0%, var(--dark-gold) 100%);
@@ -31,265 +29,110 @@
             color: #222;
             display: flex;
             flex-direction: column;
+            position: relative;
         }
 
-        /* EN-TÊTE */
+        /* FILIGRANE "GRAVÉ SUR PAPIER" — 0 RECHARGEMENT VISUEL, FUSION DOUCE */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: url('https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png') center / min(62vw, 390px) no-repeat;
+            opacity: 0.08;
+            filter: grayscale(100%) contrast(1.15) brightness(0.92);
+            mix-blend-mode: multiply;
+            pointer-events: none;
+            z-index: 0;
+            transform: translateZ(0);
+            will-change: transform;
+        }
+
+        header, .container, footer { position: relative; z-index: 1; }
+
         header {
-            background: #ffffff;
-            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 14px 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 15px;
+            gap: 14px;
             border-bottom: 4px solid var(--deep-red);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.14);
             position: sticky;
             top: 0;
             z-index: 1000;
         }
 
-        .header-top {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            width: 100%;
-        }
+        .header-top { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; }
+        .header-logo { width: 62px; height: 62px; border-radius: 50%; border: 3px solid var(--primary-gold); object-fit: cover; object-position: top; flex-shrink: 0; }
+        .brand-text { display: flex; flex-direction: column; text-align: center; }
+        .header-title { font-size: 1.8rem; font-weight: 900; color: var(--deep-red); text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; }
+        .header-subtitle { font-size: 11px; color: var(--accent-blue); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; margin-top: 4px; }
 
-        .header-logo {
-            width: 75px;
-            height: 75px;
-            border-radius: 50%;
-            border: 3px solid var(--primary-gold);
-            object-fit: cover;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            flex-shrink: 0;
-        }
-
-        .brand-text {
-            display: flex;
-            flex-direction: column;
-            text-align: center;
-        }
-
-        .header-title {
-            font-size: 2rem;
-            font-weight: 900;
-            color: var(--deep-red);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            line-height: 1.1;
-        }
-
-        .header-subtitle {
-            font-size: 11px;
-            color: var(--accent-blue);
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            margin-top: 4px;
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            width: 100%;
-            max-width: 450px;
-        }
-
+        .nav-actions { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 460px; }
         .nav-btn {
-            flex: 1;
-            background: linear-gradient(135deg, var(--deep-red), var(--dark-red));
-            color: white;
-            padding: 10px 14px;
-            border-radius: 25px;
-            font-weight: 700;
-            text-decoration: none;
-            font-size: 14px;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            white-space: nowrap;
+            flex: 1; background: linear-gradient(135deg, var(--deep-red), var(--dark-red)); color: #fff;
+            padding: 10px 14px; border-radius: 999px; font-weight: 700; text-decoration: none;
+            font-size: 14px; border: none; cursor: pointer; display: inline-flex;
+            align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
         }
-
-        .nav-btn-blue {
-            background: linear-gradient(135deg, var(--accent-blue), #1565C0);
-        }
+        .nav-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+        .nav-btn-blue { background: linear-gradient(135deg, var(--accent-blue), #1565C0); }
 
         @media (min-width: 768px) {
-            header {
-                flex-direction: row;
-                justify-content: space-between;
-                padding: 15px 35px;
-            }
+            header { flex-direction: row; justify-content: space-between; padding: 14px 35px; }
             .header-top { width: auto; justify-content: flex-start; }
             .brand-text { text-align: left; }
             .nav-actions { width: auto; }
             .nav-btn { flex: initial; padding: 10px 20px; }
         }
 
-        .container {
-            max-width: 1400px;
-            margin: 25px auto;
-            padding: 0 15px;
-            flex: 1;
-            width: 100%;
-        }
-
+        .container { max-width: 1400px; margin: 24px auto; padding: 0 16px; flex: 1; width: 100%; }
         .hero-banner {
-            background: #ffffff;
-            border-radius: 16px;
-            padding: 25px 15px;
-            text-align: center;
-            border: 2px solid var(--primary-gold);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.96); border-radius: 16px; padding: 22px 18px;
+            text-align: center; border: 2px solid var(--primary-gold); margin-bottom: 18px;
         }
+        .hero-banner h1 { color: var(--deep-red); font-size: 1.7rem; margin-bottom: 8px; }
+        .hero-banner p { color: var(--accent-blue); font-size: 0.95rem; font-weight: 600; }
 
-        .hero-banner h1 {
-            color: var(--deep-red);
-            font-size: 1.8rem;
-            margin-bottom: 10px;
-        }
-
-        .hero-banner p {
-            color: var(--accent-blue);
-            font-size: 0.95rem;
-            font-weight: 600;
-        }
-
-        /* FILTRES DE RECHERCHE */
         .filter-section {
-            background: #fff;
-            padding: 15px;
-            border-radius: 14px;
-            border: 2px solid var(--primary-gold);
-            margin-bottom: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+            background: rgba(255, 255, 255, 0.96); padding: 14px 16px; border-radius: 14px;
+            border: 2px solid var(--primary-gold); margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px;
         }
+        .filter-controls { display: flex; flex-direction: column; gap: 10px; }
+        @media (min-width: 680px) { .filter-controls { flex-direction: row; flex-wrap: wrap; align-items: center; } }
+        .filter-input, .filter-select { width: 100%; padding: 11px 14px; border: 1.5px solid #DCDCDC; border-radius: 10px; font-size: 14px; background: var(--surface-soft); outline: none; }
+        @media (min-width: 680px) { .filter-input { flex: 2; min-width: 220px; } .filter-select { flex: 1; min-width: 160px; } }
+        .filter-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: #555; font-weight: 600; flex-wrap: wrap; }
+        .reset-btn { background: #f0f2f5; color: #222; border: 1px solid #d5d9df; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-        @media (min-width: 600px) {
-            .filter-section { flex-direction: row; flex-wrap: wrap; }
-        }
-
-        .filter-input, .filter-select {
-            width: 100%;
-            padding: 12px 14px;
-            border: 2px solid #E0E0E0;
-            border-radius: 10px;
-            font-size: 14px;
-            background: #fcfcfc;
-        }
-
-        @media (min-width: 600px) {
-            .filter-input, .filter-select { flex: 1; min-width: 180px; }
-        }
-
-        /* GRILLES */
-        .profiles-grid {
-            display: grid;
-            grid-template-columns: repeat(1, 1fr);
-            gap: 18px;
-        }
-
-        @media (min-width: 550px) {
-            .profiles-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        @media (min-width: 900px) {
-            .profiles-grid { grid-template-columns: repeat(3, 1fr); }
-        }
-
-        @media (min-width: 1200px) {
-            .profiles-grid { grid-template-columns: repeat(5, 1fr); }
-        }
+        .profiles-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 18px; }
+        @media (min-width: 550px) { .profiles-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 900px) { .profiles-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 1200px) { .profiles-grid { grid-template-columns: repeat(5, 1fr); } }
 
         .profile-card {
-            background: #fff;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 2px solid var(--primary-gold);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            background: var(--surface); border-radius: 16px; overflow: hidden;
+            border: 2px solid var(--primary-gold); box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            display: flex; flex-direction: column; justify-content: space-between;
         }
+        .media-wrap { position: relative; background: #141414; }
+        .profile-media { width: 100%; height: 220px; object-fit: cover; object-position: top; display: block; }
+        .gender-badge { position: absolute; top: 10px; left: 10px; background: rgba(17, 24, 39, 0.78); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+        .profile-content { padding: 14px; }
+        .profile-name { font-size: 1.08rem; color: var(--deep-red); font-weight: 800; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .profile-detail { font-size: 13px; color: #444; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .card-actions { padding: 12px; border-top: 1px solid var(--border-soft); background: var(--surface-soft); display: flex; gap: 8px; }
+        .action-btn { flex: 1; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 13px; text-align: center; text-decoration: none; color: #fff; background: linear-gradient(135deg, var(--deep-red), var(--dark-red)); display: block; border: none; cursor: pointer; }
 
-        .profile-media {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            background: #111;
-        }
+        .load-more-wrap { text-align: center; margin-top: 22px; }
+        .load-more-btn { background: var(--accent-blue); color: #fff; border: none; border-radius: 999px; padding: 11px 24px; font-weight: 700; font-size: 14px; cursor: pointer; }
 
-        .profile-content {
-            padding: 14px;
-        }
+        .state-box { grid-column: 1 / -1; background: rgba(255, 255, 255, 0.96); border-radius: 14px; padding: 28px 18px; text-align: center; border: 2px solid var(--primary-gold); font-weight: 700; }
+        .retry-btn { margin-top: 12px; background: var(--accent-blue); color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
 
-        .profile-name {
-            font-size: 1.1rem;
-            color: var(--deep-red);
-            font-weight: bold;
-            margin-bottom: 6px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .profile-detail {
-            font-size: 13px;
-            color: #444;
-            margin-bottom: 4px;
-        }
-
-        .card-actions {
-            padding: 12px;
-            border-top: 1px solid #eee;
-            background: #FAFAFA;
-            display: flex;
-            gap: 8px;
-        }
-
-        .action-btn {
-            flex: 1;
-            padding: 10px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 13px;
-            text-align: center;
-            text-decoration: none;
-            color: white;
-            background: var(--deep-red);
-            display: block;
-            border: none;
-            cursor: pointer;
-        }
-
-        /* FOOTER PROFESSIONNEL */
-        footer {
-            background: #222;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            margin-top: 40px;
-            border-top: 4px solid var(--primary-gold);
-        }
-
-        footer a {
-            color: var(--primary-gold);
-            text-decoration: underline;
-            font-weight: bold;
-        }
-
-        .hidden { display: none !important; }
+        footer { background: #222; color: #fff; text-align: center; padding: 20px; margin-top: 40px; border-top: 4px solid var(--primary-gold); }
+        footer a { color: var(--primary-gold); text-decoration: underline; font-weight: 700; }
     </style>
 </head>
 <body>
@@ -297,7 +140,7 @@
     <header>
         <div class="header-top">
             <a href="index.html">
-                <img src="https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png" alt="Logo Love Bébé" class="header-logo">
+                <img src="https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png" alt="Logo Love Bébé" class="header-logo" decoding="async">
             </a>
             <div class="brand-text">
                 <span class="header-title">LOVE BÉBÉ</span>
@@ -309,46 +152,59 @@
             <a href="profil.html" id="profile-nav-btn" class="nav-btn nav-btn-blue">
                 <span class="btn-icon">👤</span> <span id="profile-nav-text">Mon Profil</span>
             </a>
-            <button class="nav-btn" id="auth-btn">
+            <button class="nav-btn" id="auth-btn" type="button">
                 <span class="btn-icon">🔐</span> <span id="auth-btn-text">Connexion</span>
             </button>
         </div>
     </header>
 
     <div class="container">
-        
         <div class="hero-banner">
             <h1>L'Amour Véritable Vous Attend ❤️</h1>
             <p>Découvrez en toute sécurité les profils de nos membres.</p>
         </div>
 
-        <!-- FILTRES DE RECHERCHE -->
         <div id="filterSection" class="filter-section">
-            <input type="text" id="searchInput" class="filter-input" placeholder="🔍 Rechercher par nom, ville ou pays...">
-            <select id="genderFilter" class="filter-select">
-                <option value="">Tous les genres</option>
-                <option value="Masculin">Hommes uniquement</option>
-                <option value="Féminin">Femmes uniquement</option>
-            </select>
-            <select id="ageFilter" class="filter-select">
-                <option value="">Toutes les tranches d'âge</option>
-                <option value="18-25">18 - 25 ans</option>
-                <option value="25-30">25 - 30 ans</option>
-                <option value="30-35">30 - 35 ans</option>
-                <option value="35-40">35 - 40 ans</option>
-                <option value="40-45">40 - 45 ans</option>
-                <option value="45+">45 ans et plus</option>
-            </select>
+            <div class="filter-controls">
+                <input type="text" id="searchInput" class="filter-input" placeholder="🔍 Rechercher par nom, ville ou pays...">
+                <select id="genderFilter" class="filter-select">
+                    <option value="">Tous les genres</option>
+                    <option value="Masculin">Hommes uniquement</option>
+                    <option value="Féminin">Femmes uniquement</option>
+                </select>
+                <select id="ageFilter" class="filter-select">
+                    <option value="">Toutes les tranches d'âge</option>
+                    <option value="18-25">18 - 25 ans</option>
+                    <option value="25-30">25 - 30 ans</option>
+                    <option value="30-35">30 - 35 ans</option>
+                    <option value="35-40">35 - 40 ans</option>
+                    <option value="40-45">40 - 45 ans</option>
+                    <option value="45+">45 ans et plus</option>
+                </select>
+                <select id="sortFilter" class="filter-select">
+                    <option value="default">Tri : Par défaut</option>
+                    <option value="age-asc">Âge : croissant</option>
+                    <option value="age-desc">Âge : décroissant</option>
+                </select>
+            </div>
+            <div class="filter-meta">
+                <span id="resultsCount">Chargement...</span>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" id="refreshBtn" class="reset-btn">Actualiser</button>
+                    <button type="button" id="resetFiltersBtn" class="reset-btn">Réinitialiser</button>
+                </div>
+            </div>
         </div>
 
-        <!-- CONTENEUR DES PROFILS -->
         <div id="profilesContainer" class="profiles-grid">
-            <p style="text-align:center; grid-column: 1/-1; font-weight:bold; color:#0D47A1; padding:30px;">Chargement des profils...</p>
+            <div class="state-box" style="color:var(--accent-blue);">Chargement des profils...</div>
         </div>
 
+        <div id="loadMoreWrap" class="load-more-wrap" style="display:none;">
+            <button type="button" id="loadMoreBtn" class="load-more-btn">Charger plus de profils</button>
+        </div>
     </div>
 
-    <!-- FOOTER AVEC LIEN CORRIGÉ VERS LA POLITIQUE DE CONFIDENTIALITÉ -->
     <footer>
         <p>&copy; 2026 Love Bébé - Tous droits réservés.</p>
         <p style="margin-top: 8px;">
@@ -361,13 +217,69 @@
         import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { ref, get, child } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
+        const DEFAULT_AVATAR = "https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png";
+        const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+        const PAGE_SIZE = 20;
+
         let allProfilesList = [];
+        let filteredCache = [];
+        let visibleCount = PAGE_SIZE;
         let currentUserId = null;
+        let currentUserGender = "";
+        let isFetching = false;
 
         const authBtn = document.getElementById('auth-btn');
         const authBtnText = document.getElementById('auth-btn-text');
         const profileNavBtn = document.getElementById('profile-nav-btn');
         const profileNavText = document.getElementById('profile-nav-text');
+        const resultsCount = document.getElementById('resultsCount');
+        const loadMoreWrap = document.getElementById('loadMoreWrap');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+        function escapeHtml(value) {
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function optimizeCloudinaryUrl(url) {
+            if (!url || typeof url !== "string") return DEFAULT_AVATAR;
+            try {
+                const parsed = new URL(url, window.location.origin);
+                if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return DEFAULT_AVATAR;
+                if (parsed.hostname.includes("res.cloudinary.com") && parsed.pathname.includes("/upload/")) {
+                    return parsed.href.replace("/upload/", "/upload/f_auto,q_auto:eco,w_400,h_400,c_fill,g_face/");
+                }
+                return parsed.href;
+            } catch (_) {
+                return DEFAULT_AVATAR;
+            }
+        }
+
+        function getCacheKey(nodeName) {
+            return `lovebebe_cache_v2_${nodeName}_${currentUserId || "anon"}`;
+        }
+
+        function readCache(nodeName) {
+            try {
+                const raw = localStorage.getItem(getCacheKey(nodeName));
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed.data)) return null;
+                return { data: parsed.data, isFresh: (Date.now() - (parsed.ts || 0)) < CACHE_TTL_MS };
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function writeCache(nodeName, data) {
+            try {
+                localStorage.setItem(getCacheKey(nodeName), JSON.stringify({ ts: Date.now(), data }));
+            } catch (_) {}
+        }
 
         onAuthStateChanged(auth, async (user) => {
             if (!user) {
@@ -380,118 +292,242 @@
             authBtnText.textContent = "Déconnexion";
             authBtn.querySelector('.btn-icon').textContent = "🚪";
             authBtn.onclick = async () => {
-                await signOut(auth);
-                window.location.href = "connexion.html";
+                authBtn.disabled = true;
+                try {
+                    await signOut(auth);
+                    window.location.href = "connexion.html";
+                } catch (_) {
+                    authBtn.disabled = false;
+                }
             };
 
+            const metaCacheKey = `lovebebe_meta_${user.uid}`;
+            let roleLoadedFromCache = false;
             try {
-                const userSnapshot = await get(child(ref(database), `users/${user.uid}`));
-                if (userSnapshot.exists()) {
-                    const userData = userSnapshot.val();
-                    if (userData.isAdmin || userData.role === "admin" || userData.role === "super admin") {
-                        profileNavText.textContent = "Admin";
-                        profileNavBtn.querySelector('.btn-icon').textContent = "⚙️";
-                        profileNavBtn.href = "admin.html";
-                    } else {
-                        profileNavText.textContent = "Mon Profil";
-                        profileNavBtn.querySelector('.btn-icon').textContent = "👤";
-                        profileNavBtn.href = "profil.html";
-                    }
+                const cachedMeta = JSON.parse(localStorage.getItem(metaCacheKey) || "null");
+                if (cachedMeta && (Date.now() - cachedMeta.ts) < CACHE_TTL_MS) {
+                    currentUserGender = cachedMeta.gender || "";
+                    applyRoleNav(cachedMeta);
+                    roleLoadedFromCache = true;
                 }
-            } catch (err) {
-                console.error("Erreur rôle :", err);
+            } catch (_) {}
+
+            if (!roleLoadedFromCache) {
+                try {
+                    const userSnapshot = await get(child(ref(database), `users/${user.uid}`));
+                    if (userSnapshot.exists()) {
+                        const userData = userSnapshot.val();
+                        currentUserGender = userData.gender || "";
+                        applyRoleNav(userData);
+                        try {
+                            localStorage.setItem(metaCacheKey, JSON.stringify({
+                                ts: Date.now(),
+                                gender: currentUserGender,
+                                isAdmin: Boolean(userData.isAdmin),
+                                role: userData.role || ""
+                            }));
+                        } catch (_) {}
+                    }
+                } catch (err) {
+                    console.error("Erreur rôle :", err);
+                }
             }
 
-            fetchProfiles();
+            fetchProfiles(false);
         });
 
-        async function fetchProfiles() {
-            try {
-                const [menSnap, womenSnap, generalSnap] = await Promise.all([
-                    get(ref(database, 'profil_hommes')),
-                    get(ref(database, 'profil_femmes')),
-                    get(ref(database, 'users'))
-                ]);
-
-                const profilesMap = {};
-                [menSnap, womenSnap, generalSnap].forEach(snap => {
-                    if (snap.exists()) {
-                        const val = snap.val();
-                        Object.keys(val).forEach(uid => {
-                            const user = val[uid];
-                            if (uid !== currentUserId && !user.isAdmin && user.role !== "admin" && user.role !== "super admin") {
-                                profilesMap[uid] = user;
-                            }
-                        });
-                    }
-                });
-                allProfilesList = Object.values(profilesMap);
-                renderProfiles(allProfilesList);
-
-            } catch (error) {
-                console.error("Erreur de chargement des profils :", error);
+        function applyRoleNav(userData) {
+            if (userData.isAdmin || userData.role === "admin" || userData.role === "super admin") {
+                profileNavText.textContent = "Admin";
+                profileNavBtn.querySelector('.btn-icon').textContent = "⚙️";
+                profileNavBtn.href = "admin.html";
+            } else {
+                profileNavText.textContent = "Mon Profil";
+                profileNavBtn.querySelector('.btn-icon').textContent = "👤";
+                profileNavBtn.href = "profil.html";
             }
         }
 
-        function renderProfiles(list) {
+        async function fetchProfiles(forceRefresh = false) {
+            if (isFetching) return;
             const container = document.getElementById('profilesContainer');
-            container.innerHTML = "";
+            const targetNode = currentUserGender === "Masculin" ? "profil_femmes"
+                : currentUserGender === "Féminin" ? "profil_hommes"
+                : "users";
+
+            const cached = readCache(targetNode);
+            if (!forceRefresh && cached && cached.isFresh) {
+                allProfilesList = cached.data;
+                applyFiltersAndRender(true);
+                return;
+            }
+
+            if (cached && cached.data.length > 0 && !forceRefresh) {
+                allProfilesList = cached.data;
+                applyFiltersAndRender(true);
+            } else {
+                container.innerHTML = `<div class="state-box" style="color:var(--accent-blue);">Chargement des profils...</div>`;
+            }
+
+            isFetching = true;
+            try {
+                const snap = await get(ref(database, targetNode));
+                const list = [];
+
+                if (snap.exists()) {
+                    const val = snap.val();
+                    Object.keys(val).forEach(uid => {
+                        const user = val[uid] || {};
+                        if (uid !== currentUserId && !user.isAdmin && user.role !== "admin" && user.role !== "super admin") {
+                            list.push({
+                                uid: user.uid || uid,
+                                fullName: user.fullName || "",
+                                city: user.city || "",
+                                country: user.country || "",
+                                gender: user.gender || "",
+                                age: user.age || "",
+                                maritalStatus: user.maritalStatus || "",
+                                profileMediaUrl: user.profileMediaUrl || user.capturedPhotos?.[0] || ""
+                            });
+                        }
+                    });
+                }
+
+                allProfilesList = list;
+                writeCache(targetNode, list);
+                applyFiltersAndRender(true);
+            } catch (error) {
+                console.error("Erreur de chargement des profils :", error);
+                if (!allProfilesList.length) {
+                    resultsCount.textContent = "Mode cache indisponible";
+                    container.innerHTML = `
+                        <div class="state-box" style="color:var(--deep-red);">
+                            Impossible de charger les profils pour le moment.
+                            <div><button type="button" id="retryLoadBtn" class="retry-btn">Réessayer</button></div>
+                        </div>
+                    `;
+                    document.getElementById('retryLoadBtn')?.addEventListener('click', () => fetchProfiles(true));
+                }
+            } finally {
+                isFetching = false;
+            }
+        }
+
+        function applyFiltersAndRender(resetPagination = true) {
+            if (resetPagination) visibleCount = PAGE_SIZE;
 
             const searchVal = document.getElementById('searchInput').value.toLowerCase().trim();
             const genderVal = document.getElementById('genderFilter').value;
             const ageVal = document.getElementById('ageFilter').value;
-            let count = 0;
+            const sortVal = document.getElementById('sortFilter').value;
 
-            list.forEach(user => {
-                const name = user.fullName || 'Célibataire Love Bébé';
-                const city = user.city || '';
-                const country = user.country || '';
+            filteredCache = allProfilesList.filter(user => {
+                const name = (user.fullName || 'Célibataire Love Bébé').toLowerCase();
+                const city = (user.city || '').toLowerCase();
+                const country = (user.country || '').toLowerCase();
                 const gender = user.gender || '';
-                const age = user.age ? `${user.age} ans` : 'Âge non spécifié';
 
-                if (searchVal && !name.toLowerCase().includes(searchVal) && !city.toLowerCase().includes(searchVal) && !country.toLowerCase().includes(searchVal)) return;
-                if (genderVal && gender !== genderVal) return;
+                if (searchVal && !name.includes(searchVal) && !city.includes(searchVal) && !country.includes(searchVal)) return false;
+                if (genderVal && gender !== genderVal) return false;
 
                 if (ageVal) {
-                    const userAge = parseInt(user.age);
-                    if (isNaN(userAge)) return;
-                    if (ageVal === "18-25" && (userAge < 18 || userAge > 25)) return;
-                    if (ageVal === "25-30" && (userAge < 25 || userAge > 30)) return;
-                    if (ageVal === "30-35" && (userAge < 30 || userAge > 35)) return;
-                    if (ageVal === "35-40" && (userAge < 35 || userAge > 40)) return;
-                    if (ageVal === "40-45" && (userAge < 40 || userAge > 45)) return;
-                    if (ageVal === "45+" && userAge < 45) return;
+                    const userAge = parseInt(user.age, 10);
+                    if (Number.isNaN(userAge)) return false;
+                    if (ageVal === "18-25" && (userAge < 18 || userAge > 25)) return false;
+                    if (ageVal === "25-30" && (userAge < 25 || userAge > 30)) return false;
+                    if (ageVal === "30-35" && (userAge < 30 || userAge > 35)) return false;
+                    if (ageVal === "35-40" && (userAge < 35 || userAge > 40)) return false;
+                    if (ageVal === "40-45" && (userAge < 40 || userAge > 45)) return false;
+                    if (ageVal === "45+" && userAge < 45) return false;
                 }
+                return true;
+            });
 
-                count++;
-                const mediaUrl = user.capturedPhotos?.[0] || user.profileMediaUrl || 'https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png';
-                const targetUid = user.uid || '';
+            if (sortVal === "age-asc" || sortVal === "age-desc") {
+                filteredCache.sort((a, b) => {
+                    const ageA = parseInt(a.age, 10);
+                    const ageB = parseInt(b.age, 10);
+                    const safeA = Number.isNaN(ageA) ? 999 : ageA;
+                    const safeB = Number.isNaN(ageB) ? 999 : ageB;
+                    return sortVal === "age-asc" ? safeA - safeB : safeB - safeA;
+                });
+            }
+
+            renderPage();
+        }
+
+        function renderPage() {
+            const container = document.getElementById('profilesContainer');
+            container.replaceChildren();
+
+            const total = filteredCache.length;
+            const slice = filteredCache.slice(0, visibleCount);
+            resultsCount.textContent = `${slice.length} / ${total} profil${total > 1 ? 's' : ''} affiché${slice.length > 1 ? 's' : ''}`;
+
+            if (total === 0) {
+                loadMoreWrap.style.display = 'none';
+                container.innerHTML = `<div class="state-box" style="color:var(--deep-red);">Aucun profil trouvé.</div>`;
+                return;
+            }
+
+            slice.forEach(user => {
+                const name = escapeHtml(user.fullName || 'Célibataire Love Bébé');
+                const city = escapeHtml(user.city || '');
+                const country = escapeHtml(user.country || 'Pays non précisé');
+                const genderLabel = escapeHtml(user.gender || 'Membre');
+                const ageText = user.age ? `${escapeHtml(user.age)} ans` : 'Âge non spécifié';
+                const maritalText = escapeHtml(user.maritalStatus || 'Relation sérieuse');
+                const mediaUrl = optimizeCloudinaryUrl(user.profileMediaUrl || DEFAULT_AVATAR);
+                const targetUid = encodeURIComponent(user.uid || '');
 
                 const card = document.createElement('div');
                 card.className = 'profile-card';
                 card.innerHTML = `
-                    <img src="${mediaUrl}" alt="${name}" class="profile-media">
+                    <div class="media-wrap">
+                        <img src="${escapeHtml(mediaUrl)}" alt="${name}" class="profile-media" loading="lazy" decoding="async">
+                        <span class="gender-badge">${genderLabel}</span>
+                    </div>
                     <div class="profile-content">
                         <div class="profile-name">${name}</div>
-                        <div class="profile-detail">📍 ${city ? city + ', ' : ''}${country || 'Pays non précisé'}</div>
-                        <div class="profile-detail">🎂 ${age}</div>
-                        <div class="profile-detail">💍 ${user.maritalStatus || 'Relation sérieuse'}</div>
+                        <div class="profile-detail">📍 ${city ? city + ', ' : ''}${country}</div>
+                        <div class="profile-detail">🎂 ${ageText}</div>
+                        <div class="profile-detail">💍 ${maritalText}</div>
                     </div>
                     <div class="card-actions">
                         <a href="messagerie.html?id=${targetUid}" class="action-btn">💬 Discuter & Appeler</a>
                     </div>
                 `;
+
+                const imgEl = card.querySelector('img');
+                imgEl.addEventListener('error', () => {
+                    if (imgEl.src !== DEFAULT_AVATAR) imgEl.src = DEFAULT_AVATAR;
+                }, { once: true });
+
                 container.appendChild(card);
             });
 
-            if (count === 0) {
-                container.innerHTML = "<p style='text-align:center; grid-column: 1/-1; font-weight:bold; color:#D32F2F; padding:30px;'>Aucun profil trouvé.</p>";
-            }
+            loadMoreWrap.style.display = visibleCount < total ? 'block' : 'none';
         }
 
-        document.getElementById('searchInput').addEventListener('input', () => renderProfiles(allProfilesList));
-        document.getElementById('genderFilter').addEventListener('change', () => renderProfiles(allProfilesList));
-        document.getElementById('ageFilter').addEventListener('change', () => renderProfiles(allProfilesList));
+        loadMoreBtn.addEventListener('click', () => {
+            visibleCount += PAGE_SIZE;
+            renderPage();
+        });
+
+        ['searchInput', 'genderFilter', 'ageFilter', 'sortFilter'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => applyFiltersAndRender(true));
+            document.getElementById(id).addEventListener('change', () => applyFiltersAndRender(true));
+        });
+
+        document.getElementById('refreshBtn').addEventListener('click', () => fetchProfiles(true));
+
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('genderFilter').value = '';
+            document.getElementById('ageFilter').value = '';
+            document.getElementById('sortFilter').value = 'default';
+            applyFiltersAndRender(true);
+        });
     </script>
 </body>
 </html>
