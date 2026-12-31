@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Portefeuille LOVE BÉBÉ — Solde & Dépôt</title>
+    <meta name="theme-color" content="#f5b800">
+    <style>
+        :root {
+            --jaune-love: #f5b800;
+            --jaune-or: #d99b00;
+            --jaune-pale: #fff9db;
+            --blanc: #ffffff;
+            --rouge-love: #d61f26;
+            --rouge-fonce: #a9151b;
+            --bleu-love: #1d5bbf;
+            --bleu-fonce: #123b7a;
+            --surface: #f8fafc;
+            --texte: #0f172a;
+            --texte-doux: #64748b;
+            --bordure: #e2e8f0;
+            --vert: #15803d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--jaune-love);
+            color: var(--texte);
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Barre supérieure */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--blanc);
+            border-bottom: 3px solid var(--rouge-love);
+            padding: 12px 16px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+        }
+
+        .topbar-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--jaune-or);
+        }
+
+        .brand-titles h1 {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--rouge-love);
+            line-height: 1.1;
+        }
+
+        .brand-titles span {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--bleu-love);
+            letter-spacing: 0.4px;
+            margin-top: 2px;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            color: var(--blanc);
+            background: var(--bleu-love);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--bleu-fonce);
+        }
+
+        .nav-btn.rouge {
+            background: var(--rouge-love);
+        }
+
+        .nav-btn.rouge:hover {
+            background: var(--rouge-fonce);
+        }
+
+        /* Conteneur */
+        .container {
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 18px 14px 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--blanc);
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .section-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .section-head h2 {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--bleu-fonce);
+        }
+
+        .section-head p {
+            font-size: 12px;
+            color: var(--texte-doux);
+            margin-top: 3px;
+        }
+
+        .badge-rate {
+            font-size: 11px;
+            font-weight: 800;
+            background: var(--jaune-pale);
+            color: var(--rouge-love);
+            border: 1px solid var(--jaune-or);
+            padding: 6px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        /* Tableau style TikTok */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 740px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1.5px solid var(--bordure);
+            border-radius: 16px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .stat-card.primary {
+            background: var(--jaune-pale);
+            border-color: var(--jaune-or);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--bleu-love);
+        }
+
+        .stat-value {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--texte);
+            line-height: 1.15;
+        }
+
+        .stat-sub {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--texte-doux);
+        }
+
+        /* Formulaire de dépôt */
+        .deposit-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 640px) {
+            .field-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--texte);
+        }
+
+        .field select,
+        .field input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--bordure);
+            background: var(--blanc);
+            color: var(--texte);
+            font-size: 14px;
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .field select:focus,
+        .field input:focus {
+            border-color: var(--bleu-love);
+        }
+
+        .presets {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        @media (min-width: 640px) {
+            .presets {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+            }
+        }
+
+        .preset-btn {
+            border: 1.5px solid var(--bordure);
+            background: var(--surface);
+            color: var(--texte);
+            padding: 9px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .preset-btn:hover,
+        .preset-btn.active {
+            background: var(--jaune-pale);
+            border-color: var(--jaune-or);
+            color: var(--rouge-love);
+        }
+
+        .summary-box {
+            background: var(--surface);
+            border: 1px solid var(--bordure);
+            border-left: 4px solid var(--jaune-or);
+            border-radius: 14px;
+            padding: 13px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .summary-row span {
+            color: var(--texte-doux);
+            font-weight: 700;
+        }
+
+        .summary-row strong {
+            color: var(--bleu-fonce);
+        }
+
+        .status-msg {
+            min-height: 20px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--rouge-love);
+        }
+
+        .status-msg.ok {
+            color: var(--vert);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 999px;
+            padding: 12px 20px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn.bleu {
+            background: var(--bleu-love);
+            color: var(--blanc);
+        }
+
+        .btn.bleu:hover {
+            background: var(--bleu-fonce);
+        }
+
+        .btn.rouge {
+            background: var(--rouge-love);
+            color: var(--blanc);
+        }
+
+        .btn.rouge:hover {
+            background: var(--rouge-fonce);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Historique */
+        .tx-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .tx-item {
+            background: var(--surface);
+            border: 1px solid var(--bordure);
+            border-left: 4px solid var(--bleu-love);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+        }
+
+        .tx-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .tx-title {
+            font-weight: 800;
+            color: var(--texte);
+        }
+
+        .tx-date {
+            font-size: 11px;
+            color: var(--texte-doux);
+        }
+
+        .tx-amount {
+            font-size: 13px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .tx-amount.plus {
+            color: var(--vert);
+        }
+
+        .tx-amount.minus {
+            color: var(--rouge-love);
+        }
+
+        .tx-empty {
+            color: var(--texte-doux);
+            font-size: 13px;
+            padding: 6px 2px;
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <img src="https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png" alt="LOVE BÉBÉ">
+                <div class="brand-titles">
+                    <h1>LOVE BÉBÉ</h1>
+                    <span>Portefeuille • Dépôt</span>
+                </div>
+            </div>
+            <nav class="nav-actions" aria-label="Navigation principale">
+                <a href="live.html" class="nav-btn rouge">🔴 LIVE</a>
+                <a href="index.html" class="nav-btn">💬 Messagerie</a>
+                <a href="profil.html" class="nav-btn">👤 Profil</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card" aria-label="Résumé du portefeuille">
+            <div class="section-head">
+                <div>
+                    <h2>Tableau de solde LOVE BÉBÉ</h2>
+                    <p id="walletUserLabel">Chargement du compte...</p>
+                </div>
+                <span class="badge-rate">1 USD ≈ 600 XOF • 1 EUR ≈ 655 XOF</span>
+            </div>
+
+            <div class="summary-grid">
+                <div class="stat-card primary">
+                    <span class="stat-label">Totalité</span>
+                    <strong class="stat-value" id="totalCoins">0 🪙</strong>
+                    <span class="stat-sub" id="totalConversions">0 XOF • 0,00 $ • 0,00 €</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Reste</span>
+                    <strong class="stat-value" id="remainingCoins">0 🪙</strong>
+                    <span class="stat-sub" id="remainingConversions">0 XOF • 0,00 $ • 0,00 €</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Cadeaux reçus</span>
+                    <strong class="stat-value" id="giftsReceivedCount">0</strong>
+                    <span class="stat-sub" id="giftsEarningsSub">Gains : 0 🪙</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" aria-label="Formulaire de dépôt">
+            <div class="section-head">
+                <div>
+                    <h2>Recharger mon portefeuille</h2>
+                    <p>Sélectionnez un montant rapide ou saisissez le vôtre, puis choisissez la devise.</p>
+                </div>
+            </div>
+
+            <form id="depositForm" class="deposit-form" novalidate>
+                <div class="field-row">
+                    <div class="field">
+                        <label for="currencySelect">Devise</label>
+                        <select id="currencySelect" name="currency">
+                            <option value="XOF" selected>Franc CFA (XOF)</option>
+                            <option value="USD">Dollar (USD)</option>
+                            <option value="EUR">Euro (EUR)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="amountInput">Montant</label>
+                        <input type="number" id="amountInput" name="amount" min="1" step="any" value="200" required>
+                    </div>
+                </div>
+
+                <div class="presets" id="presetButtons" aria-label="Montants rapides"></div>
+
+                <div class="summary-box">
+                    <div class="summary-row">
+                        <span>Total débité (XOF)</span>
+                        <strong id="previewXof">200 XOF</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Équivalents</span>
+                        <strong id="previewOther">0,33 USD • 0,31 EUR</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Pièces LOVE BÉBÉ</span>
+                        <strong id="previewCoins">40 🪙</strong>
+                    </div>
+                </div>
+
+                <div id="depositStatus" class="status-msg" role="status" aria-live="polite"></div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn bleu hidden" id="demoCreditBtn">Démo (+100 🪙)</button>
+                    <button type="submit" class="btn rouge" id="submitDepositBtn">Valider le dépôt</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card" aria-label="Historique">
+            <div class="section-head">
+                <div>
+                    <h2>Historique du portefeuille</h2>
+                    <p>Derniers dépôts et cadeaux enregistrés.</p>
+                </div>
+            </div>
+            <div id="transactionsList" class="tx-list">
+                <div class="tx-empty">Aucune transaction enregistrée.</div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module">
+        import { auth, database } from "./love-bebe-service.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { ref, onValue, get, push, update, runTransaction, off } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const WALLET_ROOT = "portefeuille_love_bebe";
+        const GATEWAY_PUBLIC_KEY = "pk_live_DUGntocyIWTtfHBOvFpPtq54";
+        const GATEWAY_ENV = "live";
+        const XOF_PER_USD = 600;
+        const XOF_PER_EUR = 655;
+        const XOF_PER_COIN = 5;
+
+        const DEFAULT_AMOUNTS = { XOF: 200, USD: 1, EUR: 1 };
+        const PRESET_AMOUNTS = {
+            XOF: [200, 400, 5000, 8000, 100000, 200000],
+            USD: [1, 5, 15, 50, 150, 300],
+            EUR: [1, 5, 15, 50, 150, 300]
+        };
+
+        const isLocalTest = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+
+        let currentUser = null;
+        let currentProfileName = "Membre";
+        let walletUnsub = null;
+        let txUnsub = null;
+        let giftsUnsub = null;
+        let isProcessingDeposit = false;
+        let walletState = { solde: 0, gains: 0, cadeauxRecus: 0 };
+
+        const el = {
+            userLabel: document.getElementById("walletUserLabel"),
+            totalCoins: document.getElementById("totalCoins"),
+            totalConversions: document.getElementById("totalConversions"),
+            remainingCoins: document.getElementById("remainingCoins"),
+            remainingConversions: document.getElementById("remainingConversions"),
+            giftsReceivedCount: document.getElementById("giftsReceivedCount"),
+            giftsEarningsSub: document.getElementById("giftsEarningsSub"),
+            currencySelect: document.getElementById("currencySelect"),
+            amountInput: document.getElementById("amountInput"),
+            presetButtons: document.getElementById("presetButtons"),
+            previewXof: document.getElementById("previewXof"),
+            previewOther: document.getElementById("previewOther"),
+            previewCoins: document.getElementById("previewCoins"),
+            depositStatus: document.getElementById("depositStatus"),
+            depositForm: document.getElementById("depositForm"),
+            submitDepositBtn: document.getElementById("submitDepositBtn"),
+            demoCreditBtn: document.getElementById("demoCreditBtn"),
+            transactionsList: document.getElementById("transactionsList")
+        };
+
+        el.demoCreditBtn.classList.toggle("hidden", !isLocalTest);
+
+        function esc(v) {
+            return String(v ?? "").replace(/[&<>"']/g, (m) => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[m]));
+        }
+
+        function setStatus(message, isOk = false) {
+            el.depositStatus.textContent = message;
+            el.depositStatus.classList.toggle("ok", isOk);
+        }
+
+        function formatDate(ts) {
+            if (!ts) return "";
+            try {
+                return new Date(Number(ts)).toLocaleString("fr-FR", {
+                    day: "2-digit", month: "2-digit", year: "numeric",
+                    hour: "2-digit", minute: "2-digit"
+                });
+            } catch (_) {
+                return "";
+            }
+        }
+
+        function toXof(amount, currency) {
+            const val = Number(amount) || 0;
+            if (currency === "USD") return Math.max(1, Math.round(val * XOF_PER_USD));
+            if (currency === "EUR") return Math.max(1, Math.round(val * XOF_PER_EUR));
+            return Math.max(1, Math.round(val));
+        }
+
+        function formatConversions(coins) {
+            const xof = Math.round((Number(coins) || 0) * XOF_PER_COIN);
+            const usd = (xof / XOF_PER_USD).toFixed(2).replace(".", ",");
+            const eur = (xof / XOF_PER_EUR).toFixed(2).replace(".", ",");
+            return `${xof.toLocaleString("fr-FR")} XOF • ${usd} $ • ${eur} €`;
+        }
+
+        function renderSummary() {
+            const solde = Number(walletState.solde) || 0;
+            const gains = Number(walletState.gains) || 0;
+            const totalite = solde + gains;
+
+            el.totalCoins.textContent = `${totalite.toLocaleString("fr-FR")} 🪙`;
+            el.totalConversions.textContent = formatConversions(totalite);
+
+            el.remainingCoins.textContent = `${solde.toLocaleString("fr-FR")} 🪙`;
+            el.remainingConversions.textContent = formatConversions(solde);
+
+            el.giftsReceivedCount.textContent = String(Number(walletState.cadeauxRecus) || 0);
+            el.giftsEarningsSub.textContent = `Gains : ${gains.toLocaleString("fr-FR")} 🪙`;
+        }
+
+        function syncActivePreset() {
+            const currentVal = Number(el.amountInput.value);
+            el.presetButtons.querySelectorAll(".preset-btn").forEach((btn) => {
+                btn.classList.toggle("active", Number(btn.dataset.amount) === currentVal);
+            });
+        }
+
+        function renderPresets(currency) {
+            const list = PRESET_AMOUNTS[currency] || PRESET_AMOUNTS.XOF;
+            const suffix = currency === "USD" ? "$" : currency === "EUR" ? "€" : "XOF";
+            el.presetButtons.replaceChildren();
+            list.forEach((val) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "preset-btn";
+                btn.dataset.amount = String(val);
+                btn.textContent = `${val.toLocaleString("fr-FR")} ${suffix}`;
+                btn.addEventListener("click", () => {
+                    el.amountInput.value = String(val);
+                    syncActivePreset();
+                    updatePreview();
+                });
+                el.presetButtons.appendChild(btn);
+            });
+            syncActivePreset();
+        }
+
+        function updatePreview() {
+            const currency = el.currencySelect.value;
+            const amount = Math.max(0, Number(el.amountInput.value) || 0);
+            const xof = amount > 0 ? toXof(amount, currency) : 0;
+            const usd = (xof / XOF_PER_USD).toFixed(2).replace(".", ",");
+            const eur = (xof / XOF_PER_EUR).toFixed(2).replace(".", ",");
+            const coins = amount > 0 ? Math.max(1, Math.floor(xof / XOF_PER_COIN)) : 0;
+
+            el.previewXof.textContent = `${xof.toLocaleString("fr-FR")} XOF`;
+            el.previewOther.textContent = `${usd} USD • ${eur} EUR`;
+            el.previewCoins.textContent = `${coins.toLocaleString("fr-FR")} 🪙`;
+        }
+
+        async function ensureGatewayScript() {
+            if (window.FedaPay) return true;
+            return new Promise((resolve) => {
+                const existing = document.querySelector('script[data-lb-gateway="1"]');
+                if (existing) {
+                    if (window.FedaPay) return resolve(true);
+                    existing.addEventListener("load", () => resolve(Boolean(window.FedaPay)), { once: true });
+                    existing.addEventListener("error", () => resolve(false), { once: true });
+                    return;
+                }
+                const s = document.createElement("script");
+                s.src = "https://cdn.fedapay.com/checkout.js";
+                s.async = true;
+                s.dataset.lbGateway = "1";
+                s.onload = () => resolve(Boolean(window.FedaPay));
+                s.onerror = () => resolve(false);
+                document.head.appendChild(s);
+            });
+        }
+
+        async function creditWalletLocalDemo(coins, meta = {}) {
+            if (!currentUser || !isLocalTest) return;
+            await runTransaction(ref(database, `${WALLET_ROOT}/${currentUser.uid}/solde`), (n) => (Number(n) || 0) + coins);
+            await runTransaction(ref(database, `${WALLET_ROOT}/${currentUser.uid}/totalDepose`), (n) => (Number(n) || 0) + coins);
+            await push(ref(database, `${WALLET_ROOT}/${currentUser.uid}/transactions`), {
+                type: "deposit",
+                coins,
+                currency: meta.currency || "XOF",
+                amount: meta.amount || 0,
+                amountXof: meta.amountXof || 0,
+                provider: "demo",
+                ts: Date.now()
+            });
+        }
+
+        el.currencySelect.addEventListener("change", () => {
+            const currency = el.currencySelect.value;
+            el.amountInput.value = String(DEFAULT_AMOUNTS[currency] ?? 200);
+            renderPresets(currency);
+            updatePreview();
+        });
+
+        el.amountInput.addEventListener("input", () => {
+            syncActivePreset();
+            updatePreview();
+        });
+
+        el.demoCreditBtn.addEventListener("click", async () => {
+            if (!currentUser || isProcessingDeposit || !isLocalTest) return;
+            isProcessingDeposit = true;
+            try {
+                await creditWalletLocalDemo(100, { currency: "XOF", amount: 500, amountXof: 500 });
+                setStatus("+100 🪙 crédités (environnement de test local).", true);
+            } finally {
+                isProcessingDeposit = false;
+            }
+        });
+
+        el.depositForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (!currentUser || isProcessingDeposit) return;
+
+            const currency = el.currencySelect.value;
+            const amount = Number(el.amountInput.value);
+            if (!Number.isFinite(amount) || amount <= 0) {
+                setStatus("Veuillez saisir un montant valide.");
+                return;
+            }
+
+            const amountXof = toXof(amount, currency);
+            const coins = Math.max(1, Math.floor(amountXof / XOF_PER_COIN));
+
+            isProcessingDeposit = true;
+            el.submitDepositBtn.disabled = true;
+            setStatus("Ouverture du formulaire de paiement...");
+
+            try {
+                const loaded = await ensureGatewayScript();
+                if (!loaded || !window.FedaPay) {
+                    setStatus("Impossible de charger le module de paiement.");
+                    return;
+                }
+
+                const topupRef = await push(ref(database, `${WALLET_ROOT}/${currentUser.uid}/topups`), {
+                    uid: currentUser.uid,
+                    provider: "wallet_gateway",
+                    currency,
+                    amount,
+                    amountXof,
+                    coins,
+                    status: "pending",
+                    ts: Date.now()
+                });
+
+                const checkout = window.FedaPay.init({
+                    public_key: GATEWAY_PUBLIC_KEY,
+                    environment: GATEWAY_ENV,
+                    transaction: {
+                        amount: amountXof,
+                        description: `LOVE BÉBÉ — ${coins} pièces`
+                    },
+                    customer: {
+                        email: currentUser.email || undefined,
+                        firstname: currentProfileName
+                    },
+                    metadata: {
+                        uid: currentUser.uid,
+                        topupId: topupRef.key,
+                        currency,
+                        amount,
+                        amountXof,
+                        coins
+                    },
+                    onComplete: async (resp) => {
+                        if (resp?.reason === window.FedaPay.CHECKOUT_COMPLETED) {
+                            const txId = resp?.transaction?.id || null;
+                            await update(ref(database, `${WALLET_ROOT}/${currentUser.uid}/topups/${topupRef.key}`), {
+                                status: "awaiting_server_verification",
+                                transactionId: txId,
+                                completedAt: Date.now()
+                            });
+                            setStatus("Paiement reçu. Crédit en attente de confirmation serveur.", true);
+                        } else {
+                            await update(ref(database, `${WALLET_ROOT}/${currentUser.uid}/topups/${topupRef.key}`), {
+                                status: "cancelled",
+                                updatedAt: Date.now()
+                            });
+                            setStatus("Paiement annulé.");
+                        }
+                    }
+                });
+
+                checkout.open();
+            } catch (_) {
+                setStatus("Erreur lors de l'initialisation du dépôt.");
+            } finally {
+                isProcessingDeposit = false;
+                el.submitDepositBtn.disabled = false;
+            }
+        });
+
+        function cleanupListeners() {
+            if (walletUnsub) { walletUnsub(); walletUnsub = null; }
+            if (txUnsub) { txUnsub(); txUnsub = null; }
+            if (giftsUnsub) { giftsUnsub(); giftsUnsub = null; }
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            cleanupListeners();
+
+            if (!user) {
+                window.location.href = "connexion.html";
+                return;
+            }
+            currentUser = user;
+
+            try {
+                const uSnap = await get(ref(database, `users/${user.uid}`));
+                if (uSnap.exists()) {
+                    currentProfileName = uSnap.val().fullName || user.displayName || "Membre";
+                }
+                el.userLabel.textContent = `${currentProfileName} • ${user.email || user.uid}`;
+            } catch (_) {
+                el.userLabel.textContent = user.email || user.uid;
+            }
+
+            const wRef = ref(database, `${WALLET_ROOT}/${user.uid}`);
+            const wHandler = onValue(wRef, (snap) => {
+                const v = snap.val() || {};
+                walletState.solde = Number(v.solde) || 0;
+                walletState.gains = Number(v.gains) || 0;
+                renderSummary();
+            });
+            walletUnsub = () => off(wRef, "value", wHandler);
+
+            const tRef = ref(database, `${WALLET_ROOT}/${user.uid}/transactions`);
+            const tHandler = onValue(tRef, (snap) => {
+                el.transactionsList.replaceChildren();
+                if (!snap.exists()) {
+                    el.transactionsList.innerHTML = `<div class="tx-empty">Aucune transaction enregistrée.</div>`;
+                    return;
+                }
+                Object.values(snap.val()).slice(-20).reverse().forEach((tx) => {
+                    const div = document.createElement("div");
+                    div.className = "tx-item";
+                    const isGift = tx.type === "gift_sent";
+                    const title = isGift
+                        ? `${esc(tx.emoji || "🌹")} Cadeau ${esc(tx.name || "")}`
+                        : `💳 Dépôt (${esc(tx.amount || 0)} ${esc(tx.currency || "XOF")})`;
+                    const dateStr = formatDate(tx.ts);
+                    const signClass = isGift ? "minus" : "plus";
+                    const signText = isGift ? `-${Number(tx.cost) || 0} 🪙` : `+${Number(tx.coins) || 0} 🪙`;
+                    div.innerHTML = `
+                        <div class="tx-meta">
+                            <span class="tx-title">${title}</span>
+                            ${dateStr ? `<span class="tx-date">${esc(dateStr)}</span>` : ""}
+                        </div>
+                        <span class="tx-amount ${signClass}">${signText}</span>
+                    `;
+                    el.transactionsList.appendChild(div);
+                });
+            });
+            txUnsub = () => off(tRef, "value", tHandler);
+
+            const gRef = ref(database, "live_rooms");
+            const gHandler = onValue(gRef, (snap) => {
+                let count = 0;
+                if (snap.exists()) {
+                    Object.values(snap.val()).forEach((room) => {
+                        if (room?.hostUid === user.uid && room?.gifts) {
+                            count += Object.keys(room.gifts).length;
+                        }
+                    });
+                }
+                walletState.cadeauxRecus = count;
+                renderSummary();
+            });
+            giftsUnsub = () => off(gRef, "value", gHandler);
+
+            renderPresets(el.currencySelect.value);
+            updatePreview();
+        });
+
+        window.addEventListener("beforeunload", cleanupListeners);
+    </script>
+</body>
+</html>
