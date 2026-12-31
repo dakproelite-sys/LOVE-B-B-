@@ -17,6 +17,7 @@
             --text: #f9fafb;
             --muted: #9ca3af;
             --ok: #16a34a;
+            --warn: #d97706;
             --border: rgba(255, 255, 255, 0.12);
         }
 
@@ -71,7 +72,7 @@
         .tag-mini { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: rgba(211,47,47,0.25); color: #fca5a5; display: inline-block; margin-top: 3px; }
 
         /* WORKSPACE */
-        .workspace { flex: 1; display: grid; grid-template-columns: 1fr 365px; gap: 12px; padding: 12px; min-height: 0; }
+        .workspace { flex: 1; display: grid; grid-template-columns: 1fr 390px; gap: 12px; padding: 12px; min-height: 0; }
         @media (max-width: 980px) { .workspace { grid-template-columns: 1fr; } }
 
         .stage-wrap { display: flex; flex-direction: column; gap: 10px; min-width: 0; position: relative; }
@@ -82,14 +83,16 @@
         .stage-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
         .stage-info img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
         .stage-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 12px; position: relative; }
-        .badge { background: var(--panel-2); padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); }
-        .badge.live { background: var(--red); color: #fff; font-weight: 700; }
+        .badge { background: var(--panel-2); padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); font-weight: 700; }
+        .badge.live { background: var(--red); color: #fff; }
+        .badge.paused { background: var(--warn); color: #111; }
+        .badge.timer { color: var(--gold); border-color: rgba(255,215,0,0.45); }
 
         /* MENU PARTAGE RÉSEAUX SOCIAUX */
         .share-menu {
             position: absolute; top: 40px; right: 0; z-index: 60;
             background: var(--panel); border: 1px solid var(--gold); border-radius: 14px;
-            padding: 8px; display: flex; flex-direction: column; gap: 4px; min-width: 205px;
+            padding: 8px; display: flex; flex-direction: column; gap: 4px; min-width: 215px;
             box-shadow: 0 12px 30px rgba(0,0,0,0.6);
         }
         .share-item {
@@ -116,7 +119,6 @@
             border: 1px solid rgba(255,255,255,0.14); min-height: 145px; display: flex; align-items: center; justify-content: center;
         }
         .seat.host { border: 2px solid var(--gold); }
-        .seat.speaking { box-shadow: 0 0 0 2px var(--ok); }
         .seat video { width: 100%; height: 100%; object-fit: cover; background: #000; }
         .seat-placeholder { text-align: center; padding: 12px; }
         .seat-placeholder img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); margin-bottom: 6px; }
@@ -130,6 +132,12 @@
             font-weight: 700; cursor: pointer; color: #fff; background: rgba(0,0,0,0.78);
         }
         .seat-btn.danger { background: var(--red); }
+
+        .pause-overlay {
+            position: absolute; inset: 0; z-index: 18; background: rgba(9, 13, 22, 0.78);
+            backdrop-filter: blur(5px); display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 16px;
+        }
 
         .gift-banner {
             position: absolute; top: 14px; left: 14px; z-index: 20;
@@ -158,6 +166,7 @@
             cursor: pointer; color: #fff; background: var(--panel-2); border: 1px solid var(--border);
         }
         .btn.go { background: var(--ok); border-color: var(--ok); }
+        .btn.warn { background: var(--warn); color: #111; border-color: var(--warn); }
         .btn.stop { background: var(--red); border-color: var(--red); }
         .btn.gold { background: var(--gold); color: #111; border-color: var(--gold); }
         .btn.active-off { background: #7f1d1d; }
@@ -181,9 +190,9 @@
             background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
             display: flex; flex-direction: column; overflow: hidden; max-height: 82dvh;
         }
-        .tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--border); }
+        .tabs { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--border); }
         .tab-btn {
-            background: none; border: none; color: var(--muted); padding: 10px 4px;
+            background: none; border: none; color: var(--muted); padding: 10px 3px;
             font-size: 11px; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent;
         }
         .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); background: rgba(255,215,0,0.06); }
@@ -197,7 +206,12 @@
             background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px;
             padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px;
         }
-        .req-actions { display: flex; gap: 5px; }
+        .req-card img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold); flex-shrink: 0; }
+        .req-actions { display: flex; gap: 5px; flex-shrink: 0; }
+
+        .invite-toolbar { display: flex; flex-direction: column; gap: 6px; background: #0d1322; padding: 8px; border-radius: 12px; border: 1px solid var(--border); }
+        .invite-toolbar input { width: 100%; padding: 7px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: #fff; font-size: 12px; outline: none; }
+        .invite-progress { font-size: 11px; color: var(--gold); font-weight: 700; }
 
         .chat-form {
             display: flex; gap: 6px; padding: 10px; border-top: 1px solid var(--border); background: #0d1322;
@@ -208,17 +222,21 @@
         }
 
         .modal-backdrop {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 100;
+            position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 100;
             display: flex; align-items: center; justify-content: center; padding: 14px;
         }
         .modal-card {
-            width: 100%; max-width: 420px; background: var(--panel); border: 1px solid var(--gold);
+            width: 100%; max-width: 440px; background: var(--panel); border: 1px solid var(--gold);
             border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
         }
         .modal-card input, .modal-card select {
             width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
             background: var(--panel-2); color: #fff; font-size: 13px;
         }
+        .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .summary-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+        .summary-box span { display: block; font-size: 11px; color: var(--muted); }
+        .summary-box strong { font-size: 18px; color: var(--gold); margin-top: 3px; display: block; }
         .hidden { display: none !important; }
     </style>
 </head>
@@ -232,7 +250,9 @@
         </div>
         <div class="nav-actions">
             <span class="badge" id="walletBadge">🪙 0 pièces</span>
-            <a href="portefeuille.html" class="nav-btn">💳 Portefeuille LOVE BÉBÉ</a>
+            <span class="badge timer" id="gainsBadge">💎 Gains : 0 🪙</span>
+            <a href="parametres.html" class="nav-btn">⚙️ Paramètres</a>
+            <a href="portefeuille.html" class="nav-btn">💳 Portefeuille</a>
             <button type="button" class="nav-btn gold" id="openCreateModalBtn">+ Créer un LIVE</button>
             <a href="index.html" class="nav-btn">💬 Messagerie</a>
             <a href="profil.html" class="nav-btn">👤 Profil</a>
@@ -267,6 +287,7 @@
                 </div>
                 <div class="stage-badges">
                     <span class="badge live" id="liveStateBadge">HORS DIRECT</span>
+                    <span class="badge timer" id="liveTimerBadge">⏱️ 00:00</span>
                     <span class="badge" id="viewersCount">👁️ 0</span>
                     <span class="badge" id="panelCount">👥 0/20 plateau</span>
                     <span class="badge" id="likesCount">❤️ 0</span>
@@ -288,12 +309,17 @@
 
             <div class="panel-stage grid-1" id="panelStage">
                 <div class="gift-banner hidden" id="giftBanner"></div>
+                <div class="pause-overlay hidden" id="pauseOverlay">
+                    <h2 style="color:var(--gold);">⏸️ Direct en pause</h2>
+                    <p style="font-size:13px; color:#e5e7eb;">Le direct reste actif et partageable. Reprise dès que l'animateur appuie sur Reprendre.</p>
+                </div>
                 <div class="fx-layer" id="fxLayer"></div>
             </div>
 
             <div class="controls-bar">
                 <div class="btn-group">
                     <button type="button" class="btn go" id="goLiveBtn">🎥 Démarrer mon LIVE</button>
+                    <button type="button" class="btn warn hidden" id="pauseLiveBtn">⏸ Pause</button>
                     <button type="button" class="btn stop hidden" id="endLiveBtn">⏹ Fin du direct</button>
                     <button type="button" class="btn gold" id="requestSeatBtn">🙋 Demander à monter</button>
                     <button type="button" class="btn hidden" id="leaveSeatBtn">↩️ Quitter le plateau</button>
@@ -326,12 +352,26 @@
         <aside class="side-panel">
             <div class="tabs">
                 <button type="button" class="tab-btn active" data-tab="chat">💬 Chat</button>
+                <button type="button" class="tab-btn" data-tab="members">📣 Inviter</button>
                 <button type="button" class="tab-btn" data-tab="invites">👥 (<span id="reqBadge">0</span>)</button>
                 <button type="button" class="tab-btn" data-tab="gifts">🎁 Cadeaux</button>
                 <button type="button" class="tab-btn" data-tab="history">🕒 Hist.</button>
             </div>
 
             <div class="tab-body" id="tabChat"></div>
+
+            <div class="tab-body hidden" id="tabMembers">
+                <div class="invite-toolbar">
+                    <input type="text" id="memberSearchInput" placeholder="Rechercher un profil dans users...">
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <button type="button" class="btn gold" id="inviteBatchBtn">📨 Inviter par lots (25)</button>
+                        <button type="button" class="btn stop hidden" id="stopBatchBtn">⏹ Stop</button>
+                    </div>
+                    <div class="invite-progress" id="inviteProgressText">Profils chargés : 0</div>
+                </div>
+                <div id="membersList" style="display:flex; flex-direction:column; gap:7px;"></div>
+            </div>
+
             <div class="tab-body hidden" id="tabInvites"></div>
             <div class="tab-body hidden" id="tabGifts"></div>
             <div class="tab-body hidden" id="tabHistory"></div>
@@ -365,6 +405,24 @@
         </div>
     </div>
 
+    <!-- MODAL BILAN FIN DE LIVE -->
+    <div class="modal-backdrop hidden" id="summaryModal">
+        <div class="modal-card">
+            <h3 style="color:var(--gold);">🏆 Bilan de fin de LIVE</h3>
+            <p style="font-size:12px; color:var(--muted);" id="summaryTitle">Direct terminé</p>
+            <div class="summary-grid">
+                <div class="summary-box"><span>Gains du direct</span><strong id="sumGains">0 🪙</strong></div>
+                <div class="summary-box"><span>Durée totale</span><strong id="sumDuration">00:00</strong></div>
+                <div class="summary-box"><span>Likes reçus</span><strong id="sumLikes">0 ❤️</strong></div>
+                <div class="summary-box"><span>Spectateurs max</span><strong id="sumViewers">0 👁️</strong></div>
+            </div>
+            <div style="display:flex; gap:8px; justify-content:flex-end;">
+                <a href="portefeuille.html" class="btn gold" style="text-decoration:none;">💳 Voir Portefeuille</a>
+                <button type="button" class="btn go" id="closeSummaryBtn">Fermer</button>
+            </div>
+        </div>
+    </div>
+
     <script type="module">
         import { auth, database } from "./love-bebe-service.js";
         import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
@@ -374,12 +432,11 @@
         const DEFAULT_AVATAR = "https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png";
         const COMMISSION_RATE = 0.20;
         const WALLET_ROOT = "portefeuille_love_bebe";
+        const INVITE_BATCH_SIZE = 25;
+        const INVITE_BATCH_DELAY_MS = 1800;
 
         const LiveKitBridge = {
-            config: null,
-            room: null,
-            remoteTracks: new Map(),
-
+            config: null, room: null, remoteTracks: new Map(),
             async loadConfig() {
                 try {
                     const snap = await get(ref(database, "config/livekit"));
@@ -389,7 +446,6 @@
                     }
                 } catch (_) {}
             },
-
             async connect(roomName, canPublish, onRemoteChange) {
                 if (!this.config?.url || !this.config?.tokenEndpoint || !auth.currentUser) return false;
                 try {
@@ -401,51 +457,47 @@
                     const { token } = await res.json();
                     const lk = await import("https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.esm.mjs");
                     await this.disconnect();
-
                     const room = new lk.Room({ adaptiveStream: true, dynacast: true });
                     room.on(lk.RoomEvent.TrackSubscribed, (track, _pub, participant) => {
                         const entry = this.remoteTracks.get(participant.identity) || {};
                         if (track.kind === lk.Track.Kind.Video) entry.videoEl = track.attach();
-                        if (track.kind === lk.Track.Kind.Audio) {
-                            entry.audioEl = track.attach();
-                            entry.audioEl.autoplay = true;
-                            document.body.appendChild(entry.audioEl);
-                        }
+                        if (track.kind === lk.Track.Kind.Audio) { entry.audioEl = track.attach(); entry.audioEl.autoplay = true; document.body.appendChild(entry.audioEl); }
                         this.remoteTracks.set(participant.identity, entry);
                         onRemoteChange?.();
                     });
                     room.on(lk.RoomEvent.TrackUnsubscribed, (track, _pub, participant) => {
                         track.detach().forEach(el => el.remove());
                         const entry = this.remoteTracks.get(participant.identity);
-                        if (entry) {
-                            if (track.kind === lk.Track.Kind.Video) delete entry.videoEl;
-                            if (track.kind === lk.Track.Kind.Audio) delete entry.audioEl;
-                        }
+                        if (entry) { if (track.kind === lk.Track.Kind.Video) delete entry.videoEl; if (track.kind === lk.Track.Kind.Audio) delete entry.audioEl; }
                         onRemoteChange?.();
                     });
-
                     await room.connect(this.config.url, token);
                     if (canPublish) await room.localParticipant.enableCameraAndMicrophone();
                     this.room = room;
                     return true;
-                } catch (e) {
-                    console.warn("LiveKit repli local:", e);
-                    return false;
-                }
+                } catch (_) { return false; }
             },
-
             async disconnect() {
                 this.remoteTracks.forEach(e => { e.videoEl?.remove(); e.audioEl?.remove(); });
                 this.remoteTracks.clear();
-                if (this.room) {
-                    await this.room.disconnect().catch(() => {});
-                    this.room = null;
-                }
+                if (this.room) { await this.room.disconnect().catch(() => {}); this.room = null; }
             }
         };
 
         let currentUser = null;
         let currentProfile = { fullName: "Membre", avatar: DEFAULT_AVATAR };
+        let liveSettings = {
+            defaultTitle: "",
+            defaultCategory: "populaires",
+            defaultPrivacy: "public",
+            defaultPin: "",
+            startMicOn: true,
+            startCamOn: true,
+            giftAlerts: true,
+            autoPauseOnHidden: false,
+            language: "fr"
+        };
+
         let currentRoomId = "salon_general";
         let currentRoomData = null;
         let selectedCategory = "all";
@@ -454,16 +506,27 @@
         let micEnabled = true;
         let camEnabled = true;
         let coinsBalance = 0;
+        let sessionGains = 0;
+        let sessionStartGains = 0;
+        let peakViewers = 0;
+        let liveElapsedSec = 0;
+        let liveTimerInterval = null;
         let livekitConnected = false;
         let isSendingGift = false;
         let isSendingChat = false;
         let watchedFollowerUid = null;
         let giftBannerTimer = null;
 
+        let allUsersProfiles = [];
+        let batchCancelFlag = false;
+        let invitedUids = new Set();
+
         let unsubs = [];
         let lobbyUnsub = null;
         let historyUnsub = null;
         let walletUnsub = null;
+        let gainsUnsub = null;
+        let settingsUnsub = null;
         let followersUnsub = null;
         let seenGiftKeys = new Set();
         let initialGiftsLoaded = false;
@@ -471,17 +534,36 @@
         const panelStage = document.getElementById("panelStage");
         const fxLayer = document.getElementById("fxLayer");
         const giftBanner = document.getElementById("giftBanner");
+        const pauseOverlay = document.getElementById("pauseOverlay");
 
         const syncNet = () => document.getElementById("netBanner").classList.toggle("hidden", navigator.onLine);
         window.addEventListener("online", syncNet);
         window.addEventListener("offline", syncNet);
         syncNet();
 
-        function esc(v) {
-            return String(v ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+        const esc = (v) => String(v ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+        const fmtTime = (sec) => `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+
+        function updateLiveTimer(room) {
+            clearInterval(liveTimerInterval);
+            liveTimerInterval = null;
+            if (!room?.active || !room?.startedAt) {
+                document.getElementById("liveTimerBadge").textContent = "⏱️ 00:00";
+                return;
+            }
+            const tick = () => {
+                if (room.paused) return;
+                const pausedAccum = Number(room.pausedAccumMs || 0);
+                const pausedSince = room.pausedAt ? (Date.now() - room.pausedAt) : 0;
+                liveElapsedSec = Math.max(0, Math.floor((Date.now() - room.startedAt - pausedAccum - pausedSince) / 1000));
+                document.getElementById("liveTimerBadge").textContent = `⏱️ ${fmtTime(liveElapsedSec)}`;
+            };
+            tick();
+            if (!room.paused) liveTimerInterval = setInterval(tick, 1000);
         }
 
         function showLiveGiftBanner(sender, emoji, name, cost) {
+            if (!liveSettings.giftAlerts) return;
             giftBanner.textContent = `🎁 ${sender} a envoyé ${emoji} ${name} (${cost || 0} 🪙)`;
             giftBanner.classList.remove("hidden");
             clearTimeout(giftBannerTimer);
@@ -525,21 +607,11 @@
             if (!room) return;
 
             const seats = [{
-                uid: room.hostUid || "host",
-                name: room.hostName || "Animateur",
-                avatar: room.hostAvatar || DEFAULT_AVATAR,
-                isHost: true,
-                muted: Boolean(room.hostMuted)
+                uid: room.hostUid || "host", name: room.hostName || "Animateur",
+                avatar: room.hostAvatar || DEFAULT_AVATAR, isHost: true, muted: Boolean(room.hostMuted)
             }];
-
             Object.entries(room.panel || {}).slice(0, MAX_PANEL_SEATS - 1).forEach(([uid, p]) => {
-                seats.push({
-                    uid,
-                    name: p.name || "Invité",
-                    avatar: p.avatar || DEFAULT_AVATAR,
-                    isHost: false,
-                    muted: Boolean(p.muted)
-                });
+                seats.push({ uid, name: p.name || "Invité", avatar: p.avatar || DEFAULT_AVATAR, isHost: false, muted: Boolean(p.muted) });
             });
 
             applyGridLayout(seats.length);
@@ -549,25 +621,20 @@
             seats.forEach(seat => {
                 const div = document.createElement("div");
                 div.className = `seat ${seat.isHost ? "host" : ""}`;
-
                 const isSelf = currentUser && seat.uid === currentUser.uid;
                 const remoteEntry = LiveKitBridge.remoteTracks.get(seat.uid);
 
-                if (remoteEntry?.videoEl && room.active) {
-                    remoteEntry.videoEl.autoplay = true;
-                    remoteEntry.videoEl.playsInline = true;
+                if (remoteEntry?.videoEl && room.active && !room.paused) {
+                    remoteEntry.videoEl.autoplay = true; remoteEntry.videoEl.playsInline = true;
                     div.appendChild(remoteEntry.videoEl);
-                } else if (isSelf && localStream && camEnabled && room.active) {
+                } else if (isSelf && localStream && camEnabled && room.active && !room.paused) {
                     const vid = document.createElement("video");
-                    vid.autoplay = true;
-                    vid.playsInline = true;
-                    vid.muted = true;
-                    vid.srcObject = localStream;
+                    vid.autoplay = true; vid.playsInline = true; vid.muted = true; vid.srcObject = localStream;
                     div.appendChild(vid);
                 } else {
                     const ph = document.createElement("div");
                     ph.className = "seat-placeholder";
-                    ph.innerHTML = `<img src="${esc(seat.avatar)}" alt="${esc(seat.name)}"><div style="font-size:12px; color:#cbd5e1;">${room.active ? (livekitConnected ? "Audio SFU" : "En direct") : "En attente"}</div>`;
+                    ph.innerHTML = `<img src="${esc(seat.avatar)}" alt="${esc(seat.name)}"><div style="font-size:12px; color:#cbd5e1;">${room.paused ? "En pause" : (room.active ? "En direct" : "En attente")}</div>`;
                     div.appendChild(ph);
                 }
 
@@ -579,51 +646,124 @@
                 if (hostCanModerate && !seat.isHost) {
                     const ctrls = document.createElement("div");
                     ctrls.className = "seat-controls";
-
                     const muteBtn = document.createElement("button");
-                    muteBtn.type = "button";
-                    muteBtn.className = "seat-btn";
-                    muteBtn.textContent = seat.muted ? "🔊" : "🔇";
+                    muteBtn.type = "button"; muteBtn.className = "seat-btn"; muteBtn.textContent = seat.muted ? "🔊" : "🔇";
                     muteBtn.onclick = () => update(ref(database, `live_rooms/${currentRoomId}/panel/${seat.uid}`), { muted: !seat.muted });
-
                     const kickBtn = document.createElement("button");
-                    kickBtn.type = "button";
-                    kickBtn.className = "seat-btn danger";
-                    kickBtn.textContent = "✕";
+                    kickBtn.type = "button"; kickBtn.className = "seat-btn danger"; kickBtn.textContent = "✕";
                     kickBtn.onclick = () => remove(ref(database, `live_rooms/${currentRoomId}/panel/${seat.uid}`));
-
                     const banBtn = document.createElement("button");
-                    banBtn.type = "button";
-                    banBtn.className = "seat-btn danger";
-                    banBtn.textContent = "⛔";
-                    banBtn.title = "Bannir du salon";
+                    banBtn.type = "button"; banBtn.className = "seat-btn danger"; banBtn.textContent = "⛔";
                     banBtn.onclick = async () => {
                         await set(ref(database, `live_rooms/${currentRoomId}/banned/${seat.uid}`), true);
                         await remove(ref(database, `live_rooms/${currentRoomId}/panel/${seat.uid}`));
                     };
-
                     ctrls.append(muteBtn, kickBtn, banBtn);
                     div.appendChild(ctrls);
                 }
-
                 panelStage.appendChild(div);
             });
         }
 
         function clearRoomListeners() {
-            unsubs.forEach(fn => fn());
-            unsubs = [];
+            unsubs.forEach(fn => fn()); unsubs = [];
             if (followersUnsub) { followersUnsub(); followersUnsub = null; }
-            watchedFollowerUid = null;
-            seenGiftKeys.clear();
-            initialGiftsLoaded = false;
+            watchedFollowerUid = null; seenGiftKeys.clear(); initialGiftsLoaded = false;
         }
-
         function watchRef(path, cb) {
             const r = ref(database, path);
             const handler = onValue(r, cb);
             unsubs.push(() => off(r, "value", handler));
         }
+
+        // CHARGEMENT PROFILS USERS + INVITATION PAR LOTS
+        async function loadUsersDirectory() {
+            try {
+                const snap = await get(ref(database, "users"));
+                if (!snap.exists()) return;
+                const raw = snap.val();
+                allUsersProfiles = Object.entries(raw)
+                    .map(([uid, u]) => ({ uid, fullName: u.fullName || u.name || "Membre", avatar: u.profileMediaUrl || DEFAULT_AVATAR, city: u.city || "" }))
+                    .filter(u => u.uid !== currentUser?.uid);
+                document.getElementById("inviteProgressText").textContent = `Profils chargés : ${allUsersProfiles.length}`;
+                renderMembersList("");
+            } catch (_) {}
+        }
+
+        function renderMembersList(filter) {
+            const list = document.getElementById("membersList");
+            list.replaceChildren();
+            const q = filter.toLowerCase().trim();
+            const matches = allUsersProfiles.filter(u => u.fullName.toLowerCase().includes(q) || u.city.toLowerCase().includes(q)).slice(0, 80);
+
+            if (!matches.length) {
+                list.innerHTML = `<div style="color:var(--muted); font-size:12px;">Aucun profil trouvé.</div>`;
+                return;
+            }
+            matches.forEach(u => {
+                const row = document.createElement("div");
+                row.className = "req-card";
+                const already = invitedUids.has(u.uid);
+                row.innerHTML = `
+                    <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                        <img src="${esc(u.avatar)}" alt="${esc(u.fullName)}">
+                        <div style="min-width:0;">
+                            <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(u.fullName)}</div>
+                            <div style="font-size:11px; color:var(--muted);">${esc(u.city || "Membre")}</div>
+                        </div>
+                    </div>
+                `;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `btn ${already ? "" : "gold"}`;
+                btn.textContent = already ? "✅ Invité" : "Inviter";
+                btn.onclick = async () => {
+                    await sendLiveInvite(u.uid);
+                    btn.textContent = "✅ Invité";
+                    btn.className = "btn";
+                };
+                row.appendChild(btn);
+                list.appendChild(row);
+            });
+        }
+
+        async function sendLiveInvite(targetUid) {
+            if (!currentUser) return;
+            invitedUids.add(targetUid);
+            await set(ref(database, `live_invites/${targetUid}/${currentRoomId}`), {
+                roomId: currentRoomId,
+                title: currentRoomData?.title || `Direct de ${currentProfile.fullName}`,
+                fromUid: currentUser.uid,
+                fromName: currentProfile.fullName,
+                ts: Date.now()
+            }).catch(() => {});
+        }
+
+        document.getElementById("memberSearchInput").oninput = (e) => renderMembersList(e.target.value);
+
+        document.getElementById("inviteBatchBtn").onclick = async () => {
+            if (!allUsersProfiles.length) return alert("Aucun profil dans users.");
+            const targets = allUsersProfiles.filter(u => !invitedUids.has(u.uid));
+            if (!targets.length) return alert("Tous les profils chargés ont déjà été invités.");
+
+            batchCancelFlag = false;
+            document.getElementById("stopBatchBtn").classList.remove("hidden");
+            let sent = 0;
+
+            for (let i = 0; i < targets.length; i += INVITE_BATCH_SIZE) {
+                if (batchCancelFlag) break;
+                const chunk = targets.slice(i, i + INVITE_BATCH_SIZE);
+                await Promise.all(chunk.map(u => sendLiveInvite(u.uid)));
+                sent += chunk.length;
+                document.getElementById("inviteProgressText").textContent = `Invitations envoyées : ${sent}/${targets.length} (lots de ${INVITE_BATCH_SIZE})`;
+                if (i + INVITE_BATCH_SIZE < targets.length) {
+                    await new Promise(r => setTimeout(r, INVITE_BATCH_DELAY_MS));
+                }
+            }
+            document.getElementById("stopBatchBtn").classList.add("hidden");
+            renderMembersList(document.getElementById("memberSearchInput").value);
+        };
+        document.getElementById("stopBatchBtn").onclick = () => { batchCancelFlag = true; };
 
         function subscribeLobby() {
             if (lobbyUnsub) { lobbyUnsub(); lobbyUnsub = null; }
@@ -638,12 +778,7 @@
                     if (selectedCategory === "prive") return r.privacy === "private";
                     return r.category === selectedCategory;
                 });
-
-                if (!filtered.length) {
-                    grid.innerHTML = `<div style="color:var(--muted); font-size:12px;">Aucun direct actif dans cette catégorie.</div>`;
-                    return;
-                }
-
+                if (!filtered.length) { grid.innerHTML = `<div style="color:var(--muted); font-size:12px;">Aucun direct actif dans cette catégorie.</div>`; return; }
                 filtered.forEach(([id, r]) => {
                     const card = document.createElement("div");
                     card.className = "live-card";
@@ -653,7 +788,7 @@
                         <div class="live-card-meta">
                             <h4>${esc(r.title || "Direct LOVE BÉBÉ")}</h4>
                             <p>${esc(r.hostName || "Animateur")} • 👁️ ${viewers}</p>
-                            <span class="tag-mini">${r.privacy === "private" ? "🔒 Privé" : "🔴 EN DIRECT"}</span>
+                            <span class="tag-mini">${r.paused ? "⏸ EN PAUSE" : (r.privacy === "private" ? "🔒 Privé" : "🔴 EN DIRECT")}</span>
                         </div>
                     `;
                     card.onclick = () => joinRoom(id, r);
@@ -673,7 +808,7 @@
                 Object.values(snap.val()).slice(-20).reverse().forEach(h => {
                     const div = document.createElement("div");
                     div.className = "msg-item";
-                    div.innerHTML = `<strong>${esc(h.title)}</strong><div style="color:var(--muted);">${esc(h.hostName)} • ❤️ ${h.likes || 0}</div>`;
+                    div.innerHTML = `<strong>${esc(h.title)}</strong><div style="color:var(--muted);">${esc(h.hostName)} • 💎 ${h.gains || 0} 🪙 • ⏱️ ${esc(h.duration || "00:00")}</div>`;
                     box.appendChild(div);
                 });
             });
@@ -681,19 +816,12 @@
         }
 
         async function joinRoom(roomId, roomPreview = null) {
-            if (currentUser && roomPreview?.banned?.[currentUser.uid]) {
-                return alert("Vous avez été retiré de ce direct.");
-            }
+            if (currentUser && roomPreview?.banned?.[currentUser.uid]) return alert("Vous avez été retiré de ce direct.");
             if (roomPreview?.privacy === "private" && roomPreview.hostUid !== currentUser?.uid) {
                 const pin = prompt("Entrez le code d'accès de ce direct privé :");
-                if (!pin || pin.trim() !== String(roomPreview.pin || "")) {
-                    return alert("Code d'accès incorrect.");
-                }
+                if (!pin || pin.trim() !== String(roomPreview.pin || "")) return alert("Code d'accès incorrect.");
             }
-
-            if (currentUser && currentRoomId !== roomId) {
-                remove(ref(database, `live_rooms/${currentRoomId}/viewers/${currentUser.uid}`)).catch(() => {});
-            }
+            if (currentUser && currentRoomId !== roomId) remove(ref(database, `live_rooms/${currentRoomId}/viewers/${currentUser.uid}`)).catch(() => {});
 
             currentRoomId = roomId;
             updateShareLinks();
@@ -705,27 +833,36 @@
                 await set(viewerRef, { name: currentProfile.fullName, joinedAt: Date.now() }).catch(() => {});
             }
 
-            watchRef(`live_rooms/${currentRoomId}`, async (snap) => {
+            watchRef(`live_rooms/${currentRoomId}`, (snap) => {
                 const r = snap.val();
                 currentRoomData = r;
                 if (!r) return;
 
-                if (currentUser && r.banned?.[currentUser.uid]) {
-                    alert("Vous avez été exclu du direct.");
-                    return joinRoom("salon_general");
-                }
+                if (currentUser && r.banned?.[currentUser.uid]) { alert("Vous avez été exclu du direct."); return joinRoom("salon_general"); }
 
                 updateShareLinks();
+                const viewersCount = r.viewers ? Object.keys(r.viewers).length : 0;
+                if (viewersCount > peakViewers) peakViewers = viewersCount;
+
                 document.getElementById("roomTitle").textContent = r.title || "Salon LOVE BÉBÉ";
                 document.getElementById("roomSubtitle").textContent = `Animateur : ${r.hostName || "Membre"} • ${r.privacy === "private" ? "Privé" : "Public"}`;
                 document.getElementById("hostAvatar").src = r.hostAvatar || DEFAULT_AVATAR;
-                document.getElementById("liveStateBadge").textContent = r.active ? "🔴 EN DIRECT" : "HORS DIRECT";
-                document.getElementById("viewersCount").textContent = `👁️ ${r.viewers ? Object.keys(r.viewers).length : 0}`;
+                document.getElementById("viewersCount").textContent = `👁️ ${viewersCount}`;
                 document.getElementById("likesCount").textContent = `❤️ ${r.likes || 0}`;
+
+                const stateBadge = document.getElementById("liveStateBadge");
+                if (!r.active) { stateBadge.textContent = "HORS DIRECT"; stateBadge.className = "badge live"; }
+                else if (r.paused) { stateBadge.textContent = "⏸ EN PAUSE"; stateBadge.className = "badge paused"; }
+                else { stateBadge.textContent = "🔴 EN DIRECT"; stateBadge.className = "badge live"; }
+
+                pauseOverlay.classList.toggle("hidden", !(r.active && r.paused));
+                updateLiveTimer(r);
 
                 const host = isHost();
                 const onPanel = isOnPanel();
                 document.getElementById("goLiveBtn").classList.toggle("hidden", host && r.active);
+                document.getElementById("pauseLiveBtn").classList.toggle("hidden", !host || !r.active);
+                document.getElementById("pauseLiveBtn").textContent = r.paused ? "▶ Reprendre" : "⏸ Pause";
                 document.getElementById("endLiveBtn").classList.toggle("hidden", !host || !r.active);
                 document.getElementById("requestSeatBtn").classList.toggle("hidden", host || onPanel);
                 document.getElementById("leaveSeatBtn").classList.toggle("hidden", host || !onPanel);
@@ -734,7 +871,6 @@
                     localStream.getAudioTracks().forEach(t => t.enabled = false);
                     micEnabled = false;
                 }
-
                 if (r.hostUid) watchFollowers(r.hostUid);
                 renderPanelSeats(r);
             });
@@ -759,37 +895,24 @@
                 box.replaceChildren();
                 const entries = snap.exists() ? Object.entries(snap.val()) : [];
                 document.getElementById("reqBadge").textContent = entries.length;
-                if (!entries.length) {
-                    box.innerHTML = `<div style="color:var(--muted); font-size:12px;">Aucune demande en attente.</div>`;
-                    return;
-                }
+                if (!entries.length) { box.innerHTML = `<div style="color:var(--muted); font-size:12px;">Aucune demande en attente.</div>`; return; }
                 entries.forEach(([uid, req]) => {
                     const card = document.createElement("div");
                     card.className = "req-card";
                     card.innerHTML = `<div><strong>${esc(req.name)}</strong><div style="font-size:11px; color:var(--muted);">Demande le plateau</div></div>`;
                     if (isHost()) {
-                        const acts = document.createElement("div");
-                        acts.className = "req-actions";
-                        const accept = document.createElement("button");
-                        accept.type = "button";
-                        accept.className = "btn go";
-                        accept.textContent = "Accepter";
+                        const acts = document.createElement("div"); acts.className = "req-actions";
+                        const accept = document.createElement("button"); accept.type = "button"; accept.className = "btn go"; accept.textContent = "Accepter";
                         accept.onclick = async () => {
                             const pSnap = await get(ref(database, `live_rooms/${currentRoomId}/panel`));
                             const count = pSnap.exists() ? Object.keys(pSnap.val()).length : 0;
                             if (count >= MAX_PANEL_SEATS - 1) return alert("Plateau complet (20 max).");
-                            await set(ref(database, `live_rooms/${currentRoomId}/panel/${uid}`), {
-                                name: req.name, avatar: req.avatar || DEFAULT_AVATAR, muted: false, joinedAt: Date.now()
-                            });
+                            await set(ref(database, `live_rooms/${currentRoomId}/panel/${uid}`), { name: req.name, avatar: req.avatar || DEFAULT_AVATAR, muted: false, joinedAt: Date.now() });
                             await remove(ref(database, `live_rooms/${currentRoomId}/requests/${uid}`));
                         };
-                        const refuse = document.createElement("button");
-                        refuse.type = "button";
-                        refuse.className = "btn stop";
-                        refuse.textContent = "Refuser";
+                        const refuse = document.createElement("button"); refuse.type = "button"; refuse.className = "btn stop"; refuse.textContent = "Refuser";
                         refuse.onclick = () => remove(ref(database, `live_rooms/${currentRoomId}/requests/${uid}`));
-                        acts.append(accept, refuse);
-                        card.appendChild(acts);
+                        acts.append(accept, refuse); card.appendChild(acts);
                     }
                     box.appendChild(card);
                 });
@@ -798,28 +921,16 @@
             watchRef(`live_rooms/${currentRoomId}/gifts`, (snap) => {
                 const box = document.getElementById("tabGifts");
                 box.replaceChildren();
-                if (!snap.exists()) {
-                    box.innerHTML = `<div style="color:var(--muted); font-size:12px;">Aucun cadeau envoyé.</div>`;
-                    return;
-                }
+                if (!snap.exists()) { box.innerHTML = `<div style="color:var(--muted); font-size:12px;">Aucun cadeau envoyé.</div>`; return; }
                 const entries = Object.entries(snap.val());
                 entries.slice(-30).reverse().forEach(([, g]) => {
-                    const div = document.createElement("div");
-                    div.className = "msg-item gift";
+                    const div = document.createElement("div"); div.className = "msg-item gift";
                     div.innerHTML = `<strong>${esc(g.sender)}</strong> ${esc(g.emoji)} ${esc(g.name)} (${esc(g.cost || 0)} 🪙)`;
                     box.appendChild(div);
                 });
-                if (!initialGiftsLoaded) {
-                    entries.forEach(([k]) => seenGiftKeys.add(k));
-                    initialGiftsLoaded = true;
-                    return;
-                }
+                if (!initialGiftsLoaded) { entries.forEach(([k]) => seenGiftKeys.add(k)); initialGiftsLoaded = true; return; }
                 entries.forEach(([k, g]) => {
-                    if (!seenGiftKeys.has(k)) {
-                        seenGiftKeys.add(k);
-                        spawnFx(g.emoji, g.name);
-                        showLiveGiftBanner(g.sender || "Membre", g.emoji || "🌹", g.name || "Cadeau", g.cost || 0);
-                    }
+                    if (!seenGiftKeys.has(k)) { seenGiftKeys.add(k); spawnFx(g.emoji, g.name); showLiveGiftBanner(g.sender || "Membre", g.emoji || "🌹", g.name || "Cadeau", g.cost || 0); }
                 });
             });
         }
@@ -832,8 +943,7 @@
             const h = onValue(fRef, (snap) => {
                 const obj = snap.val() || {};
                 document.getElementById("followersCount").textContent = `⭐ ${Object.keys(obj).length} abonnés`;
-                const btn = document.getElementById("followHostBtn");
-                btn.textContent = currentUser && obj[currentUser.uid] ? "✅ Suivi" : "➕ Suivre";
+                document.getElementById("followHostBtn").textContent = currentUser && obj[currentUser.uid] ? "✅ Suivi" : "➕ Suivre";
             });
             followersUnsub = () => off(fRef, "value", h);
         }
@@ -847,11 +957,7 @@
 
         // MENU PARTAGE
         const shareMenu = document.getElementById("shareMenu");
-        document.getElementById("shareLiveBtn").onclick = (e) => {
-            e.stopPropagation();
-            updateShareLinks();
-            shareMenu.classList.toggle("hidden");
-        };
+        document.getElementById("shareLiveBtn").onclick = (e) => { e.stopPropagation(); updateShareLinks(); shareMenu.classList.toggle("hidden"); };
         document.addEventListener("click", () => shareMenu.classList.add("hidden"));
         document.getElementById("shareCopyBtn").onclick = async () => {
             const url = `${location.origin}${location.pathname}?room=${encodeURIComponent(currentRoomId)}`;
@@ -860,76 +966,73 @@
         };
         document.getElementById("shareNativeBtn").onclick = async () => {
             const url = `${location.origin}${location.pathname}?room=${encodeURIComponent(currentRoomId)}`;
-            if (navigator.share) {
-                await navigator.share({ title: "LOVE BÉBÉ LIVE", text: currentRoomData?.title || "Direct LOVE BÉBÉ", url }).catch(() => {});
-            } else {
-                alert("Utilisez WhatsApp, Telegram, Facebook ou Copier le lien.");
-            }
+            if (navigator.share) await navigator.share({ title: "LOVE BÉBÉ LIVE", text: currentRoomData?.title || "Direct LOVE BÉBÉ", url }).catch(() => {});
+            else alert("Utilisez WhatsApp, Telegram, Facebook ou Copier le lien.");
         };
 
-        // MENU CADEAUX
+        // MENU CADEAUX & ONGLETS
         const giftsDrawer = document.getElementById("giftsDrawer");
         document.getElementById("toggleGiftsMenuBtn").onclick = () => giftsDrawer.classList.toggle("hidden");
         document.getElementById("closeGiftsMenuBtn").onclick = () => giftsDrawer.classList.add("hidden");
 
-        // CATÉGORIES & ONGLETS
         document.querySelectorAll(".cat-chip").forEach(btn => {
-            btn.onclick = () => {
-                document.querySelectorAll(".cat-chip").forEach(c => c.classList.remove("active"));
-                btn.classList.add("active");
-                selectedCategory = btn.dataset.cat;
-                subscribeLobby();
-            };
+            btn.onclick = () => { document.querySelectorAll(".cat-chip").forEach(c => c.classList.remove("active")); btn.classList.add("active"); selectedCategory = btn.dataset.cat; subscribeLobby(); };
         });
 
         document.querySelectorAll(".tab-btn").forEach(btn => {
             btn.onclick = () => {
-                document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-                btn.classList.add("active");
+                document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active");
                 const t = btn.dataset.tab;
                 document.getElementById("tabChat").classList.toggle("hidden", t !== "chat");
+                document.getElementById("tabMembers").classList.toggle("hidden", t !== "members");
                 document.getElementById("tabInvites").classList.toggle("hidden", t !== "invites");
                 document.getElementById("tabGifts").classList.toggle("hidden", t !== "gifts");
                 document.getElementById("tabHistory").classList.toggle("hidden", t !== "history");
             };
         });
 
-        // MODAL CRÉATION
+        // CRÉATION, PAUSE & FIN DE LIVE
         const createModal = document.getElementById("createModal");
         const privacySelect = document.getElementById("newLivePrivacy");
         const pinInput = document.getElementById("newLivePin");
         privacySelect.onchange = () => pinInput.classList.toggle("hidden", privacySelect.value !== "private");
-        document.getElementById("openCreateModalBtn").onclick = () => createModal.classList.remove("hidden");
+        document.getElementById("openCreateModalBtn").onclick = () => {
+            document.getElementById("newLiveTitle").value = liveSettings.defaultTitle || "";
+            document.getElementById("newLiveCategory").value = liveSettings.defaultCategory || "populaires";
+            privacySelect.value = liveSettings.defaultPrivacy || "public";
+            pinInput.value = liveSettings.defaultPin || "";
+            pinInput.classList.toggle("hidden", privacySelect.value !== "private");
+            createModal.classList.remove("hidden");
+        };
         document.getElementById("cancelCreateModal").onclick = () => createModal.classList.add("hidden");
 
         async function startBroadcast(roomId, meta = {}) {
             if (!currentUser) return;
             try {
-                localStream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode, width: { ideal: 640 }, height: { ideal: 480 } },
-                    audio: true
-                });
-                micEnabled = true;
-                camEnabled = true;
+                localStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode, width: { ideal: 640 }, height: { ideal: 480 } }, audio: true });
+                micEnabled = Boolean(liveSettings.startMicOn);
+                camEnabled = Boolean(liveSettings.startCamOn);
+                localStream.getAudioTracks().forEach(t => t.enabled = micEnabled);
+                localStream.getVideoTracks().forEach(t => t.enabled = camEnabled);
+                document.getElementById("toggleMicBtn").classList.toggle("active-off", !micEnabled);
+                document.getElementById("toggleCamBtn").classList.toggle("active-off", !camEnabled);
+
+                peakViewers = 1;
+                sessionStartGains = sessionGains;
+
                 const roomRef = ref(database, `live_rooms/${roomId}`);
                 onDisconnect(roomRef).update({ active: false }).catch(() => {});
                 await set(roomRef, {
-                    active: true,
-                    title: meta.title || `Direct de ${currentProfile.fullName}`,
-                    category: meta.category || "populaires",
-                    privacy: meta.privacy || "public",
-                    pin: meta.pin || "",
-                    hostUid: currentUser.uid,
-                    hostName: currentProfile.fullName,
-                    hostAvatar: currentProfile.avatar,
-                    hostMuted: false,
-                    likes: 0,
-                    startedAt: Date.now()
+                    active: true, paused: false, pausedAccumMs: 0, pausedAt: 0,
+                    title: meta.title || liveSettings.defaultTitle || `Direct de ${currentProfile.fullName}`,
+                    category: meta.category || liveSettings.defaultCategory || "populaires",
+                    privacy: meta.privacy || liveSettings.defaultPrivacy || "public",
+                    pin: meta.pin || liveSettings.defaultPin || "",
+                    hostUid: currentUser.uid, hostName: currentProfile.fullName, hostAvatar: currentProfile.avatar,
+                    hostMuted: !micEnabled, likes: 0, startedAt: Date.now()
                 });
                 await joinRoom(roomId);
-            } catch (_) {
-                alert("Accès caméra/micro refusé.");
-            }
+            } catch (_) { alert("Accès caméra/micro refusé."); }
         }
 
         document.getElementById("confirmCreateLive").onclick = async () => {
@@ -942,38 +1045,60 @@
             await startBroadcast(roomId, { title, category, privacy, pin });
         };
 
-        document.getElementById("goLiveBtn").onclick = () => startBroadcast(currentRoomId, {
-            title: currentRoomData?.title || `Direct de ${currentProfile.fullName}`
-        });
+        document.getElementById("goLiveBtn").onclick = () => startBroadcast(currentRoomId, { title: currentRoomData?.title || liveSettings.defaultTitle || `Direct de ${currentProfile.fullName}` });
+
+        document.getElementById("pauseLiveBtn").onclick = async () => {
+            if (!isHost() || !currentRoomData?.active) return;
+            if (!currentRoomData.paused) {
+                await update(ref(database, `live_rooms/${currentRoomId}`), { paused: true, pausedAt: Date.now() });
+            } else {
+                const extra = currentRoomData.pausedAt ? (Date.now() - currentRoomData.pausedAt) : 0;
+                await update(ref(database, `live_rooms/${currentRoomId}`), {
+                    paused: false, pausedAt: 0, pausedAccumMs: Number(currentRoomData.pausedAccumMs || 0) + extra
+                });
+            }
+        };
 
         document.getElementById("endLiveBtn").onclick = async () => {
             if (!isHost()) return;
+            const earnedInSession = Math.max(0, sessionGains - sessionStartGains);
+            const durationStr = fmtTime(liveElapsedSec);
+            const likesFinal = currentRoomData?.likes || 0;
+
             if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
             await LiveKitBridge.disconnect();
             await push(ref(database, "live_history"), {
-                roomId: currentRoomId,
-                title: currentRoomData?.title || "Direct LOVE BÉBÉ",
-                hostName: currentProfile.fullName,
-                likes: currentRoomData?.likes || 0,
-                endedAt: Date.now()
+                roomId: currentRoomId, title: currentRoomData?.title || "Direct LOVE BÉBÉ",
+                hostName: currentProfile.fullName, likes: likesFinal, gains: earnedInSession, duration: durationStr, endedAt: Date.now()
             });
-            await update(ref(database, `live_rooms/${currentRoomId}`), { active: false, panel: null, requests: null });
-        };
+            await update(ref(database, `live_rooms/${currentRoomId}`), { active: false, paused: false, panel: null, requests: null });
 
+            document.getElementById("summaryTitle").textContent = currentRoomData?.title || "Direct terminé";
+            document.getElementById("sumGains").textContent = `${earnedInSession} 🪙`;
+            document.getElementById("sumDuration").textContent = durationStr;
+            document.getElementById("sumLikes").textContent = `${likesFinal} ❤️`;
+            document.getElementById("sumViewers").textContent = `${peakViewers} 👁️`;
+            document.getElementById("summaryModal").classList.remove("hidden");
+        };
+        document.getElementById("closeSummaryBtn").onclick = () => document.getElementById("summaryModal").classList.add("hidden");
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden && liveSettings.autoPauseOnHidden && isHost() && currentRoomData?.active && !currentRoomData.paused) {
+                update(ref(database, `live_rooms/${currentRoomId}`), { paused: true, pausedAt: Date.now() }).catch(() => {});
+            }
+        });
+
+        // PLATEAU & CONTRÔLES
         document.getElementById("requestSeatBtn").onclick = async () => {
             if (!currentUser || !currentRoomData?.active) return alert("Aucun direct actif.");
-            await set(ref(database, `live_rooms/${currentRoomId}/requests/${currentUser.uid}`), {
-                name: currentProfile.fullName, avatar: currentProfile.avatar, ts: Date.now()
-            });
+            await set(ref(database, `live_rooms/${currentRoomId}/requests/${currentUser.uid}`), { name: currentProfile.fullName, avatar: currentProfile.avatar, ts: Date.now() });
             alert("Demande envoyée à l'animateur !");
         };
-
         document.getElementById("leaveSeatBtn").onclick = async () => {
             if (!currentUser) return;
             await remove(ref(database, `live_rooms/${currentRoomId}/panel/${currentUser.uid}`));
             await LiveKitBridge.disconnect();
         };
-
         document.getElementById("toggleMicBtn").onclick = async () => {
             micEnabled = !micEnabled;
             if (localStream) localStream.getAudioTracks().forEach(t => t.enabled = micEnabled);
@@ -981,7 +1106,6 @@
             document.getElementById("toggleMicBtn").classList.toggle("active-off", !micEnabled);
             if (isHost()) await update(ref(database, `live_rooms/${currentRoomId}`), { hostMuted: !micEnabled });
         };
-
         document.getElementById("toggleCamBtn").onclick = () => {
             camEnabled = !camEnabled;
             if (localStream) localStream.getVideoTracks().forEach(t => t.enabled = camEnabled);
@@ -989,107 +1113,47 @@
             document.getElementById("toggleCamBtn").classList.toggle("active-off", !camEnabled);
             renderPanelSeats(currentRoomData);
         };
-
         document.getElementById("switchCamBtn").onclick = async () => {
             if (!localStream) return;
-            const prevMode = facingMode;
-            facingMode = facingMode === "user" ? "environment" : "user";
-            const oldStream = localStream;
+            const prev = facingMode; facingMode = facingMode === "user" ? "environment" : "user";
+            const old = localStream;
             try {
-                const nextStream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode, width: { ideal: 640 }, height: { ideal: 480 } },
-                    audio: true
-                });
-                nextStream.getAudioTracks().forEach(t => t.enabled = micEnabled);
-                nextStream.getVideoTracks().forEach(t => t.enabled = camEnabled);
-                oldStream.getTracks().forEach(t => t.stop());
-                localStream = nextStream;
-                renderPanelSeats(currentRoomData);
-            } catch (_) {
-                facingMode = prevMode;
-            }
+                const next = await navigator.mediaDevices.getUserMedia({ video: { facingMode, width: { ideal: 640 }, height: { ideal: 480 } }, audio: true });
+                next.getAudioTracks().forEach(t => t.enabled = micEnabled); next.getVideoTracks().forEach(t => t.enabled = camEnabled);
+                old.getTracks().forEach(t => t.stop()); localStream = next; renderPanelSeats(currentRoomData);
+            } catch (_) { facingMode = prev; }
         };
-
         document.getElementById("sendLikeBtn").onclick = async () => {
             spawnFx("❤️");
             await runTransaction(ref(database, `live_rooms/${currentRoomId}/likes`), n => (n || 0) + 1).catch(() => {});
         };
 
-        // ENVOI CADEAU : VÉRIFICATION CONNEXION + SOLDE DB + CONFIRMATION + DÉBIT ATOMIQUE + ENREGISTREMENT
+        // ENVOI CADEAUX
         document.querySelectorAll(".gift-btn").forEach(btn => {
             btn.onclick = async () => {
                 if (isSendingGift) return;
-                if (!auth.currentUser || !currentUser) {
-                    const goLogin = confirm("Vous devez être connecté pour envoyer un cadeau. Aller à la connexion ?");
-                    if (goLogin) window.location.href = "connexion.html";
-                    return;
-                }
-
-                const cost = parseInt(btn.dataset.cost, 10) || 5;
-                const emoji = btn.dataset.gift;
-                const name = btn.dataset.name;
-
+                if (!auth.currentUser || !currentUser) { if (confirm("Connexion requise. Aller à connexion.html ?")) location.href = "connexion.html"; return; }
+                const cost = parseInt(btn.dataset.cost, 10) || 5, emoji = btn.dataset.gift, name = btn.dataset.name;
                 isSendingGift = true;
                 try {
                     const latestBalance = await readWalletBalance(currentUser.uid);
-                    coinsBalance = latestBalance;
-                    document.getElementById("walletBadge").textContent = `🪙 ${coinsBalance} pièces`;
+                    coinsBalance = latestBalance; document.getElementById("walletBadge").textContent = `🪙 ${coinsBalance} pièces`;
+                    if (latestBalance < cost) { if (confirm(`Solde insuffisant (${latestBalance} 🪙 / ${cost} 🪙). Ouvrir portefeuille.html ?`)) location.href = "portefeuille.html"; return; }
+                    if (!confirm(`Confirmer l'envoi de ${emoji} ${name} (${cost} 🪙) ?`)) return;
 
-                    if (latestBalance < cost) {
-                        const goWallet = confirm(
-                            `Solde insuffisant dans votre Portefeuille LOVE BÉBÉ (${latestBalance} 🪙 / ${cost} 🪙 requis).\nOuvrir portefeuille.html pour recharger via FedaPay ?`
-                        );
-                        if (goWallet) window.location.href = "portefeuille.html";
-                        return;
-                    }
-
-                    const ok = confirm(
-                        `Confirmer l'envoi de ${emoji} ${name} (${cost} 🪙) ?\nSolde actuel : ${latestBalance} 🪙 → Nouveau solde : ${latestBalance - cost} 🪙`
-                    );
-                    if (!ok) return;
-
-                    const soldeRef = ref(database, `${WALLET_ROOT}/${currentUser.uid}/solde`);
-                    const tx = await runTransaction(soldeRef, (cur) => {
-                        const val = typeof cur === "number" ? cur : latestBalance;
-                        return val >= cost ? val - cost : undefined;
-                    });
-                    if (!tx.committed) {
-                        return alert("Solde insuffisant ou transaction annulée.");
-                    }
+                    const tx = await runTransaction(ref(database, `${WALLET_ROOT}/${currentUser.uid}/solde`), cur => (typeof cur === "number" ? cur : latestBalance) >= cost ? (typeof cur === "number" ? cur : latestBalance) - cost : undefined);
+                    if (!tx.committed) return alert("Solde insuffisant ou transaction annulée.");
 
                     const hostUid = currentRoomData?.hostUid;
                     const creatorShare = Math.floor(cost * (1 - COMMISSION_RATE));
-                    if (hostUid && hostUid !== currentUser.uid) {
-                        runTransaction(ref(database, `${WALLET_ROOT}/${hostUid}/gains`), n => (n || 0) + creatorShare).catch(() => {});
-                    }
+                    if (hostUid && hostUid !== currentUser.uid) runTransaction(ref(database, `${WALLET_ROOT}/${hostUid}/gains`), n => (n || 0) + creatorShare).catch(() => {});
 
-                    await push(ref(database, `${WALLET_ROOT}/${currentUser.uid}/transactions`), {
-                        type: "gift_sent",
-                        emoji,
-                        name,
-                        cost,
-                        creatorShare,
-                        roomId: currentRoomId,
-                        hostUid: hostUid || null,
-                        ts: Date.now()
-                    });
-
-                    spawnFx(emoji, name);
-                    showLiveGiftBanner(currentProfile.fullName, emoji, name, cost);
-
-                    await push(ref(database, `live_rooms/${currentRoomId}/gifts`), {
-                        emoji, name, cost, sender: currentProfile.fullName, senderUid: currentUser.uid, ts: Date.now()
-                    });
-                    await push(ref(database, `live_rooms/${currentRoomId}/chat`), {
-                        kind: "gift",
-                        author: currentProfile.fullName,
-                        text: `a envoyé ${emoji} ${name} (${cost} 🪙) !`,
-                        ts: Date.now()
-                    });
+                    await push(ref(database, `${WALLET_ROOT}/${currentUser.uid}/transactions`), { type: "gift_sent", emoji, name, cost, creatorShare, roomId: currentRoomId, hostUid: hostUid || null, ts: Date.now() });
+                    spawnFx(emoji, name); showLiveGiftBanner(currentProfile.fullName, emoji, name, cost);
+                    await push(ref(database, `live_rooms/${currentRoomId}/gifts`), { emoji, name, cost, sender: currentProfile.fullName, senderUid: currentUser.uid, ts: Date.now() });
+                    await push(ref(database, `live_rooms/${currentRoomId}/chat`), { kind: "gift", author: currentProfile.fullName, text: `a envoyé ${emoji} ${name} (${cost} 🪙) !`, ts: Date.now() });
                     giftsDrawer.classList.add("hidden");
-                } finally {
-                    isSendingGift = false;
-                }
+                } finally { isSendingGift = false; }
             };
         });
 
@@ -1098,29 +1162,31 @@
             if (!currentUser || !hostUid || hostUid === currentUser.uid) return;
             const fRef = ref(database, `followers/${hostUid}/${currentUser.uid}`);
             const snap = await get(fRef);
-            if (snap.exists()) await remove(fRef);
-            else await set(fRef, true);
+            if (snap.exists()) await remove(fRef); else await set(fRef, true);
         };
 
         document.getElementById("chatForm").onsubmit = async (e) => {
             e.preventDefault();
             if (isSendingChat || !currentUser) return;
-            const input = document.getElementById("chatInput");
-            const sendBtn = document.getElementById("chatSendBtn");
-            const text = input.value.trim();
+            const input = document.getElementById("chatInput"), sendBtn = document.getElementById("chatSendBtn"), text = input.value.trim();
             if (!text) return;
-            isSendingChat = true;
-            sendBtn.disabled = true;
-            try {
-                await push(ref(database, `live_rooms/${currentRoomId}/chat`), {
-                    kind: "msg", uid: currentUser.uid, author: currentProfile.fullName, text, ts: Date.now()
-                });
-                input.value = "";
-            } finally {
-                isSendingChat = false;
-                sendBtn.disabled = false;
-            }
+            isSendingChat = true; sendBtn.disabled = true;
+            try { await push(ref(database, `live_rooms/${currentRoomId}/chat`), { kind: "msg", uid: currentUser.uid, author: currentProfile.fullName, text, ts: Date.now() }); input.value = ""; }
+            finally { isSendingChat = false; sendBtn.disabled = false; }
         };
+
+        // SYNCHRO TEMPS RÉEL AVEC parametres.html
+        function applyLiveSettings(cfg) {
+            if (!cfg) return;
+            liveSettings = { ...liveSettings, ...cfg };
+            if (isHost() && currentRoomData?.active) {
+                const patch = {};
+                if (cfg.defaultTitle) patch.title = cfg.defaultTitle;
+                if (cfg.defaultCategory) patch.category = cfg.defaultCategory;
+                if (cfg.defaultPrivacy) { patch.privacy = cfg.defaultPrivacy; patch.pin = cfg.defaultPin || ""; }
+                if (Object.keys(patch).length) update(ref(database, `live_rooms/${currentRoomId}`), patch).catch(() => {});
+            }
+        }
 
         onAuthStateChanged(auth, async (user) => {
             if (!user) return window.location.href = "connexion.html";
@@ -1133,19 +1199,34 @@
                 currentProfile = { fullName: u.fullName || user.displayName || "Membre", avatar: u.profileMediaUrl || DEFAULT_AVATAR };
             }
 
+            try {
+                const localCfg = JSON.parse(localStorage.getItem(`lovebebe_live_settings_${user.uid}`) || "null");
+                if (localCfg) applyLiveSettings(localCfg);
+            } catch (_) {}
+
+            if (settingsUnsub) { settingsUnsub(); settingsUnsub = null; }
+            const sRef = ref(database, `users/${user.uid}/live_settings`);
+            const sHandler = onValue(sRef, (s) => { if (s.exists()) applyLiveSettings(s.val()); });
+            settingsUnsub = () => off(sRef, "value", sHandler);
+
             if (walletUnsub) { walletUnsub(); walletUnsub = null; }
             const wRef = ref(database, `${WALLET_ROOT}/${user.uid}/solde`);
             const wHandler = onValue(wRef, async (s) => {
-                if (s.exists() && typeof s.val() === "number") {
-                    coinsBalance = s.val();
-                } else {
-                    const legacy = await get(ref(database, `wallets/${user.uid}/coins`));
-                    coinsBalance = legacy.exists() ? Number(legacy.val() || 0) : 0;
-                }
+                if (s.exists() && typeof s.val() === "number") coinsBalance = s.val();
+                else { const legacy = await get(ref(database, `wallets/${user.uid}/coins`)); coinsBalance = legacy.exists() ? Number(legacy.val() || 0) : 0; }
                 document.getElementById("walletBadge").textContent = `🪙 ${coinsBalance} pièces`;
             });
             walletUnsub = () => off(wRef, "value", wHandler);
 
+            if (gainsUnsub) { gainsUnsub(); gainsUnsub = null; }
+            const gRef = ref(database, `${WALLET_ROOT}/${user.uid}/gains`);
+            const gHandler = onValue(gRef, (s) => {
+                sessionGains = s.exists() ? Number(s.val() || 0) : 0;
+                document.getElementById("gainsBadge").textContent = `💎 Gains : ${sessionGains} 🪙`;
+            });
+            gainsUnsub = () => off(gRef, "value", gHandler);
+
+            await loadUsersDirectory();
             const qRoom = new URLSearchParams(location.search).get("room");
             subscribeLobby();
             subscribeHistoryOnce();
@@ -1153,12 +1234,10 @@
         });
 
         window.addEventListener("beforeunload", () => {
+            clearInterval(liveTimerInterval);
             if (localStream) localStream.getTracks().forEach(t => t.stop());
-            LiveKitBridge.disconnect();
-            clearRoomListeners();
-            if (lobbyUnsub) lobbyUnsub();
-            if (historyUnsub) historyUnsub();
-            if (walletUnsub) walletUnsub();
+            LiveKitBridge.disconnect(); clearRoomListeners();
+            if (lobbyUnsub) lobbyUnsub(); if (historyUnsub) historyUnsub(); if (walletUnsub) walletUnsub(); if (gainsUnsub) gainsUnsub(); if (settingsUnsub) settingsUnsub();
             if (currentUser) remove(ref(database, `live_rooms/${currentRoomId}/viewers/${currentUser.uid}`)).catch(() => {});
         });
     </script>

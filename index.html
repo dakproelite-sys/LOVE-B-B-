@@ -7,6 +7,9 @@
     <title>Love Bébé - L'Élite des Rencontres</title>
 
     <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Love Bébé">
     <meta name="theme-color" content="#FFD700">
 
     <style>
@@ -19,6 +22,7 @@
             --surface: #FFFFFF;
             --surface-soft: #FAFAFA;
             --border-soft: #EAEAEA;
+            --bottom-nav-h: 66px;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
@@ -30,32 +34,33 @@
             display: flex;
             flex-direction: column;
             position: relative;
+            padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
         }
 
-        /* FILIGRANE "GRAVÉ SUR PAPIER" — 0 RECHARGEMENT VISUEL, FUSION DOUCE */
-        body::before {
-            content: "";
+        .bg-watermark {
             position: fixed;
             inset: 0;
-            background: url('https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png') center / min(62vw, 390px) no-repeat;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='58' fill='%23D32F2F' stroke='%23FFD700' stroke-width='4'/%3E%3Ctext x='60' y='74' text-anchor='middle' font-size='44' fill='%23FFD700' font-family='sans-serif'%3E%E2%9D%A4%3C/text%3E%3C/svg%3E");
+            background-position: center;
+            background-size: min(62vw, 390px);
+            background-repeat: no-repeat;
             opacity: 0.08;
             filter: grayscale(100%) contrast(1.15) brightness(0.92);
             mix-blend-mode: multiply;
             pointer-events: none;
             z-index: 0;
             transform: translateZ(0);
-            will-change: transform;
         }
 
         header, .container, footer { position: relative; z-index: 1; }
 
         header {
             background: rgba(255, 255, 255, 0.96);
-            padding: 14px 20px;
+            padding: 12px 18px;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 14px;
+            justify-content: space-between;
+            gap: 10px;
             border-bottom: 4px solid var(--deep-red);
             box-shadow: 0 6px 20px rgba(0,0,0,0.14);
             position: sticky;
@@ -63,37 +68,102 @@
             z-index: 1000;
         }
 
-        .header-top { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; }
-        .header-logo { width: 62px; height: 62px; border-radius: 50%; border: 3px solid var(--primary-gold); object-fit: cover; object-position: top; flex-shrink: 0; }
-        .brand-text { display: flex; flex-direction: column; text-align: center; }
-        .header-title { font-size: 1.8rem; font-weight: 900; color: var(--deep-red); text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; }
-        .header-subtitle { font-size: 11px; color: var(--accent-blue); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; margin-top: 4px; }
-
-        .nav-actions { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 460px; }
-        .nav-btn {
-            flex: 1; background: linear-gradient(135deg, var(--deep-red), var(--dark-red)); color: #fff;
-            padding: 10px 14px; border-radius: 999px; font-weight: 700; text-decoration: none;
-            font-size: 14px; border: none; cursor: pointer; display: inline-flex;
-            align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
+        .header-top { display: flex; align-items: center; justify-content: flex-start; gap: 12px; }
+        .logo-refresh-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            border-radius: 50%;
+            flex-shrink: 0;
+            position: relative;
         }
-        .nav-btn:disabled { opacity: 0.65; cursor: not-allowed; }
-        .nav-btn-blue { background: linear-gradient(135deg, var(--accent-blue), #1565C0); }
+        .header-logo {
+            width: 52px; height: 52px; border-radius: 50%;
+            border: 3px solid var(--primary-gold); object-fit: cover; object-position: top;
+            display: block; pointer-events: none; background: var(--deep-red);
+        }
+        .logo-refresh-btn.is-refreshing .header-logo {
+            animation: logoSpin 0.65s linear infinite;
+        }
+        @keyframes logoSpin { to { transform: rotate(360deg); } }
+
+        .brand-text { display: flex; flex-direction: column; text-align: left; }
+        .header-title { font-size: 1.5rem; font-weight: 900; color: var(--deep-red); text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; }
+        .header-subtitle { font-size: 10px; color: var(--accent-blue); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; margin-top: 3px; }
+
+        .install-pwa-btn {
+            background: linear-gradient(135deg, var(--accent-blue), #1565C0);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .ios-install-hint {
+            background: #FFFDF5;
+            border: 2px solid var(--primary-gold);
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .ios-install-hint button {
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--deep-red);
+            cursor: pointer;
+            padding: 0 4px;
+        }
 
         @media (min-width: 768px) {
-            header { flex-direction: row; justify-content: space-between; padding: 14px 35px; }
-            .header-top { width: auto; justify-content: flex-start; }
-            .brand-text { text-align: left; }
-            .nav-actions { width: auto; }
-            .nav-btn { flex: initial; padding: 10px 20px; }
+            header { padding: 12px 32px; }
         }
 
-        .container { max-width: 1400px; margin: 24px auto; padding: 0 16px; flex: 1; width: 100%; }
+        .container { max-width: 1400px; margin: 20px auto; padding: 0 16px; flex: 1; width: 100%; }
+
         .hero-banner {
-            background: rgba(255, 255, 255, 0.96); border-radius: 16px; padding: 22px 18px;
-            text-align: center; border: 2px solid var(--primary-gold); margin-bottom: 18px;
+            background: rgba(255, 255, 255, 0.96); border-radius: 16px; padding: 18px;
+            text-align: center; border: 2px solid var(--primary-gold); margin-bottom: 14px;
         }
-        .hero-banner h1 { color: var(--deep-red); font-size: 1.7rem; margin-bottom: 8px; }
-        .hero-banner p { color: var(--accent-blue); font-size: 0.95rem; font-weight: 600; }
+        .hero-banner h1 { color: var(--deep-red); font-size: 1.55rem; margin-bottom: 6px; }
+        .hero-banner p { color: var(--accent-blue); font-size: 0.92rem; font-weight: 600; }
+
+        .hidden { display: none !important; }
+        .live-strip {
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid var(--primary-gold);
+            border-radius: 16px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .live-strip-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+        .live-strip-head span { font-size: 13px; font-weight: 800; color: var(--deep-red); }
+        .live-strip-head a { font-size: 12px; font-weight: 700; color: var(--accent-blue); text-decoration: none; }
+        .live-rail { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+        .live-pill {
+            display: flex; align-items: center; gap: 8px; min-width: 190px; max-width: 225px; flex-shrink: 0;
+            background: #FFFDF5; border: 1.5px solid var(--primary-gold); border-radius: 12px;
+            padding: 7px 10px; text-decoration: none; color: #111827;
+        }
+        .live-pill img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--deep-red); flex-shrink: 0; }
+        .live-pill-meta { min-width: 0; flex: 1; }
+        .live-pill-title { font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .live-pill-sub { font-size: 11px; color: #5A6270; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
         .filter-section {
             background: rgba(255, 255, 255, 0.96); padding: 14px 16px; border-radius: 14px;
@@ -101,10 +171,13 @@
         }
         .filter-controls { display: flex; flex-direction: column; gap: 10px; }
         @media (min-width: 680px) { .filter-controls { flex-direction: row; flex-wrap: wrap; align-items: center; } }
-        .filter-input, .filter-select { width: 100%; padding: 11px 14px; border: 1.5px solid #DCDCDC; border-radius: 10px; font-size: 14px; background: var(--surface-soft); outline: none; }
+        .filter-input, .filter-select { width: 100%; padding: 10px 14px; border: 1.5px solid #DCDCDC; border-radius: 10px; font-size: 14px; background: var(--surface-soft); outline: none; }
         @media (min-width: 680px) { .filter-input { flex: 2; min-width: 220px; } .filter-select { flex: 1; min-width: 160px; } }
         .filter-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: #555; font-weight: 600; flex-wrap: wrap; }
-        .reset-btn { background: #f0f2f5; color: #222; border: 1px solid #d5d9df; border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .reset-btn {
+            background: #f0f2f5; color: #222; border: 1px solid #d5d9df; border-radius: 8px;
+            padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+        }
 
         .profiles-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 18px; }
         @media (min-width: 550px) { .profiles-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -119,6 +192,16 @@
         .media-wrap { position: relative; background: #141414; }
         .profile-media { width: 100%; height: 220px; object-fit: cover; object-position: top; display: block; }
         .gender-badge { position: absolute; top: 10px; left: 10px; background: rgba(17, 24, 39, 0.78); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+        .quick-bar {
+            display: flex; align-items: center; justify-content: space-around;
+            padding: 8px 10px; border-top: 1px solid var(--border-soft); background: #FFFDF5; gap: 6px;
+        }
+        .quick-btn {
+            flex: 1; background: #fff; border: 1px solid #E5E7EB; border-radius: 999px;
+            padding: 5px 8px; font-size: 11px; font-weight: 700; color: #222; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+        }
+        .quick-btn.is-following { background: #FEF2F2; border-color: var(--deep-red); color: var(--deep-red); }
         .profile-content { padding: 14px; }
         .profile-name { font-size: 1.08rem; color: var(--deep-red); font-weight: 800; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .profile-detail { font-size: 13px; color: #444; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -133,36 +216,104 @@
 
         footer { background: #222; color: #fff; text-align: center; padding: 20px; margin-top: 40px; border-top: 4px solid var(--primary-gold); }
         footer a { color: var(--primary-gold); text-decoration: underline; font-weight: 700; }
+
+        .bottom-nav {
+            position: fixed;
+            left: 0; right: 0; bottom: 0;
+            height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            background: #0b0d12;
+            border-top: 2px solid var(--primary-gold);
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            align-items: center;
+            z-index: 1200;
+            box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.28);
+        }
+        .bottom-item {
+            color: #cbd5e1;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 6px 1px;
+            position: relative;
+        }
+        .bottom-item svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .bottom-item.active { color: #fff; }
+        .bottom-plus-wrap { display: flex; align-items: center; justify-content: center; }
+        .bottom-plus {
+            width: 40px; height: 30px;
+            border-radius: 9px;
+            background: #fff;
+            color: #111;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 900;
+            line-height: 1;
+            box-shadow: -3px 0 0 #25f4ee, 3px 0 0 var(--deep-red);
+        }
+        .nav-badge {
+            position: absolute;
+            top: 2px;
+            right: calc(50% - 18px);
+            background: var(--deep-red);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 800;
+            padding: 1px 4px;
+            border-radius: 999px;
+            min-width: 15px;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
 
+    <div id="bgWatermark" class="bg-watermark" aria-hidden="true"></div>
+
     <header>
         <div class="header-top">
-            <a href="index.html">
-                <img src="https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png" alt="Logo Love Bébé" class="header-logo" decoding="async">
-            </a>
+            <button type="button" id="logoRefreshBtn" class="logo-refresh-btn" title="Actualiser les profils" aria-label="Actualiser les profils">
+                <img id="headerLogoImg"
+                     src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='58' fill='%23D32F2F' stroke='%23FFD700' stroke-width='4'/%3E%3Ctext x='60' y='74' text-anchor='middle' font-size='44' fill='%23FFD700' font-family='sans-serif'%3E%E2%9D%A4%3C/text%3E%3C/svg%3E"
+                     alt="Logo Love Bébé"
+                     class="header-logo"
+                     decoding="async">
+            </button>
             <div class="brand-text">
                 <span class="header-title">LOVE BÉBÉ</span>
                 <span class="header-subtitle">PLATEFORME ÉLITE DES RENCONTRES</span>
             </div>
         </div>
-
-        <div class="nav-actions">
-            <a href="profil.html" id="profile-nav-btn" class="nav-btn nav-btn-blue">
-                <span class="btn-icon">👤</span> <span id="profile-nav-text">Mon Profil</span>
-            </a>
-            <button class="nav-btn" id="auth-btn" type="button">
-                <span class="btn-icon">🔐</span> <span id="auth-btn-text">Connexion</span>
-            </button>
-        </div>
+        <button type="button" id="installPwaBtn" class="install-pwa-btn hidden">📲 Installer l'application</button>
     </header>
 
     <div class="container">
+        <div id="iosInstallHint" class="ios-install-hint hidden">
+            <span>Sur iPhone/Safari : appuyez sur <strong>Partager</strong> puis <strong>Sur l'écran d'accueil</strong>.</span>
+            <button type="button" id="closeIosHintBtn" aria-label="Fermer">×</button>
+        </div>
+
         <div class="hero-banner">
             <h1>L'Amour Véritable Vous Attend ❤️</h1>
             <p>Découvrez en toute sécurité les profils de nos membres.</p>
         </div>
+
+        <section id="indexLiveStrip" class="live-strip hidden" aria-label="Directs en cours">
+            <div class="live-strip-head">
+                <span>🔴 En direct maintenant</span>
+                <a href="live.html">Tout voir →</a>
+            </div>
+            <div id="indexLiveRail" class="live-rail"></div>
+        </section>
 
         <div id="filterSection" class="filter-section">
             <div class="filter-controls">
@@ -189,8 +340,7 @@
             </div>
             <div class="filter-meta">
                 <span id="resultsCount">Chargement...</span>
-                <div style="display:flex; gap:8px;">
-                    <button type="button" id="refreshBtn" class="reset-btn">Actualiser</button>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
                     <button type="button" id="resetFiltersBtn" class="reset-btn">Réinitialiser</button>
                 </div>
             </div>
@@ -212,14 +362,153 @@
         </p>
     </footer>
 
-    <script type="module">
-        import { auth, database } from "./love-bebe-service.js";
-        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { ref, get, child } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+    <nav class="bottom-nav" aria-label="Navigation basse">
+        <a href="index.html" class="bottom-item active">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+            <span>Accueil</span>
+        </a>
+        <a href="#filterSection" id="bottomFriendsBtn" class="bottom-item">
+            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Abonnés</span>
+        </a>
+        <div class="bottom-plus-wrap">
+            <a href="photos.html" class="bottom-plus" aria-label="Photos">+</a>
+        </div>
+        <a href="portefeuille.html" class="bottom-item">
+            <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Abonnement</span>
+        </a>
+        <a href="messagerie.html" class="bottom-item">
+            <span class="nav-badge hidden" id="msgBadge">0</span>
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Messages</span>
+        </a>
+        <a href="connexion.html" id="bottomProfileLink" class="bottom-item">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span id="bottomProfileLabel">Compte</span>
+        </a>
+    </nav>
 
-        const DEFAULT_AVATAR = "https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png";
+    <script>
+        (function () {
+            const REMOTE_LOGO = "https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png";
+            const LOCAL_LOGO = "./icons/icon-192.png";
+            const SVG_FALLBACK_LOGO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='58' fill='%23D32F2F' stroke='%23FFD700' stroke-width='4'/%3E%3Ctext x='60' y='74' text-anchor='middle' font-size='44' fill='%23FFD700' font-family='sans-serif'%3E%E2%9D%A4%3C/text%3E%3C/svg%3E";
+
+            const headerLogoImg = document.getElementById("headerLogoImg");
+            const bgWatermark = document.getElementById("bgWatermark");
+            const installPwaBtn = document.getElementById("installPwaBtn");
+            const iosInstallHint = document.getElementById("iosInstallHint");
+            const closeIosHintBtn = document.getElementById("closeIosHintBtn");
+
+            window.__LOVEBEBE_LOGO__ = { REMOTE_LOGO, LOCAL_LOGO, SVG_FALLBACK_LOGO };
+
+            function isStandaloneApp() {
+                return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+            }
+
+            function isIosSafari() {
+                const ua = window.navigator.userAgent.toLowerCase();
+                return /iphone|ipad|ipod/.test(ua) && !window.MSStream;
+            }
+
+            function applyLogoSrc(src) {
+                headerLogoImg.src = src;
+                bgWatermark.style.backgroundImage = `url("${src}")`;
+            }
+
+            window.loadDynamicLogo = async function () {
+                const candidates = isStandaloneApp()
+                    ? [LOCAL_LOGO, REMOTE_LOGO]
+                    : [REMOTE_LOGO, LOCAL_LOGO];
+
+                for (const src of candidates) {
+                    const ok = await new Promise((resolve) => {
+                        const img = new Image();
+                        img.decoding = "async";
+                        img.onload = () => resolve(true);
+                        img.onerror = () => resolve(false);
+                        img.src = src;
+                    });
+                    if (ok) {
+                        applyLogoSrc(src);
+                        return;
+                    }
+                }
+                applyLogoSrc(SVG_FALLBACK_LOGO);
+            };
+
+            window.loadDynamicLogo();
+
+            async function cleanLegacyCaches() {
+                try {
+                    if ("caches" in window) {
+                        const keys = await caches.keys();
+                        await Promise.all(
+                            keys.filter(k => !k.startsWith("lovebebe-v2026-")).map(k => caches.delete(k))
+                        );
+                    }
+                    const reg = await navigator.serviceWorker?.getRegistration();
+                    reg?.active?.postMessage({ type: "CLEAR_OLD_CACHES" });
+                } catch (_) {}
+                try {
+                    const keepPrefixes = ["lovebebe_cache_v2_", "lovebebe_meta_", "lovebebe_following_"];
+                    Object.keys(localStorage).forEach(key => {
+                        if (key.startsWith("lovebebe_") && !keepPrefixes.some(p => key.startsWith(p))) {
+                            localStorage.removeItem(key);
+                        }
+                    });
+                } catch (_) {}
+            }
+
+            const isHttpOrigin = window.location.protocol === "https:" || window.location.hostname === "localhost";
+            if (isHttpOrigin && "serviceWorker" in navigator) {
+                window.addEventListener("load", () => {
+                    navigator.serviceWorker.register("./sw.js").catch(() => {});
+                }, { once: true });
+            }
+
+            if (!isStandaloneApp() && isIosSafari()) {
+                iosInstallHint.classList.remove("hidden");
+            }
+            closeIosHintBtn.addEventListener("click", () => iosInstallHint.classList.add("hidden"));
+
+            let deferredInstallPrompt = null;
+            window.addEventListener("beforeinstallprompt", (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                if (!isStandaloneApp()) installPwaBtn.classList.remove("hidden");
+            });
+
+            installPwaBtn.addEventListener("click", async () => {
+                installPwaBtn.disabled = true;
+                await cleanLegacyCaches();
+                if (deferredInstallPrompt) {
+                    deferredInstallPrompt.prompt();
+                    await deferredInstallPrompt.userChoice.catch(() => {});
+                    deferredInstallPrompt = null;
+                    installPwaBtn.classList.add("hidden");
+                } else if (isIosSafari()) {
+                    iosInstallHint.classList.remove("hidden");
+                }
+                installPwaBtn.disabled = false;
+            });
+
+            window.addEventListener("appinstalled", () => {
+                installPwaBtn.classList.add("hidden");
+                iosInstallHint.classList.add("hidden");
+                cleanLegacyCaches();
+                window.loadDynamicLogo();
+            });
+        })();
+    </script>
+
+    <script type="module">
+        const { REMOTE_LOGO, SVG_FALLBACK_LOGO } = window.__LOVEBEBE_LOGO__;
+        const DEFAULT_AVATAR = REMOTE_LOGO;
         const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
         const PAGE_SIZE = 20;
+        const MAX_STRIP_ITEMS = 5;
 
         let allProfilesList = [];
         let filteredCache = [];
@@ -227,14 +516,19 @@
         let currentUserId = null;
         let currentUserGender = "";
         let isFetching = false;
+        let onlyFollowing = false;
+        let followingSet = new Set();
 
-        const authBtn = document.getElementById('auth-btn');
-        const authBtnText = document.getElementById('auth-btn-text');
-        const profileNavBtn = document.getElementById('profile-nav-btn');
-        const profileNavText = document.getElementById('profile-nav-text');
+        let liveRenderTimer = null;
+        let latestLiveRooms = null;
+        let liveUnsub = null;
+
+        const bottomProfileLink = document.getElementById('bottomProfileLink');
+        const bottomProfileLabel = document.getElementById('bottomProfileLabel');
         const resultsCount = document.getElementById('resultsCount');
         const loadMoreWrap = document.getElementById('loadMoreWrap');
         const loadMoreBtn = document.getElementById('loadMoreBtn');
+        const logoRefreshBtn = document.getElementById('logoRefreshBtn');
 
         function escapeHtml(value) {
             return String(value ?? "")
@@ -281,74 +575,167 @@
             } catch (_) {}
         }
 
-        onAuthStateChanged(auth, async (user) => {
-            if (!user) {
-                window.location.href = "connexion.html";
-                return;
-            }
-
-            currentUserId = user.uid;
-
-            authBtnText.textContent = "Déconnexion";
-            authBtn.querySelector('.btn-icon').textContent = "🚪";
-            authBtn.onclick = async () => {
-                authBtn.disabled = true;
-                try {
-                    await signOut(auth);
-                    window.location.href = "connexion.html";
-                } catch (_) {
-                    authBtn.disabled = false;
-                }
-            };
-
-            const metaCacheKey = `lovebebe_meta_${user.uid}`;
-            let roleLoadedFromCache = false;
+        function loadFollowingLocal() {
+            if (!currentUserId) return;
             try {
-                const cachedMeta = JSON.parse(localStorage.getItem(metaCacheKey) || "null");
-                if (cachedMeta && (Date.now() - cachedMeta.ts) < CACHE_TTL_MS) {
-                    currentUserGender = cachedMeta.gender || "";
-                    applyRoleNav(cachedMeta);
-                    roleLoadedFromCache = true;
-                }
+                const raw = JSON.parse(localStorage.getItem(`lovebebe_following_${currentUserId}`) || "[]");
+                if (Array.isArray(raw)) followingSet = new Set(raw);
             } catch (_) {}
+        }
 
-            if (!roleLoadedFromCache) {
-                try {
-                    const userSnapshot = await get(child(ref(database), `users/${user.uid}`));
-                    if (userSnapshot.exists()) {
-                        const userData = userSnapshot.val();
-                        currentUserGender = userData.gender || "";
-                        applyRoleNav(userData);
-                        try {
-                            localStorage.setItem(metaCacheKey, JSON.stringify({
-                                ts: Date.now(),
-                                gender: currentUserGender,
-                                isAdmin: Boolean(userData.isAdmin),
-                                role: userData.role || ""
-                            }));
-                        } catch (_) {}
-                    }
-                } catch (err) {
-                    console.error("Erreur rôle :", err);
-                }
-            }
-
-            fetchProfiles(false);
-        });
+        function saveFollowingLocal() {
+            if (!currentUserId) return;
+            try {
+                localStorage.setItem(`lovebebe_following_${currentUserId}`, JSON.stringify([...followingSet]));
+            } catch (_) {}
+        }
 
         function applyRoleNav(userData) {
             if (userData.isAdmin || userData.role === "admin" || userData.role === "super admin") {
-                profileNavText.textContent = "Admin";
-                profileNavBtn.querySelector('.btn-icon').textContent = "⚙️";
-                profileNavBtn.href = "admin.html";
+                bottomProfileLink.href = "admin.html";
+                bottomProfileLabel.textContent = "Admin";
             } else {
-                profileNavText.textContent = "Mon Profil";
-                profileNavBtn.querySelector('.btn-icon').textContent = "👤";
-                profileNavBtn.href = "profil.html";
+                bottomProfileLink.href = "profil.html";
+                bottomProfileLabel.textContent = "Profil";
             }
         }
 
-        async function fetchProfiles(forceRefresh = false) {
+        function applyFiltersAndRender(resetPagination = true) {
+            if (resetPagination) visibleCount = PAGE_SIZE;
+
+            const searchVal = document.getElementById('searchInput').value.toLowerCase().trim();
+            const genderVal = document.getElementById('genderFilter').value;
+            const ageVal = document.getElementById('ageFilter').value;
+            const sortVal = document.getElementById('sortFilter').value;
+
+            filteredCache = allProfilesList.filter(user => {
+                if (onlyFollowing && !followingSet.has(user.uid)) return false;
+
+                const name = (user.fullName || 'Célibataire Love Bébé').toLowerCase();
+                const city = (user.city || '').toLowerCase();
+                const country = (user.country || '').toLowerCase();
+                const gender = user.gender || '';
+
+                if (searchVal && !name.includes(searchVal) && !city.includes(searchVal) && !country.includes(searchVal)) return false;
+                if (genderVal && gender !== genderVal) return false;
+
+                if (ageVal) {
+                    const userAge = parseInt(user.age, 10);
+                    if (Number.isNaN(userAge)) return false;
+                    if (ageVal === "18-25" && (userAge < 18 || userAge > 25)) return false;
+                    if (ageVal === "25-30" && (userAge < 25 || userAge > 30)) return false;
+                    if (ageVal === "30-35" && (userAge < 30 || userAge > 35)) return false;
+                    if (ageVal === "35-40" && (userAge < 35 || userAge > 40)) return false;
+                    if (ageVal === "40-45" && (userAge < 40 || userAge > 45)) return false;
+                    if (ageVal === "45+" && userAge < 45) return false;
+                }
+                return true;
+            });
+
+            if (sortVal === "age-asc" || sortVal === "age-desc") {
+                filteredCache.sort((a, b) => {
+                    const ageA = parseInt(a.age, 10);
+                    const ageB = parseInt(b.age, 10);
+                    const safeA = Number.isNaN(ageA) ? 999 : ageA;
+                    const safeB = Number.isNaN(ageB) ? 999 : ageB;
+                    return sortVal === "age-asc" ? safeA - safeB : safeB - safeA;
+                });
+            }
+
+            renderPage();
+        }
+
+        function renderPage() {
+            const container = document.getElementById('profilesContainer');
+            const frag = document.createDocumentFragment();
+
+            const total = filteredCache.length;
+            const slice = filteredCache.slice(0, visibleCount);
+            resultsCount.textContent = `${slice.length} / ${total} profil${total > 1 ? 's' : ''} affiché${slice.length > 1 ? 's' : ''}`;
+
+            if (total === 0) {
+                loadMoreWrap.style.display = 'none';
+                container.innerHTML = `<div class="state-box" style="color:var(--deep-red);">Aucun profil trouvé.</div>`;
+                return;
+            }
+
+            slice.forEach(user => {
+                const rawName = user.fullName || 'Célibataire Love Bébé';
+                const name = escapeHtml(rawName);
+                const city = escapeHtml(user.city || '');
+                const country = escapeHtml(user.country || 'Pays non précisé');
+                const genderLabel = escapeHtml(user.gender || 'Membre');
+                const ageText = user.age ? `${escapeHtml(user.age)} ans` : 'Âge non spécifié';
+                const maritalText = escapeHtml(user.maritalStatus || 'Relation sérieuse');
+                const mediaUrl = optimizeCloudinaryUrl(user.profileMediaUrl || DEFAULT_AVATAR);
+                const targetUid = encodeURIComponent(user.uid || '');
+                const isFollowed = followingSet.has(user.uid);
+
+                const card = document.createElement('div');
+                card.className = 'profile-card';
+                card.innerHTML = `
+                    <div class="media-wrap">
+                        <img src="${escapeHtml(mediaUrl)}" alt="${name}" class="profile-media" loading="lazy" decoding="async">
+                        <span class="gender-badge">${genderLabel}</span>
+                    </div>
+                    <div class="quick-bar">
+                        <button type="button" class="quick-btn ${isFollowed ? 'is-following' : ''}" data-follow-uid="${escapeHtml(user.uid)}">${isFollowed ? '✓ Suivi' : '+ Suivre'}</button>
+                        <a href="messagerie.html?id=${targetUid}" class="quick-btn" style="text-decoration:none;">💬 Note</a>
+                        <button type="button" class="quick-btn" data-share-uid="${escapeHtml(user.uid)}" data-share-name="${name}">↗ Partager</button>
+                    </div>
+                    <div class="profile-content">
+                        <div class="profile-name">${name}</div>
+                        <div class="profile-detail">📍 ${city ? city + ', ' : ''}${country}</div>
+                        <div class="profile-detail">🎂 ${ageText}</div>
+                        <div class="profile-detail">💍 ${maritalText}</div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="messagerie.html?id=${targetUid}" class="action-btn">💬 Discuter & Appeler</a>
+                    </div>
+                `;
+
+                const imgEl = card.querySelector('img');
+                imgEl.addEventListener('error', () => {
+                    if (imgEl.src !== SVG_FALLBACK_LOGO) imgEl.src = SVG_FALLBACK_LOGO;
+                }, { once: true });
+
+                const followBtn = card.querySelector('[data-follow-uid]');
+                followBtn.addEventListener('click', async () => {
+                    const uid = followBtn.getAttribute('data-follow-uid');
+                    if (!uid || !currentUserId || !window.__FIREBASE_DB__) return;
+                    const nextState = !followingSet.has(uid);
+                    if (nextState) followingSet.add(uid); else followingSet.delete(uid);
+                    saveFollowingLocal();
+                    followBtn.classList.toggle('is-following', nextState);
+                    followBtn.textContent = nextState ? '✓ Suivi' : '+ Suivre';
+                    try {
+                        const { ref, set, remove } = window.__FIREBASE_DB__;
+                        const fRef = ref(window.__FIREBASE_DB__.database, `users/${currentUserId}/following/${uid}`);
+                        if (nextState) await set(fRef, true); else await remove(fRef);
+                    } catch (_) {}
+                });
+
+                const shareBtn = card.querySelector('[data-share-uid]');
+                shareBtn.addEventListener('click', async () => {
+                    const uid = shareBtn.getAttribute('data-share-uid');
+                    const shareUrl = `${window.location.origin}/messagerie.html?id=${encodeURIComponent(uid)}`;
+                    if (navigator.share) {
+                        await navigator.share({ title: `Love Bébé — ${rawName}`, url: shareUrl }).catch(() => {});
+                    } else if (navigator.clipboard) {
+                        await navigator.clipboard.writeText(shareUrl).catch(() => {});
+                        shareBtn.textContent = '✓ Copié';
+                        setTimeout(() => { shareBtn.textContent = '↗ Partager'; }, 1200);
+                    }
+                });
+
+                frag.appendChild(card);
+            });
+
+            container.replaceChildren(frag);
+            loadMoreWrap.style.display = visibleCount < total ? 'block' : 'none';
+        }
+
+        let fetchProfiles = async (forceRefresh = false) => {
             if (isFetching) return;
             const container = document.getElementById('profilesContainer');
             const targetNode = currentUserGender === "Masculin" ? "profil_femmes"
@@ -356,21 +743,24 @@
                 : "users";
 
             const cached = readCache(targetNode);
-            if (!forceRefresh && cached && cached.isFresh) {
-                allProfilesList = cached.data;
-                applyFiltersAndRender(true);
-                return;
-            }
-
             if (cached && cached.data.length > 0 && !forceRefresh) {
                 allProfilesList = cached.data;
                 applyFiltersAndRender(true);
-            } else {
+                if (cached.isFresh) return;
+            } else if (!cached) {
                 container.innerHTML = `<div class="state-box" style="color:var(--accent-blue);">Chargement des profils...</div>`;
             }
 
+            if (!window.__FIREBASE_DB__) {
+                resultsCount.textContent = "Aperçu local";
+                container.innerHTML = `<div class="state-box" style="color:var(--accent-blue);">Mode aperçu : connectez-vous sur votre domaine HTTPS avec <code>love-bebe-service.js</code> pour charger les profils Firebase.</div>`;
+                return;
+            }
+
             isFetching = true;
+            logoRefreshBtn.classList.add("is-refreshing");
             try {
+                const { database, ref, get } = window.__FIREBASE_DB__;
                 const snap = await get(ref(database, targetNode));
                 const list = [];
 
@@ -410,104 +800,89 @@
                 }
             } finally {
                 isFetching = false;
+                logoRefreshBtn.classList.remove("is-refreshing");
             }
-        }
+        };
 
-        function applyFiltersAndRender(resetPagination = true) {
-            if (resetPagination) visibleCount = PAGE_SIZE;
+        function startLiveStripWatcher(dbApi) {
+            if (liveUnsub) return;
+            const stripEl = document.getElementById("indexLiveStrip");
+            const railEl = document.getElementById("indexLiveRail");
+            const qRooms = dbApi.query(dbApi.ref(dbApi.database, "live_rooms"), dbApi.limitToLast(24));
 
-            const searchVal = document.getElementById('searchInput').value.toLowerCase().trim();
-            const genderVal = document.getElementById('genderFilter').value;
-            const ageVal = document.getElementById('ageFilter').value;
-            const sortVal = document.getElementById('sortFilter').value;
+            const renderStrip = () => {
+                if (!latestLiveRooms) return;
+                const activeRooms = Object.entries(latestLiveRooms)
+                    .filter(([, r]) => r && r.active === true)
+                    .sort((a, b) => (b[1].startedAt || 0) - (a[1].startedAt || 0))
+                    .slice(0, MAX_STRIP_ITEMS);
 
-            filteredCache = allProfilesList.filter(user => {
-                const name = (user.fullName || 'Célibataire Love Bébé').toLowerCase();
-                const city = (user.city || '').toLowerCase();
-                const country = (user.country || '').toLowerCase();
-                const gender = user.gender || '';
-
-                if (searchVal && !name.includes(searchVal) && !city.includes(searchVal) && !country.includes(searchVal)) return false;
-                if (genderVal && gender !== genderVal) return false;
-
-                if (ageVal) {
-                    const userAge = parseInt(user.age, 10);
-                    if (Number.isNaN(userAge)) return false;
-                    if (ageVal === "18-25" && (userAge < 18 || userAge > 25)) return false;
-                    if (ageVal === "25-30" && (userAge < 25 || userAge > 30)) return false;
-                    if (ageVal === "30-35" && (userAge < 30 || userAge > 35)) return false;
-                    if (ageVal === "35-40" && (userAge < 35 || userAge > 40)) return false;
-                    if (ageVal === "40-45" && (userAge < 40 || userAge > 45)) return false;
-                    if (ageVal === "45+" && userAge < 45) return false;
+                if (!activeRooms.length) {
+                    stripEl.classList.add("hidden");
+                    railEl.replaceChildren();
+                    return;
                 }
-                return true;
-            });
 
-            if (sortVal === "age-asc" || sortVal === "age-desc") {
-                filteredCache.sort((a, b) => {
-                    const ageA = parseInt(a.age, 10);
-                    const ageB = parseInt(b.age, 10);
-                    const safeA = Number.isNaN(ageA) ? 999 : ageA;
-                    const safeB = Number.isNaN(ageB) ? 999 : ageB;
-                    return sortVal === "age-asc" ? safeA - safeB : safeB - safeA;
+                stripEl.classList.remove("hidden");
+                const frag = document.createDocumentFragment();
+
+                activeRooms.forEach(([roomId, r]) => {
+                    const viewers = r.viewers ? Object.keys(r.viewers).length : 0;
+                    const link = document.createElement("a");
+                    link.className = "live-pill";
+                    link.href = `live.html?room=${encodeURIComponent(roomId)}`;
+
+                    const img = document.createElement("img");
+                    img.src = optimizeCloudinaryUrl(r.hostAvatar || DEFAULT_AVATAR);
+                    img.alt = r.hostName || "Direct";
+                    img.loading = "lazy";
+                    img.decoding = "async";
+                    img.addEventListener("error", () => {
+                        if (img.src !== SVG_FALLBACK_LOGO) img.src = SVG_FALLBACK_LOGO;
+                    }, { once: true });
+
+                    const meta = document.createElement("div");
+                    meta.className = "live-pill-meta";
+                    meta.innerHTML = `
+                        <div class="live-pill-title">${escapeHtml(r.title || "Direct")}</div>
+                        <div class="live-pill-sub">${r.paused ? "⏸ Pause" : "🔴 Live"} • 👁️ ${viewers}</div>
+                    `;
+
+                    link.append(img, meta);
+                    frag.appendChild(link);
                 });
-            }
 
-            renderPage();
-        }
+                railEl.replaceChildren(frag);
+            };
 
-        function renderPage() {
-            const container = document.getElementById('profilesContainer');
-            container.replaceChildren();
-
-            const total = filteredCache.length;
-            const slice = filteredCache.slice(0, visibleCount);
-            resultsCount.textContent = `${slice.length} / ${total} profil${total > 1 ? 's' : ''} affiché${slice.length > 1 ? 's' : ''}`;
-
-            if (total === 0) {
-                loadMoreWrap.style.display = 'none';
-                container.innerHTML = `<div class="state-box" style="color:var(--deep-red);">Aucun profil trouvé.</div>`;
-                return;
-            }
-
-            slice.forEach(user => {
-                const name = escapeHtml(user.fullName || 'Célibataire Love Bébé');
-                const city = escapeHtml(user.city || '');
-                const country = escapeHtml(user.country || 'Pays non précisé');
-                const genderLabel = escapeHtml(user.gender || 'Membre');
-                const ageText = user.age ? `${escapeHtml(user.age)} ans` : 'Âge non spécifié';
-                const maritalText = escapeHtml(user.maritalStatus || 'Relation sérieuse');
-                const mediaUrl = optimizeCloudinaryUrl(user.profileMediaUrl || DEFAULT_AVATAR);
-                const targetUid = encodeURIComponent(user.uid || '');
-
-                const card = document.createElement('div');
-                card.className = 'profile-card';
-                card.innerHTML = `
-                    <div class="media-wrap">
-                        <img src="${escapeHtml(mediaUrl)}" alt="${name}" class="profile-media" loading="lazy" decoding="async">
-                        <span class="gender-badge">${genderLabel}</span>
-                    </div>
-                    <div class="profile-content">
-                        <div class="profile-name">${name}</div>
-                        <div class="profile-detail">📍 ${city ? city + ', ' : ''}${country}</div>
-                        <div class="profile-detail">🎂 ${ageText}</div>
-                        <div class="profile-detail">💍 ${maritalText}</div>
-                    </div>
-                    <div class="card-actions">
-                        <a href="messagerie.html?id=${targetUid}" class="action-btn">💬 Discuter & Appeler</a>
-                    </div>
-                `;
-
-                const imgEl = card.querySelector('img');
-                imgEl.addEventListener('error', () => {
-                    if (imgEl.src !== DEFAULT_AVATAR) imgEl.src = DEFAULT_AVATAR;
-                }, { once: true });
-
-                container.appendChild(card);
+            const handler = dbApi.onValue(qRooms, (snap) => {
+                latestLiveRooms = snap.exists() ? snap.val() : {};
+                clearTimeout(liveRenderTimer);
+                liveRenderTimer = setTimeout(renderStrip, 300);
             });
 
-            loadMoreWrap.style.display = visibleCount < total ? 'block' : 'none';
+            liveUnsub = () => {
+                clearTimeout(liveRenderTimer);
+                dbApi.off(qRooms, "value", handler);
+            };
         }
+
+        function toggleFollowingFilter() {
+            onlyFollowing = !onlyFollowing;
+            document.getElementById('bottomFriendsBtn').classList.toggle('active', onlyFollowing);
+            applyFiltersAndRender(true);
+        }
+
+        logoRefreshBtn.addEventListener("click", () => {
+            window.loadDynamicLogo();
+            fetchProfiles(true);
+        });
+
+        document.getElementById('bottomFriendsBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleFollowingFilter();
+            document.getElementById('filterSection').scrollIntoView({ behavior: 'smooth' });
+        });
 
         loadMoreBtn.addEventListener('click', () => {
             visibleCount += PAGE_SIZE;
@@ -519,15 +894,93 @@
             document.getElementById(id).addEventListener('change', () => applyFiltersAndRender(true));
         });
 
-        document.getElementById('refreshBtn').addEventListener('click', () => fetchProfiles(true));
-
         document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+            onlyFollowing = false;
+            document.getElementById('bottomFriendsBtn').classList.remove('active');
             document.getElementById('searchInput').value = '';
             document.getElementById('genderFilter').value = '';
             document.getElementById('ageFilter').value = '';
             document.getElementById('sortFilter').value = 'default';
             applyFiltersAndRender(true);
         });
+
+        window.addEventListener('pagehide', () => {
+            if (liveUnsub) { liveUnsub(); liveUnsub = null; }
+        }, { once: true });
+
+        // Chargement optionnel de Firebase (ne fait pas planter l'aperçu si absent)
+        (async () => {
+            try {
+                const serviceMod = await import("./love-bebe-service.js");
+                const authMod = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js");
+                const dbMod = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js");
+
+                window.__FIREBASE_DB__ = {
+                    database: serviceMod.database,
+                    ref: dbMod.ref,
+                    set: dbMod.set,
+                    remove: dbMod.remove,
+                    get: dbMod.get,
+                    child: dbMod.child,
+                    query: dbMod.query,
+                    limitToLast: dbMod.limitToLast,
+                    onValue: dbMod.onValue,
+                    off: dbMod.off
+                };
+
+                authMod.onAuthStateChanged(serviceMod.auth, async (user) => {
+                    if (!user) {
+                        window.location.href = "connexion.html";
+                        return;
+                    }
+                    currentUserId = user.uid;
+                    loadFollowingLocal();
+                    startLiveStripWatcher(window.__FIREBASE_DB__);
+
+                    const metaCacheKey = `lovebebe_meta_${user.uid}`;
+                    let roleLoadedFromCache = false;
+                    try {
+                        const cachedMeta = JSON.parse(localStorage.getItem(metaCacheKey) || "null");
+                        if (cachedMeta && (Date.now() - cachedMeta.ts) < CACHE_TTL_MS) {
+                            currentUserGender = cachedMeta.gender || "";
+                            applyRoleNav(cachedMeta);
+                            roleLoadedFromCache = true;
+                        }
+                    } catch (_) {}
+
+                    if (!roleLoadedFromCache) {
+                        try {
+                            const userSnapshot = await dbMod.get(dbMod.child(dbMod.ref(serviceMod.database), `users/${user.uid}`));
+                            if (userSnapshot.exists()) {
+                                const userData = userSnapshot.val();
+                                currentUserGender = userData.gender || "";
+                                applyRoleNav(userData);
+                                try {
+                                    localStorage.setItem(metaCacheKey, JSON.stringify({
+                                        ts: Date.now(),
+                                        gender: currentUserGender,
+                                        isAdmin: Boolean(userData.isAdmin),
+                                        role: userData.role || ""
+                                    }));
+                                } catch (_) {}
+                            }
+                        } catch (_) {}
+                    }
+
+                    try {
+                        const fSnap = await dbMod.get(dbMod.ref(serviceMod.database, `users/${user.uid}/following`));
+                        if (fSnap.exists()) {
+                            followingSet = new Set(Object.keys(fSnap.val()).filter(k => fSnap.val()[k]));
+                            saveFollowingLocal();
+                        }
+                    } catch (_) {}
+
+                    fetchProfiles(false);
+                });
+            } catch (_) {
+                fetchProfiles(false);
+            }
+        })();
     </script>
 </body>
 </html>
