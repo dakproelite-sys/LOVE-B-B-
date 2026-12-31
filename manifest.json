@@ -1,0 +1,32 @@
+{
+  "id": "/love-bebe/",
+  "name": "Love Bébé",
+  "short_name": "Love Bébé",
+  "description": "Plateforme de rencontre internationale de haut prestige.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFD700",
+  "theme_color": "#FFD700",
+  "icons": [
+    {
+      "src": "https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

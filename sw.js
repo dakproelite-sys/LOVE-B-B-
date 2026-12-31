@@ -1,27 +1,13 @@
-const CACHE_NAME = "lovebebe-v2026-2";
-const LOGO_REMOTE_URL = "https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png";
-const STATIC_ASSETS = [
-    "./",
-    "./index.html",
-    "./manifest.json",
-    "./photos.html",
-    "./portefeuille.html",
-    "./messagerie.html",
-    "./profil.html",
-    "./connexion.html",
-    "./icons/icon-192.png",
-    "./icons/icon-512.png"
-];
+const CACHE_NAME = "lovebebe-v2026-3";
+const LOGO_URL = "https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png";
 
 self.addEventListener("install", (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME).then(async (cache) => {
-            await cache.addAll(STATIC_ASSETS).catch(() => {});
+            await cache.addAll(["./", "./index.html", "./manifest.json"]).catch(() => {});
             try {
-                const logoRes = await fetch(LOGO_REMOTE_URL, { mode: "cors" });
-                if (logoRes.ok) {
-                    await cache.put(LOGO_REMOTE_URL, logoRes);
-                }
+                const res = await fetch(LOGO_URL, { mode: "cors" });
+                if (res.ok) await cache.put(LOGO_URL, res);
             } catch (_) {}
         })
     );
@@ -51,21 +37,17 @@ self.addEventListener("fetch", (event) => {
     if (event.request.method !== "GET") return;
     const url = new URL(event.request.url);
 
-    // Mise en cache dynamique du logo distant (stale-while-revalidate)
-    if (event.request.url === LOGO_REMOTE_URL) {
+    if (event.request.url === LOGO_URL) {
         event.respondWith(
-            caches.match(event.request).then((cached) => {
-                const networkFetch = fetch(event.request)
-                    .then((res) => {
-                        if (res && res.ok) {
-                            const copy = res.clone();
-                            caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
-                        }
-                        return res;
-                    })
-                    .catch(() => cached);
-                return cached || networkFetch;
-            })
+            caches.match(event.request).then((cached) =>
+                cached || fetch(event.request).then((res) => {
+                    if (res && res.ok) {
+                        const copy = res.clone();
+                        caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+                    }
+                    return res;
+                }).catch(() => cached)
+            )
         );
         return;
     }
