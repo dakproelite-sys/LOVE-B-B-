@@ -3,586 +3,597 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paramètres</title>
+    <title>Paramètres LIVE — LOVE BÉBÉ</title>
     <meta name="theme-color" content="#FFD700">
     <style>
         :root {
-            --gold: #FFD700;
-            --amber: #FFB300;
-            --amber-dark: #E69500;
-            --red: #D32F2F;
-            --red-dark: #B71C1C;
-            --blue: #0D47A1;
-            --bg-grad: linear-gradient(180deg, #FFD700 0%, #FFA500 100%);
-            --card-bg: #FFFFFF;
-            --soft-bg: #FFFDF5;
-            --text: #111827;
-            --muted: #5A6270;
-            --ok: #2E7D32;
-            --border: #E5E7EB;
+            --gold: #FFD700; --gold-dark: #FFA500; --red: #D32F2F; --bg: #090d16;
+            --panel: #111827; --panel-2: #1f2937; --text: #f9fafb; --muted: #9ca3af;
+            --ok: #16a34a; --warn: #d97706; --border: rgba(255,255,255,0.12);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background: var(--bg-grad); color: var(--text); min-height: 100dvh; display: flex; flex-direction: column; }
-
+        body { background: var(--bg); color: var(--text); min-height: 100dvh; padding: 16px; }
+        .wrap { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
         .topbar {
-            position: sticky; top: 0; z-index: 20;
-            background: #FFFFFF; border-bottom: 3px solid var(--gold);
-            padding: 13px 16px; display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+            background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+            padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
         }
-        .topbar h1 { font-size: 18px; color: var(--red); font-weight: 800; }
-
-        .container { width: 100%; max-width: 780px; margin: 18px auto; padding: 0 14px 36px; display: flex; flex-direction: column; gap: 14px; }
+        .topbar h1 { font-size: 16px; color: var(--gold); }
+        .nav-btn {
+            text-decoration: none; color: #fff; background: var(--panel-2); border: 1px solid var(--border);
+            padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+        }
+        .nav-btn.gold { background: var(--gold); color: #111; border-color: var(--gold); }
         .card {
-            background: var(--card-bg); border: 2px solid var(--gold); border-radius: 18px;
+            background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
             padding: 16px; display: flex; flex-direction: column; gap: 12px;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
         }
-        .card h2 { font-size: 15px; color: var(--red); font-weight: 800; }
-        .field { display: flex; flex-direction: column; gap: 6px; }
-        .field label { font-size: 12px; color: var(--muted); font-weight: 700; }
-        .field input, .field select, .field textarea {
-            width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border);
-            background: var(--soft-bg); color: var(--text); font-size: 14px; outline: none;
+        .card h2 { font-size: 14px; color: var(--gold); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+        label.field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); }
+        input[type="text"], input[type="number"], select {
+            width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--panel-2); color: #fff; font-size: 13px; outline: none;
         }
-        .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--amber-dark); }
-        .field textarea { min-height: 70px; resize: vertical; }
-        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
-
-        /* APERÇU COMPACT DU SÉLECTEUR DE CADRE */
-        .layout-preview-bar {
-            display: flex; align-items: center; gap: 12px; padding: 10px;
-            border-radius: 12px; border: 1.5px solid var(--border); background: var(--soft-bg);
+        input:focus, select:focus { border-color: var(--gold); }
+        .inline-form { display: flex; gap: 8px; flex-wrap: wrap; }
+        .inline-form input { flex: 1; min-width: 190px; }
+        .chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+        .tag-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px;
+            padding: 5px 11px; font-size: 12px;
         }
-        .layout-preview { width: 92px; height: 54px; border-radius: 8px; background: #111827; padding: 4px; display: grid; gap: 3px; flex-shrink: 0; }
-        .layout-preview.p-top { grid-template-rows: 2fr 1fr; }
-        .layout-preview.p-split { grid-template-columns: 1fr 1.2fr 1fr; }
-        .layout-preview.p-grid { grid-template-columns: repeat(3, 1fr); }
-        .layout-preview span { background: rgba(255, 215, 0, 0.8); border-radius: 2px; display: block; }
-        .layout-preview .host-box { background: var(--red); }
-
-        .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #F1F3F5; }
-        .toggle-row:last-child { border-bottom: none; }
-        .toggle-row strong { display: block; font-size: 13px; color: var(--text); }
-        .toggle-row small { color: var(--muted); font-size: 11px; }
-        .toggle-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--red); cursor: pointer; flex-shrink: 0; }
-
-        .actions {
-            background: var(--card-bg); border: 2px solid var(--gold); border-radius: 16px;
-            padding: 12px 16px; display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        .tag-chip button {
+            background: none; border: none; color: #fca5a5; font-weight: 800; cursor: pointer; font-size: 13px;
         }
-        .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
-        .btn { border: none; border-radius: 999px; padding: 10px 18px; font-size: 13px; font-weight: 800; cursor: pointer; }
-        .btn.ghost { background: #F3F4F6; color: var(--text); border: 1px solid #D1D5DB; }
-        .btn.blue { background: var(--blue); color: #fff; }
-        .btn.red { background: var(--red); color: #fff; }
-        .status-msg { font-size: 12px; color: var(--ok); font-weight: 800; min-height: 18px; }
+        .toggle-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+            font-size: 13px; cursor: pointer;
+        }
+        .toggle-row small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+        .gift-catalog {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 8px;
+        }
+        .gift-chip {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px;
+            padding: 9px 11px; font-size: 12px; cursor: pointer;
+        }
+        .gift-chip.active { border-color: var(--gold); background: rgba(255, 215, 0, 0.1); }
+        .preset-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+        .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+        .btn {
+            border: none; border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 700;
+            cursor: pointer; background: var(--panel-2); color: #fff; border: 1px solid var(--border);
+        }
+        .btn.sm { padding: 7px 12px; font-size: 12px; }
+        .btn.gold { background: var(--gold); color: #111; border-color: var(--gold); }
+        .btn.go { background: var(--ok); border-color: var(--ok); }
+        .btn.stop { background: var(--red); border-color: var(--red); }
+        .status { font-size: 12px; color: var(--gold); font-weight: 700; min-height: 18px; }
+        .muted-note { font-size: 11px; color: var(--muted); }
         .hidden { display: none !important; }
-
-        /* PAGE / MODALE DE SÉLECTION DES MEMBRES */
-        .picker-modal {
-            position: fixed; inset: 0; z-index: 60; background: rgba(17, 24, 39, 0.72);
-            display: flex; align-items: center; justify-content: center; padding: 14px;
-        }
-        .picker-sheet {
-            width: 100%; max-width: 640px; max-height: 86dvh; background: #FFFFFF;
-            border: 3px solid var(--gold); border-radius: 18px; display: flex; flex-direction: column; overflow: hidden;
-        }
-        .picker-head {
-            padding: 14px 16px; border-bottom: 1px solid var(--border);
-            display: flex; align-items: center; justify-content: space-between; gap: 10px;
-        }
-        .picker-head h3 { font-size: 16px; color: var(--red); font-weight: 800; }
-        .picker-search { padding: 10px 16px; background: var(--soft-bg); border-bottom: 1px solid var(--border); }
-        .picker-search input {
-            width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border);
-            background: #FFFFFF; font-size: 14px; outline: none;
-        }
-        .picker-list { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
-        .member-card {
-            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-            border: 1.5px solid var(--border); border-radius: 12px; padding: 10px; background: var(--soft-bg);
-        }
-        .member-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
-        .member-info img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex-shrink: 0; }
-        .member-info strong { font-size: 13px; display: block; }
-        .member-info small { font-size: 11px; color: var(--muted); }
-        .check-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
-        .check-group label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
-        .check-group input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--red); cursor: pointer; }
-        .picker-foot {
-            padding: 12px 16px; border-top: 1px solid var(--border); background: #FFFFFF;
-            display: flex; justify-content: flex-end; gap: 8px;
-        }
     </style>
 </head>
 <body>
-    <header class="topbar">
-        <h1>Paramètres</h1>
-    </header>
-
-    <main class="container">
-        <section class="card">
-            <h2>🖼️ Cadre du plateau en direct</h2>
-            <div class="field">
-                <label for="panelLayout">Sélectionner le cadre du plateau</label>
-                <select id="panelLayout">
-                    <option value="top_strip">Cadre 1 — Principal en haut, invités en bas</option>
-                    <option value="split_center">Cadre 2 — 10 à gauche, animateur au centre, 10 à droite</option>
-                    <option value="grid_balanced">Cadre 3 — Grille équilibrée (jusqu'à 20)</option>
-                </select>
+    <div class="wrap">
+        <header class="topbar">
+            <h1>⚙️ Paramètres LIVE — LOVE BÉBÉ</h1>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="live.html" class="nav-btn gold">🎥 Retour au LIVE</a>
+                <a href="portefeuille.html" class="nav-btn">💳 Portefeuille</a>
+                <a href="index.html" class="nav-btn">💬 Messagerie</a>
             </div>
-            <div class="layout-preview-bar">
-                <div class="layout-preview p-top" id="layoutPreviewBox">
-                    <span class="host-box"></span>
-                    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:2px;">
-                        <span></span><span></span><span></span><span></span>
-                    </div>
-                </div>
-                <div style="font-size:12px; color:var(--muted);" id="layoutDesc">Animateur en grand en haut, invités en bande en bas.</div>
+        </header>
+
+        <section class="card">
+            <h2>🎬 Presets rapides (style TikTok LIVE)</h2>
+            <div class="preset-bar">
+                <button type="button" class="btn gold" data-preset="creator">👑 Créateur / Studio</button>
+                <button type="button" class="btn" data-preset="panel20">👥 Plateau Multi-Invités (20)</button>
+                <button type="button" class="btn" data-preset="promo">📢 Pub / Sponsoring</button>
+                <button type="button" class="btn" data-preset="eco">📶 Économie Data</button>
             </div>
         </section>
 
         <section class="card">
-            <h2>🎥 Identité du direct (synchronisée avec live.html)</h2>
-            <div class="field">
-                <label for="defaultTitle">Titre par défaut du LIVE</label>
-                <input type="text" id="defaultTitle" maxlength="60" placeholder="Ex. Soirée Love & Musique">
-            </div>
-            <div class="grid-2">
-                <div class="field">
-                    <label for="defaultCategory">Catégorie par défaut</label>
+            <h2>🖼️ Cadres du plateau, langue & diffusion</h2>
+            <div class="grid-3">
+                <label class="field">
+                    Disposition des cadres (plateau)
+                    <select id="frameLayout">
+                        <option value="auto">Automatique (selon invités)</option>
+                        <option value="grid-1">1 cadre (plein écran)</option>
+                        <option value="grid-2">2 cadres (duo)</option>
+                        <option value="grid-4">4 cadres (2×2)</option>
+                        <option value="grid-6">6 cadres (3×2)</option>
+                        <option value="grid-many">Multi-cadres (jusqu'à 20)</option>
+                    </select>
+                </label>
+                <label class="field">
+                    Mode d'affichage du plateau
+                    <select id="stageMode">
+                        <option value="grid">Grille multi-cadres</option>
+                        <option value="focus">Focus animateur + mini-cadres</option>
+                        <option value="compact">Compact mobile</option>
+                    </select>
+                </label>
+                <label class="field">
+                    Taille des cadres
+                    <select id="seatSize">
+                        <option value="normal">Standard</option>
+                        <option value="compact">Compact (plus de cadres)</option>
+                        <option value="large">Grand (mise en avant)</option>
+                    </select>
+                </label>
+                <label class="field">
+                    Langue de l'interface / diffusions
+                    <select id="language">
+                        <option value="fr">🇫🇷 Français</option>
+                        <option value="en">🇬🇧 English</option>
+                        <option value="es">🇪🇸 Español</option>
+                        <option value="ar">🇸🇦 العربية</option>
+                        <option value="wo">🇸🇳 Wolof</option>
+                        <option value="fon">🇧🇯 Fongbe</option>
+                    </select>
+                </label>
+                <label class="field">
+                    Qualité vidéo
+                    <select id="videoQuality">
+                        <option value="hd">HD (640×480 — 24 fps)</option>
+                        <option value="sd">SD (480×360 — 15 fps)</option>
+                    </select>
+                </label>
+                <label class="field">
+                    Titre par défaut
+                    <input type="text" id="defaultTitle" maxlength="60" placeholder="Ex. Direct LOVE BÉBÉ">
+                </label>
+                <label class="field">
+                    Catégorie par défaut
                     <select id="defaultCategory">
                         <option value="populaires">❤️ Populaires</option>
                         <option value="musique">🎵 Musique</option>
                         <option value="rencontres">💞 Rencontres</option>
                     </select>
-                </div>
-                <div class="field">
-                    <label for="defaultPrivacy">Confidentialité</label>
+                </label>
+                <label class="field">
+                    Confidentialité
                     <select id="defaultPrivacy">
-                        <option value="public">🌍 Direct public</option>
-                        <option value="private">🔒 Direct privé (code PIN)</option>
+                        <option value="public">🌍 Public</option>
+                        <option value="private">🔒 Privé (PIN)</option>
                     </select>
-                </div>
-            </div>
-            <div class="field hidden" id="pinField">
-                <label for="defaultPin">Code secret du direct privé</label>
-                <input type="text" id="defaultPin" maxlength="12" placeholder="Ex. 2026">
-            </div>
-            <div class="field">
-                <label for="pinnedMessage">Message d'accueil / règle épinglée</label>
-                <input type="text" id="pinnedMessage" maxlength="140" placeholder="Ex. Bienvenue ! Respect et bonnes ondes 💖">
+                </label>
+                <label class="field" id="pinField">
+                    Code PIN privé
+                    <input type="text" id="defaultPin" maxlength="12" placeholder="Ex. 2027">
+                </label>
             </div>
         </section>
 
         <section class="card">
-            <h2>🎛️ Audio, caméra & qualité</h2>
-            <div class="toggle-row">
-                <div><strong>Micro activé au démarrage</strong><small>Active le micro dès le lancement du direct</small></div>
-                <input type="checkbox" id="startMicOn" checked>
+            <h2>🛡️ Modérateurs, modératrices & sécurité du chat</h2>
+            <label class="toggle-row">
+                <div><strong>Activer l'équipe de modération</strong><small>Permet aux modérateurs/modératrices de gérer le chat et le plateau</small></div>
+                <input type="checkbox" id="allowModeration" checked>
+            </label>
+            <div class="inline-form">
+                <input type="text" id="modInput" maxlength="80" placeholder="Ajouter un UID ou pseudo modérateur / modératrice...">
+                <button type="button" class="btn sm gold" id="addModBtn">+ Ajouter</button>
             </div>
-            <div class="toggle-row">
-                <div><strong>Caméra activée au démarrage</strong><small>Active la caméra dès le lancement du direct</small></div>
-                <input type="checkbox" id="startCamOn" checked>
-            </div>
-            <div class="toggle-row">
-                <div><strong>Pause auto si l'onglet est masqué</strong><small>Met le direct en pause si vous quittez l'écran (animateur)</small></div>
-                <input type="checkbox" id="autoPauseOnHidden">
-            </div>
+            <div class="chips-wrap" id="modsList"></div>
             <div class="grid-2">
-                <div class="field">
-                    <label for="videoQuality">Qualité vidéo</label>
-                    <select id="videoQuality">
-                        <option value="auto">⚡ Auto (recommandé)</option>
-                        <option value="720p">HD 720p</option>
-                        <option value="480p">Éco 480p (connexion faible)</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label for="language">Langue de préférence</label>
-                    <select id="language">
-                        <option value="fr">Français</option>
-                        <option value="en">English</option>
-                        <option value="es">Español</option>
-                        <option value="pt">Português</option>
-                    </select>
-                </div>
-            </div>
-        </section>
-
-        <section class="card">
-            <h2>💬 Modération du chat (style TikTok LIVE)</h2>
-            <div class="toggle-row">
-                <div><strong>Autoriser les commentaires</strong><small>Désactiver coupe le chat des spectateurs</small></div>
-                <input type="checkbox" id="chatEnabled" checked>
-            </div>
-            <div class="toggle-row">
-                <div><strong>Chat réservé aux abonnés</strong><small>Seuls les comptes qui suivent l'hôte peuvent écrire</small></div>
-                <input type="checkbox" id="followersOnlyChat">
-            </div>
-            <div class="grid-2">
-                <div class="field">
-                    <label for="slowModeSec">Mode lent (secondes entre messages)</label>
+                <label class="field">
+                    Mode lent du chat (secondes entre 2 messages)
                     <select id="slowModeSec">
-                        <option value="0">Désactivé</option>
+                        <option value="0">Désactivé (0s)</option>
                         <option value="3">3 secondes</option>
+                        <option value="5">5 secondes</option>
                         <option value="10">10 secondes</option>
                         <option value="30">30 secondes</option>
                     </select>
-                </div>
-                <div class="field">
-                    <label for="ageRestriction">Restriction d'âge</label>
-                    <select id="ageRestriction">
-                        <option value="all">Tout public</option>
-                        <option value="18plus">18+ uniquement</option>
-                    </select>
-                </div>
+                </label>
+                <label class="toggle-row">
+                    <div><strong>Bloquer les liens suspects</strong><small>Filtre automatiquement http/https/t.me dans le chat</small></div>
+                    <input type="checkbox" id="blockLinks" checked>
+                </label>
             </div>
-            <div class="field">
-                <label for="blockedKeywords">Mots-clés bloqués (séparés par des virgules)</label>
-                <textarea id="blockedKeywords" placeholder="Ex. spam, lien, arnaque"></textarea>
+            <div class="muted-note" id="bannedNote">Utilisateurs bannis du salon : aucun chargé</div>
+            <div class="chips-wrap" id="bannedList"></div>
+        </section>
+
+        <section class="card">
+            <h2>📢 Pub, sponsoring & rétention des téléspectateurs</h2>
+            <div class="grid-2">
+                <label class="field">
+                    Texte bandeau pub / annonce en direct
+                    <input type="text" id="promoBannerText" maxlength="90" placeholder="Ex. Promo -20% sur la boutique JUBILÉ">
+                </label>
+                <label class="field">
+                    Lien bouton CTA (optionnel)
+                    <input type="text" id="promoCtaUrl" maxlength="160" placeholder="Ex. portefeuille.html ou https://...">
+                </label>
+            </div>
+            <label class="toggle-row">
+                <div><strong>Afficher la bannière pub / CTA sur le plateau</strong><small>Visible par les téléspectateurs sans couper le direct</small></div>
+                <input type="checkbox" id="promoEnabled">
+            </label>
+            <label class="toggle-row">
+                <div><strong>Rétention spectateurs (rappel like & cadeau)</strong><small>Encourage les téléspectateurs à rester et interagir pendant le direct</small></div>
+                <input type="checkbox" id="viewerRetentionBoost" checked>
+            </label>
+        </section>
+
+        <section class="card">
+            <h2>🎁 Cadeaux sélectionnables par les téléspectateurs</h2>
+            <div class="grid-2">
+                <label class="toggle-row">
+                    <div><strong>Cadeaux & roses activés</strong><small>Autorise l'envoi de cadeaux depuis le portefeuille</small></div>
+                    <input type="checkbox" id="giftsEnabled" checked>
+                </label>
+                <label class="field">
+                    Cadeau minimum requis (pièces)
+                    <input type="number" id="minGiftCost" min="0" max="500" step="5" value="5">
+                </label>
+            </div>
+            <div class="gift-catalog" id="giftCatalog">
+                <label class="gift-chip active"><span>🌹 Rose (5)</span><input type="checkbox" data-gift-key="rose" checked></label>
+                <label class="gift-chip active"><span>💐 Bouquet (15)</span><input type="checkbox" data-gift-key="bouquet" checked></label>
+                <label class="gift-chip active"><span>❤️ Cœur (10)</span><input type="checkbox" data-gift-key="heart" checked></label>
+                <label class="gift-chip active"><span>🎁 Cadeau (25)</span><input type="checkbox" data-gift-key="gift" checked></label>
+                <label class="gift-chip active"><span>💎 Diamant (50)</span><input type="checkbox" data-gift-key="diamond" checked></label>
+                <label class="gift-chip active"><span>👑 Couronne (100)</span><input type="checkbox" data-gift-key="crown" checked></label>
             </div>
         </section>
 
         <section class="card">
-            <h2>🎁 Cadeaux, plateau multi-invités & membres (users)</h2>
-            <div class="toggle-row">
-                <div><strong>Activer les cadeaux en direct</strong><small>Autorise l'envoi de roses et cadeaux via Portefeuille</small></div>
-                <input type="checkbox" id="giftsEnabled" checked>
-            </div>
-            <div class="toggle-row">
-                <div><strong>Bandeaux cadeaux en direct</strong><small>Affiche les roses et cadeaux reçus sur l'écran</small></div>
+            <h2>🎙️ Audio clair, stabilité & interactions</h2>
+            <label class="toggle-row">
+                <div><strong>Audio HD anti-écho</strong><small>Active echoCancellation, noiseSuppression et autoGainControl</small></div>
+                <input type="checkbox" id="audioEnhancement" checked>
+            </label>
+            <label class="toggle-row">
+                <div><strong>Sous-titres / légendes en direct</strong><small>Affiche un repère texte pour l'accessibilité</small></div>
+                <input type="checkbox" id="liveCaptions">
+            </label>
+            <label class="toggle-row">
+                <div><strong>Mode Chaîne TikTok (auto-join)</strong><small>Bascule automatiquement vers la chaîne active la plus suivie</small></div>
+                <input type="checkbox" id="autoJoinBestLive" checked>
+            </label>
+            <label class="toggle-row">
+                <div><strong>Effet miroir caméra frontale</strong><small>Inverse horizontalement votre cadre selfie</small></div>
+                <input type="checkbox" id="mirrorSelfie" checked>
+            </label>
+            <label class="toggle-row">
+                <div><strong>Micro activé au démarrage</strong><small>Démarre le direct avec le micro actif</small></div>
+                <input type="checkbox" id="startMicOn" checked>
+            </label>
+            <label class="toggle-row">
+                <div><strong>Caméra activée au démarrage</strong><small>Démarre le direct avec la caméra active</small></div>
+                <input type="checkbox" id="startCamOn" checked>
+            </label>
+            <label class="toggle-row">
+                <div><strong>Autoriser les demandes de montée</strong><small>Permet aux spectateurs de demander une place sur le plateau (max 20)</small></div>
+                <input type="checkbox" id="allowRequests" checked>
+            </label>
+            <label class="toggle-row">
+                <div><strong>Chat en direct activé</strong><small>Autorise les commentaires des spectateurs</small></div>
+                <input type="checkbox" id="chatEnabled" checked>
+            </label>
+            <label class="toggle-row">
+                <div><strong>Bannières cadeaux</strong><small>Affiche l'alerte animée lors d'un cadeau</small></div>
                 <input type="checkbox" id="giftAlerts" checked>
-            </div>
-            <div class="toggle-row">
-                <div><strong>Autoriser les demandes de montée</strong><small>Permet aux spectateurs de demander une place (max 20)</small></div>
-                <input type="checkbox" id="allowPanelRequests" checked>
-            </div>
-            <div class="toggle-row">
-                <div><strong>Invités muets par défaut</strong><small>Coupe le micro des invités à leur arrivée sur le plateau</small></div>
-                <input type="checkbox" id="muteGuestsByDefault">
-            </div>
-            <div class="grid-2">
-                <div class="field">
-                    <label for="minGiftBannerCoins">Seuil bandeau cadeau (pièces)</label>
-                    <input type="number" id="minGiftBannerCoins" min="0" max="10000" value="0">
-                </div>
-                <div class="field">
-                    <label for="giftGoalCoins">Objectif du direct (pièces)</label>
-                    <input type="number" id="giftGoalCoins" min="0" max="1000000" value="0">
-                </div>
-            </div>
+            </label>
+            <label class="toggle-row">
+                <div><strong>Pause auto si onglet masqué</strong><small>Met le direct en pause quand vous quittez l'écran</small></div>
+                <input type="checkbox" id="autoPauseOnHidden">
+            </label>
+            <label class="toggle-row">
+                <div><strong>Mode économie de données</strong><small>Réduit la résolution et désactive les effets flottants</small></div>
+                <input type="checkbox" id="lowDataMode">
+            </label>
 
-            <div class="field">
-                <label>Sélection des membres (page de cases à cocher)</label>
-                <div class="btn-group">
-                    <button type="button" class="btn blue" id="openMembersPickerBtn">👥 Choisir les membres (Modérateurs / Panel / Blocage)</button>
-                </div>
-            </div>
-
-            <div class="field">
-                <label for="moderatorsList">Modérateurs sélectionnés (UID)</label>
-                <input type="text" id="moderatorsList" placeholder="Ex. uid_modo_1, uid_modo_2">
-            </div>
-            <div class="field">
-                <label for="bannedUsersList">Utilisateurs bloqués (UID)</label>
-                <input type="text" id="bannedUsersList" placeholder="Ex. uid_bloque_1">
+            <div class="status" id="saveStatus"></div>
+            <div class="actions">
+                <button type="button" class="btn" id="resetBtn">Réinitialiser</button>
+                <button type="button" class="btn go" id="saveBtn">💾 Enregistrer et synchroniser</button>
             </div>
         </section>
-
-        <div class="actions">
-            <span class="status-msg" id="statusMsg"></span>
-            <div class="btn-group">
-                <button type="button" class="btn ghost" id="resetBtn">Réinitialiser</button>
-                <button type="button" class="btn red" id="saveBtn">💾 Enregistrer et synchroniser</button>
-            </div>
-        </div>
-    </main>
-
-    <!-- PAGE / FENÊTRE DE SÉLECTION DES MEMBRES -->
-    <div class="picker-modal hidden" id="membersPickerModal">
-        <div class="picker-sheet">
-            <div class="picker-head">
-                <h3>👥 Sélectionner les membres</h3>
-                <button type="button" class="btn ghost" id="closeMembersPickerBtn">✕</button>
-            </div>
-            <div class="picker-search">
-                <input type="text" id="pickerSearchInput" placeholder="Rechercher un membre par nom ou ville...">
-            </div>
-            <div class="picker-list" id="pickerList">
-                <div style="font-size:12px; color:var(--muted);">Chargement des membres...</div>
-            </div>
-            <div class="picker-foot">
-                <button type="button" class="btn ghost" id="cancelPickerBtn">Annuler</button>
-                <button type="button" class="btn red" id="applyPickerBtn">Valider la sélection</button>
-            </div>
-        </div>
     </div>
 
     <script type="module">
         import { auth, database } from "./love-bebe-service.js";
         import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { ref, get, set, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { ref, set, get, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-        const DEFAULT_AVATAR = "https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png";
-        const privacyEl = document.getElementById("defaultPrivacy");
-        const pinFieldEl = document.getElementById("pinField");
-        const layoutSelect = document.getElementById("panelLayout");
-        const layoutPreviewBox = document.getElementById("layoutPreviewBox");
-        const layoutDesc = document.getElementById("layoutDesc");
-        const statusMsg = document.getElementById("statusMsg");
-        const saveBtn = document.getElementById("saveBtn");
-        const pickerModal = document.getElementById("membersPickerModal");
+        const DEFAULT_GIFTS = {
+            rose: true, bouquet: true, heart: true, gift: true, diamond: true, crown: true
+        };
 
+        const DEFAULTS = {
+            frameLayout: "auto", stageMode: "grid", seatSize: "normal", language: "fr",
+            videoQuality: "hd", defaultTitle: "", defaultCategory: "populaires",
+            defaultPrivacy: "public", defaultPin: "",
+            allowModeration: true, moderators: [], slowModeSec: 0, blockLinks: true,
+            promoEnabled: false, promoBannerText: "", promoCtaUrl: "", viewerRetentionBoost: true,
+            audioEnhancement: true, liveCaptions: false, autoJoinBestLive: true, channelMode: true,
+            mirrorSelfie: true, startMicOn: true, startCamOn: true, allowRequests: true,
+            chatEnabled: true, giftsEnabled: true, minGiftCost: 5, enabledGifts: { ...DEFAULT_GIFTS },
+            giftAlerts: true, autoPauseOnHidden: false, lowDataMode: false
+        };
+
+        const PRESETS = {
+            creator: { frameLayout: "grid-1", stageMode: "focus", seatSize: "large", videoQuality: "hd", lowDataMode: false, promoEnabled: false },
+            panel20: { frameLayout: "grid-many", stageMode: "grid", seatSize: "compact", allowRequests: true, chatEnabled: true },
+            promo: { frameLayout: "grid-1", stageMode: "focus", promoEnabled: true, promoBannerText: "🔥 Offre spéciale en direct — Profitez-en maintenant !" },
+            eco: { frameLayout: "grid-2", stageMode: "compact", seatSize: "compact", videoQuality: "sd", lowDataMode: true }
+        };
+
+        const els = {
+            frameLayout: document.getElementById("frameLayout"),
+            stageMode: document.getElementById("stageMode"),
+            seatSize: document.getElementById("seatSize"),
+            language: document.getElementById("language"),
+            videoQuality: document.getElementById("videoQuality"),
+            defaultTitle: document.getElementById("defaultTitle"),
+            defaultCategory: document.getElementById("defaultCategory"),
+            defaultPrivacy: document.getElementById("defaultPrivacy"),
+            defaultPin: document.getElementById("defaultPin"),
+            pinField: document.getElementById("pinField"),
+            allowModeration: document.getElementById("allowModeration"),
+            modInput: document.getElementById("modInput"),
+            modsList: document.getElementById("modsList"),
+            slowModeSec: document.getElementById("slowModeSec"),
+            blockLinks: document.getElementById("blockLinks"),
+            bannedNote: document.getElementById("bannedNote"),
+            bannedList: document.getElementById("bannedList"),
+            promoEnabled: document.getElementById("promoEnabled"),
+            promoBannerText: document.getElementById("promoBannerText"),
+            promoCtaUrl: document.getElementById("promoCtaUrl"),
+            viewerRetentionBoost: document.getElementById("viewerRetentionBoost"),
+            giftsEnabled: document.getElementById("giftsEnabled"),
+            minGiftCost: document.getElementById("minGiftCost"),
+            audioEnhancement: document.getElementById("audioEnhancement"),
+            liveCaptions: document.getElementById("liveCaptions"),
+            autoJoinBestLive: document.getElementById("autoJoinBestLive"),
+            mirrorSelfie: document.getElementById("mirrorSelfie"),
+            startMicOn: document.getElementById("startMicOn"),
+            startCamOn: document.getElementById("startCamOn"),
+            allowRequests: document.getElementById("allowRequests"),
+            chatEnabled: document.getElementById("chatEnabled"),
+            giftAlerts: document.getElementById("giftAlerts"),
+            autoPauseOnHidden: document.getElementById("autoPauseOnHidden"),
+            lowDataMode: document.getElementById("lowDataMode"),
+            saveStatus: document.getElementById("saveStatus")
+        };
+
+        let moderatorsState = [];
+        let bannedUidsState = [];
         let currentUid = null;
-        let allUsers = [];
-        let draftMods = new Set();
-        let draftBanned = new Set();
-        let draftRemovePanel = new Set();
+        const bc = ("BroadcastChannel" in window) ? new BroadcastChannel("lovebebe_live_settings_sync") : null;
 
-        const DEFAULT_SETTINGS = {
-            panelLayout: "top_strip",
-            defaultTitle: "",
-            defaultCategory: "populaires",
-            defaultPrivacy: "public",
-            defaultPin: "",
-            pinnedMessage: "",
-            startMicOn: true,
-            startCamOn: true,
-            autoPauseOnHidden: false,
-            videoQuality: "auto",
-            language: "fr",
-            chatEnabled: true,
-            followersOnlyChat: false,
-            slowModeSec: 0,
-            ageRestriction: "all",
-            blockedKeywords: [],
-            giftsEnabled: true,
-            giftAlerts: true,
-            allowPanelRequests: true,
-            muteGuestsByDefault: false,
-            minGiftBannerCoins: 0,
-            giftGoalCoins: 0,
-            moderators: [],
-            bannedUsers: []
-        };
+        const giftCheckboxes = [...document.querySelectorAll("[data-gift-key]")];
 
-        const LAYOUT_META = {
-            top_strip: { cls: "p-top", desc: "Animateur en grand en haut, invités en bande en bas.", html: `<span class="host-box"></span><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;"><span></span><span></span><span></span><span></span></div>` },
-            split_center: { cls: "p-split", desc: "10 invités à gauche, animateur au centre, 10 invités à droite.", html: `<span></span><span class="host-box"></span><span></span>` },
-            grid_balanced: { cls: "p-grid", desc: "Répartition équilibrée multi-invités (jusqu'à 20).", html: `<span class="host-box"></span><span></span><span></span><span></span><span></span><span></span>` }
-        };
-
-        const parseCsv = (raw) => [...new Set(String(raw || "").split(",").map(s => s.trim()).filter(Boolean))];
-        const parseNonNegInt = (raw, max) => {
-            const n = parseInt(raw, 10);
-            if (!Number.isFinite(n) || n < 0) return 0;
-            return Math.min(max, n);
-        };
-        const esc = (v) => String(v ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-
-        function syncLayoutPreview() {
-            const val = LAYOUT_META[layoutSelect.value] ? layoutSelect.value : "top_strip";
-            layoutSelect.value = val;
-            const meta = LAYOUT_META[val];
-            layoutPreviewBox.className = `layout-preview ${meta.cls}`;
-            layoutPreviewBox.innerHTML = meta.html;
-            layoutDesc.textContent = meta.desc;
-        }
-        layoutSelect.onchange = syncLayoutPreview;
-        privacyEl.onchange = () => pinFieldEl.classList.toggle("hidden", privacyEl.value !== "private");
-
-        function fillForm(cfg = {}) {
-            const merged = { ...DEFAULT_SETTINGS, ...cfg };
-            layoutSelect.value = merged.panelLayout || "top_strip";
-            syncLayoutPreview();
-            document.getElementById("defaultTitle").value = merged.defaultTitle || "";
-            document.getElementById("defaultCategory").value = merged.defaultCategory || "populaires";
-            privacyEl.value = merged.defaultPrivacy || "public";
-            pinFieldEl.classList.toggle("hidden", privacyEl.value !== "private");
-            document.getElementById("defaultPin").value = merged.defaultPin || "";
-            document.getElementById("pinnedMessage").value = merged.pinnedMessage || "";
-
-            document.getElementById("startMicOn").checked = merged.startMicOn !== false;
-            document.getElementById("startCamOn").checked = merged.startCamOn !== false;
-            document.getElementById("autoPauseOnHidden").checked = Boolean(merged.autoPauseOnHidden);
-            document.getElementById("videoQuality").value = merged.videoQuality || "auto";
-            document.getElementById("language").value = merged.language || "fr";
-
-            document.getElementById("chatEnabled").checked = merged.chatEnabled !== false;
-            document.getElementById("followersOnlyChat").checked = Boolean(merged.followersOnlyChat);
-            document.getElementById("slowModeSec").value = String(merged.slowModeSec ?? 0);
-            document.getElementById("ageRestriction").value = merged.ageRestriction || "all";
-            document.getElementById("blockedKeywords").value = Array.isArray(merged.blockedKeywords) ? merged.blockedKeywords.join(", ") : (merged.blockedKeywords || "");
-
-            document.getElementById("giftsEnabled").checked = merged.giftsEnabled !== false;
-            document.getElementById("giftAlerts").checked = merged.giftAlerts !== false;
-            document.getElementById("allowPanelRequests").checked = merged.allowPanelRequests !== false;
-            document.getElementById("muteGuestsByDefault").checked = Boolean(merged.muteGuestsByDefault);
-            document.getElementById("minGiftBannerCoins").value = Number(merged.minGiftBannerCoins || 0);
-            document.getElementById("giftGoalCoins").value = Number(merged.giftGoalCoins || 0);
-            document.getElementById("moderatorsList").value = Array.isArray(merged.moderators) ? merged.moderators.join(", ") : (merged.moderators || "");
-            document.getElementById("bannedUsersList").value = Array.isArray(merged.bannedUsers) ? merged.bannedUsers.join(", ") : (merged.bannedUsers || "");
+        function sanitizeCtaUrl(raw) {
+            const val = String(raw || "").trim();
+            if (!val) return "";
+            if (/^(https?:\/\/|\/|[a-zA-Z0-9_-]+\.html([?#].*)?$)/i.test(val)) return val;
+            return "";
         }
 
-        function collectForm() {
+        function renderModerators() {
+            els.modsList.replaceChildren();
+            if (!moderatorsState.length) {
+                els.modsList.innerHTML = `<span class="muted-note">Aucun modérateur / modératrice configuré.</span>`;
+                return;
+            }
+            moderatorsState.forEach((mod, idx) => {
+                const chip = document.createElement("span");
+                chip.className = "tag-chip";
+                const label = document.createElement("span");
+                label.textContent = `🛡️ ${mod}`;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = "×";
+                btn.onclick = () => {
+                    moderatorsState.splice(idx, 1);
+                    renderModerators();
+                };
+                chip.append(label, btn);
+                els.modsList.appendChild(chip);
+            });
+        }
+
+        function renderBanned() {
+            els.bannedList.replaceChildren();
+            if (!bannedUidsState.length) {
+                els.bannedNote.textContent = "Utilisateurs bannis du salon : aucun";
+                return;
+            }
+            els.bannedNote.textContent = `Utilisateurs bannis du salon : ${bannedUidsState.length}`;
+            bannedUidsState.forEach((uid) => {
+                const chip = document.createElement("span");
+                chip.className = "tag-chip";
+                const label = document.createElement("span");
+                label.textContent = `⛔ ${uid}`;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = "Débloquer";
+                btn.onclick = async () => {
+                    if (!currentUid) return;
+                    try {
+                        await remove(ref(database, `live_rooms/live_${currentUid}/banned/${uid}`));
+                    } catch (_) {}
+                    bannedUidsState = bannedUidsState.filter(x => x !== uid);
+                    renderBanned();
+                    els.saveStatus.textContent = `✅ ${uid} débloqué.`;
+                };
+                chip.append(label, btn);
+                els.bannedList.appendChild(chip);
+            });
+        }
+
+        document.getElementById("addModBtn").onclick = () => {
+            const val = els.modInput.value.trim();
+            if (!val) return;
+            if (!moderatorsState.includes(val)) {
+                moderatorsState.push(val);
+                renderModerators();
+            }
+            els.modInput.value = "";
+        };
+
+        function syncGiftChipsUI() {
+            giftCheckboxes.forEach(cb => {
+                cb.closest(".gift-chip")?.classList.toggle("active", cb.checked);
+            });
+        }
+        giftCheckboxes.forEach(cb => cb.addEventListener("change", syncGiftChipsUI));
+
+        function syncPinVisibility() {
+            els.pinField.classList.toggle("hidden", els.defaultPrivacy.value !== "private");
+        }
+        els.defaultPrivacy.onchange = syncPinVisibility;
+
+        function fillForm(cfg) {
+            const d = { ...DEFAULTS, ...(cfg || {}) };
+            els.frameLayout.value = d.frameLayout;
+            els.stageMode.value = d.stageMode;
+            els.seatSize.value = d.seatSize;
+            els.language.value = d.language || "fr";
+            els.videoQuality.value = d.videoQuality;
+            els.defaultTitle.value = d.defaultTitle;
+            els.defaultCategory.value = d.defaultCategory;
+            els.defaultPrivacy.value = d.defaultPrivacy;
+            els.defaultPin.value = d.defaultPin;
+
+            els.allowModeration.checked = d.allowModeration !== false;
+            moderatorsState = Array.isArray(d.moderators) ? [...d.moderators] : [];
+            renderModerators();
+            els.slowModeSec.value = String(Number(d.slowModeSec || 0));
+            els.blockLinks.checked = d.blockLinks !== false;
+
+            els.promoEnabled.checked = Boolean(d.promoEnabled);
+            els.promoBannerText.value = d.promoBannerText || "";
+            els.promoCtaUrl.value = d.promoCtaUrl || "";
+            els.viewerRetentionBoost.checked = d.viewerRetentionBoost !== false;
+
+            els.giftsEnabled.checked = d.giftsEnabled !== false;
+            els.minGiftCost.value = Math.max(0, Number(d.minGiftCost ?? 5));
+            const giftsMap = { ...DEFAULT_GIFTS, ...(d.enabledGifts || {}) };
+            giftCheckboxes.forEach(cb => { cb.checked = Boolean(giftsMap[cb.dataset.giftKey]); });
+            syncGiftChipsUI();
+
+            els.audioEnhancement.checked = d.audioEnhancement !== false;
+            els.liveCaptions.checked = Boolean(d.liveCaptions);
+            els.autoJoinBestLive.checked = d.autoJoinBestLive !== false;
+            els.mirrorSelfie.checked = d.mirrorSelfie !== false;
+            els.startMicOn.checked = d.startMicOn !== false;
+            els.startCamOn.checked = d.startCamOn !== false;
+            els.allowRequests.checked = d.allowRequests !== false;
+            els.chatEnabled.checked = d.chatEnabled !== false;
+            els.giftAlerts.checked = d.giftAlerts !== false;
+            els.autoPauseOnHidden.checked = Boolean(d.autoPauseOnHidden);
+            els.lowDataMode.checked = Boolean(d.lowDataMode);
+            syncPinVisibility();
+        }
+
+        function readForm() {
+            const enabledGifts = {};
+            giftCheckboxes.forEach(cb => { enabledGifts[cb.dataset.giftKey] = cb.checked; });
+            if (!Object.values(enabledGifts).some(Boolean)) enabledGifts.rose = true;
+
             return {
-                panelLayout: layoutSelect.value,
-                defaultTitle: document.getElementById("defaultTitle").value.trim().slice(0, 60),
-                defaultCategory: document.getElementById("defaultCategory").value,
-                defaultPrivacy: privacyEl.value,
-                defaultPin: document.getElementById("defaultPin").value.trim().slice(0, 12),
-                pinnedMessage: document.getElementById("pinnedMessage").value.trim().slice(0, 140),
-
-                startMicOn: document.getElementById("startMicOn").checked,
-                startCamOn: document.getElementById("startCamOn").checked,
-                autoPauseOnHidden: document.getElementById("autoPauseOnHidden").checked,
-                videoQuality: document.getElementById("videoQuality").value,
-                language: document.getElementById("language").value,
-
-                chatEnabled: document.getElementById("chatEnabled").checked,
-                followersOnlyChat: document.getElementById("followersOnlyChat").checked,
-                slowModeSec: parseInt(document.getElementById("slowModeSec").value, 10) || 0,
-                ageRestriction: document.getElementById("ageRestriction").value,
-                blockedKeywords: parseCsv(document.getElementById("blockedKeywords").value),
-
-                giftsEnabled: document.getElementById("giftsEnabled").checked,
-                giftAlerts: document.getElementById("giftAlerts").checked,
-                allowPanelRequests: document.getElementById("allowPanelRequests").checked,
-                muteGuestsByDefault: document.getElementById("muteGuestsByDefault").checked,
-                minGiftBannerCoins: parseNonNegInt(document.getElementById("minGiftBannerCoins").value, 10000),
-                giftGoalCoins: parseNonNegInt(document.getElementById("giftGoalCoins").value, 1000000),
-                moderators: parseCsv(document.getElementById("moderatorsList").value),
-                bannedUsers: parseCsv(document.getElementById("bannedUsersList").value),
+                frameLayout: els.frameLayout.value,
+                stageMode: els.stageMode.value,
+                seatSize: els.seatSize.value,
+                language: els.language.value,
+                videoQuality: els.videoQuality.value,
+                defaultTitle: els.defaultTitle.value.trim(),
+                defaultCategory: els.defaultCategory.value,
+                defaultPrivacy: els.defaultPrivacy.value,
+                defaultPin: els.defaultPin.value.trim(),
+                allowModeration: els.allowModeration.checked,
+                moderators: [...moderatorsState],
+                slowModeSec: parseInt(els.slowModeSec.value, 10) || 0,
+                blockLinks: els.blockLinks.checked,
+                promoEnabled: els.promoEnabled.checked,
+                promoBannerText: els.promoBannerText.value.trim(),
+                promoCtaUrl: sanitizeCtaUrl(els.promoCtaUrl.value),
+                viewerRetentionBoost: els.viewerRetentionBoost.checked,
+                giftsEnabled: els.giftsEnabled.checked,
+                minGiftCost: Math.max(0, parseInt(els.minGiftCost.value, 10) || 0),
+                enabledGifts,
+                audioEnhancement: els.audioEnhancement.checked,
+                liveCaptions: els.liveCaptions.checked,
+                autoJoinBestLive: els.autoJoinBestLive.checked,
+                channelMode: els.autoJoinBestLive.checked,
+                mirrorSelfie: els.mirrorSelfie.checked,
+                startMicOn: els.startMicOn.checked,
+                startCamOn: els.startCamOn.checked,
+                allowRequests: els.allowRequests.checked,
+                chatEnabled: els.chatEnabled.checked,
+                giftAlerts: els.giftAlerts.checked,
+                autoPauseOnHidden: els.autoPauseOnHidden.checked,
+                lowDataMode: els.lowDataMode.checked,
                 updatedAt: Date.now()
             };
         }
 
-        function renderPickerList(filter = "") {
-            const box = document.getElementById("pickerList");
-            box.replaceChildren();
-            const q = filter.toLowerCase().trim();
-            const matches = allUsers.filter(u => u.fullName.toLowerCase().includes(q) || u.city.toLowerCase().includes(q)).slice(0, 80);
-
-            if (!matches.length) {
-                box.innerHTML = `<div style="font-size:12px; color:var(--muted);">Aucun membre trouvé.</div>`;
-                return;
-            }
-
-            matches.forEach(u => {
-                const card = document.createElement("div");
-                card.className = "member-card";
-                card.innerHTML = `
-                    <div class="member-info">
-                        <img src="${esc(u.avatar)}" alt="${esc(u.fullName)}">
-                        <div><strong>${esc(u.fullName)}</strong><small>${esc(u.city || u.uid)}</small></div>
-                    </div>
-                `;
-                const checks = document.createElement("div");
-                checks.className = "check-group";
-
-                const mkCheck = (label, setObj, onToggle) => {
-                    const lbl = document.createElement("label");
-                    const cb = document.createElement("input");
-                    cb.type = "checkbox";
-                    cb.checked = setObj.has(u.uid);
-                    cb.onchange = () => {
-                        if (cb.checked) setObj.add(u.uid); else setObj.delete(u.uid);
-                        onToggle?.(cb.checked);
-                    };
-                    lbl.append(cb, document.createTextNode(label));
-                    return lbl;
-                };
-
-                const modLbl = mkCheck("Modo", draftMods);
-                const panelLbl = mkCheck("Retirer panel", draftRemovePanel);
-                const banLbl = mkCheck("Bloquer", draftBanned, (checked) => {
-                    if (checked) { draftRemovePanel.add(u.uid); panelLbl.firstChild.checked = true; }
-                });
-
-                checks.append(modLbl, panelLbl, banLbl);
-                card.appendChild(checks);
-                box.appendChild(card);
-            });
-        }
-
-        document.getElementById("openMembersPickerBtn").onclick = () => {
-            draftMods = new Set(parseCsv(document.getElementById("moderatorsList").value));
-            draftBanned = new Set(parseCsv(document.getElementById("bannedUsersList").value));
-            draftRemovePanel = new Set();
-            document.getElementById("pickerSearchInput").value = "";
-            renderPickerList("");
-            pickerModal.classList.remove("hidden");
-        };
-        document.getElementById("closeMembersPickerBtn").onclick = () => pickerModal.classList.add("hidden");
-        document.getElementById("cancelPickerBtn").onclick = () => pickerModal.classList.add("hidden");
-        document.getElementById("pickerSearchInput").oninput = (e) => renderPickerList(e.target.value);
-
-        document.getElementById("applyPickerBtn").onclick = async () => {
-            document.getElementById("moderatorsList").value = [...draftMods].join(", ");
-            document.getElementById("bannedUsersList").value = [...draftBanned].join(", ");
-
-            if (currentUid) {
-                await Promise.all([
-                    ...[...draftRemovePanel].map(uid => remove(ref(database, `live_rooms/${currentUid}/panel/${uid}`)).catch(() => {})),
-                    ...[...draftBanned].map(uid => set(ref(database, `live_rooms/${currentUid}/banned/${uid}`), true).catch(() => {}))
-                ]);
-            }
-            pickerModal.classList.add("hidden");
-            statusMsg.textContent = "Sélection appliquée (cliquez sur Enregistrer pour synchroniser).";
-        };
-
-        async function loadUsers() {
-            try {
-                const snap = await get(ref(database, "users"));
-                if (!snap.exists()) return;
-                allUsers = Object.entries(snap.val())
-                    .map(([uid, u]) => ({ uid, fullName: u.fullName || u.name || "Membre", avatar: u.profileMediaUrl || DEFAULT_AVATAR, city: u.city || "" }))
-                    .filter(u => u.uid !== currentUid);
-            } catch (_) {}
-        }
-
-        onAuthStateChanged(auth, async (user) => {
-            if (!user) return location.href = "connexion.html";
-            currentUid = user.uid;
-            await loadUsers();
-            try {
-                const localCfg = JSON.parse(localStorage.getItem(`lovebebe_live_settings_${user.uid}`) || "null");
-                if (localCfg) fillForm(localCfg);
-            } catch (_) {}
-            try {
-                const snap = await get(ref(database, `users/${user.uid}/live_settings`));
-                if (snap.exists()) fillForm(snap.val());
-            } catch (_) {
-                statusMsg.textContent = "⚠️ Mode hors ligne : affichage local.";
-            }
+        document.querySelectorAll("[data-preset]").forEach(btn => {
+            btn.onclick = () => {
+                const p = PRESETS[btn.dataset.preset];
+                if (!p) return;
+                fillForm({ ...readForm(), ...p });
+                els.saveStatus.textContent = `Preset « ${btn.textContent.trim()} » appliqué — cliquez sur Enregistrer.`;
+            };
         });
 
-        document.getElementById("resetBtn").onclick = () => {
-            fillForm(DEFAULT_SETTINGS);
-            statusMsg.textContent = "Valeurs réinitialisées (cliquez sur Enregistrer).";
-        };
-
-        saveBtn.onclick = async () => {
-            if (!currentUid) return;
-            saveBtn.disabled = true;
-            const cfg = collectForm();
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) return (location.href = "connexion.html");
+            currentUid = user.uid;
             try {
-                localStorage.setItem(`lovebebe_live_settings_${currentUid}`, JSON.stringify(cfg));
-                await set(ref(database, `users/${currentUid}/live_settings`), cfg);
-                await update(ref(database, `live_rooms/${currentUid}`), { panelLayout: cfg.panelLayout }).catch(() => {});
-                statusMsg.textContent = "✅ Paramètres enregistrés et synchronisés avec live.html !";
+                const localRaw = JSON.parse(localStorage.getItem(`lovebebe_live_settings_${user.uid}`) || "null");
+                if (localRaw) fillForm(localRaw);
+                const snap = await get(ref(database, `users/${user.uid}/live_settings`));
+                if (snap.exists()) fillForm(snap.val());
+                const roomsSnap = await get(ref(database, "live_rooms"));
+                if (roomsSnap.exists()) {
+                    const bannedSet = new Set();
+                    Object.values(roomsSnap.val()).forEach(room => {
+                        if (room?.hostUid === user.uid && room?.banned && typeof room.banned === "object") {
+                            Object.keys(room.banned).forEach(uid => bannedSet.add(uid));
+                        }
+                    });
+                    bannedUidsState = [...bannedSet];
+                    renderBanned();
+                }
+            } catch (_) {}
+        });
+
+        document.getElementById("saveBtn").onclick = async () => {
+            if (!currentUid) return;
+            const cfg = readForm();
+            localStorage.setItem(`lovebebe_live_settings_${currentUid}`, JSON.stringify(cfg));
+            bc?.postMessage({ uid: currentUid, cfg });
+            try {
+                await Promise.all([
+                    set(ref(database, `users/${currentUid}/live_settings`), cfg),
+                    set(ref(database, `live_settings/${currentUid}`), cfg)
+                ]);
+                els.saveStatus.textContent = "✅ Paramètres enregistrés et synchronisés avec live.html.";
             } catch (_) {
-                statusMsg.textContent = "💾 Sauvegardé en local ; réessayez la synchro Firebase.";
-            } finally {
-                saveBtn.disabled = false;
+                els.saveStatus.textContent = "⚠️ Enregistré en local (synchro Firebase à réessayer).";
             }
         };
 
-        syncLayoutPreview();
+        document.getElementById("resetBtn").onclick = () => {
+            moderatorsState = [];
+            fillForm(DEFAULTS);
+            els.saveStatus.textContent = "Valeurs par défaut chargées (cliquez sur Enregistrer).";
+        };
     </script>
 </body>
 </html>

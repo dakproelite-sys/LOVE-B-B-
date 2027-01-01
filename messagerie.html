@@ -102,7 +102,7 @@
         .btn-call-head {
             background: #2E7D32; color: white; border: none; padding: 6px 10px;
             border-radius: 15px; font-weight: bold; font-size: 11px; cursor: pointer;
-            display: flex; align-items: center; gap: 3px; white-space: nowrap; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; text-decoration: none;
         }
         .btn-video-head { background: var(--deep-red); }
         .btn-live-head { background: #880e4f; border: 1px solid var(--primary-gold); }
@@ -123,7 +123,7 @@
         .msg-search-bar input { flex: 1; border: 1px solid #ccc; border-radius: 16px; padding: 6px 12px; font-size: 13px; outline: none; }
         .msg-search-bar button { background: none; border: none; font-size: 15px; cursor: pointer; color: #555; font-weight: 700; }
 
-        .chat-messages { flex: 1; padding: 12px 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+        .chat-messages { flex: 1; padding: 12px 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; min-height: 0; -webkit-overflow-scrolling: touch; }
         .message-bubble {
             max-width: 86%; padding: 10px 13px; border-radius: 14px; font-size: 15px;
             line-height: 1.45; word-break: break-word; box-shadow: 0 2px 4px rgba(0,0,0,0.14);
@@ -135,7 +135,7 @@
         .msg-media { max-width: 100%; border-radius: 10px; margin-top: 4px; max-height: 260px; object-fit: cover; display: block; cursor: zoom-in; }
         .msg-file-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 9px 12px; border-radius: 10px; background: rgba(0,0,0,0.06); color: #0D47A1; text-decoration: none; font-size: 13px; font-weight: 700; }
 
-        /* LECTEUR VOCAL STYLE WHATSAPP (GROS BOUTONS + LOGO) */
+        /* LECTEUR VOCAL */
         .voice-card {
             display: flex; align-items: center; gap: 12px; min-width: 245px;
             background: rgba(15, 23, 42, 0.05); padding: 8px 10px; border-radius: 14px;
@@ -161,7 +161,6 @@
             font-size: 12px; font-weight: 800; color: #1e293b;
         }
 
-        /* BADGES RÉACTIONS (SANS BARRE STICKERS SOUS L'IMAGE) */
         .msg-reactions { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
         .reaction-chip {
             background: rgba(15, 23, 42, 0.08); border: none; border-radius: 999px;
@@ -170,7 +169,7 @@
         .msg-meta-row { font-size: 11px; opacity: 0.78; text-align: right; margin-top: 5px; display: flex; justify-content: flex-end; gap: 5px; align-items: center; }
         .msg-read { color: #0D47A1; font-weight: 800; }
 
-        /* MENU CONTEXTUEL (APPUI LONG) */
+        /* MENU CONTEXTUEL */
         .msg-context-backdrop {
             position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 2600;
             display: flex; align-items: flex-end; justify-content: center; padding: 14px;
@@ -203,9 +202,32 @@
         .stickers-label { font-size: 11px; font-weight: 700; color: var(--deep-red); flex-shrink: 0; }
         .sticker-btn { background: #fff5f5; border: 1px solid #ffd6d6; border-radius: 10px; font-size: 20px; cursor: pointer; transition: transform 0.1s; padding: 4px 8px; flex-shrink: 0; }
 
-        .chat-input-area { padding: 8px 10px; background: #f0f0f0; border-top: 1px solid #ddd; display: flex; gap: 6px; align-items: center; flex-shrink: 0; width: 100%; }
-        .chat-input { flex: 1; padding: 10px 13px; border: 1px solid #ccc; border-radius: 22px; outline: none; font-size: 14px; background: #fff; min-width: 0; }
-        .btn-action { border: none; border-radius: 50%; font-weight: bold; cursor: pointer; color: white; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; font-size: 16px; flex-shrink: 0; }
+        /* BARRE D'ÉCRITURE STABLE */
+        .chat-input-area {
+            padding: 8px 10px;
+            padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+            background: #f0f0f0;
+            border-top: 1px solid #ddd;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-shrink: 0;
+            width: 100%;
+            z-index: 12;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid #ccc;
+            border-radius: 22px;
+            outline: none;
+            font-size: 15px;
+            line-height: 1.3;
+            background: #fff;
+            min-width: 0;
+            height: 42px;
+        }
+        .btn-action { border: none; border-radius: 50%; font-weight: bold; cursor: pointer; color: white; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; font-size: 16px; flex-shrink: 0; touch-action: manipulation; }
         .btn-send { background: var(--deep-red); }
         .btn-attach { background: #555; }
         .btn-sticker { background: #e91e63; }
@@ -230,47 +252,65 @@
         .viewer-row-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
         .viewer-row img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid #fff; flex-shrink: 0; }
 
-        /* LIGHTBOX AVEC ZOOM FLUIDE (PINCEMENT / MOLETTE / PAN) */
+        /* LIGHTBOX */
         #imageLightbox {
             position: fixed; inset: 0; background: rgba(0, 0, 0, 0.95); z-index: 3000;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             overflow: hidden; touch-action: none;
         }
-        .lightbox-stage {
-            width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-            overflow: hidden;
-        }
-        #lightboxImg {
-            max-width: 96vw; max-height: 86dvh; object-fit: contain; border-radius: 8px;
-            transform-origin: center center; transition: transform 0.06s ease-out; cursor: grab;
-        }
+        .lightbox-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        #lightboxImg { max-width: 96vw; max-height: 86dvh; object-fit: contain; border-radius: 8px; transform-origin: center center; transition: transform 0.06s ease-out; cursor: grab; }
         .lightbox-toolbar {
             position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
             display: flex; gap: 8px; background: rgba(15,23,42,0.85); border: 1px solid rgba(255,215,0,0.45);
             padding: 8px 12px; border-radius: 999px; z-index: 3002;
         }
-        .lightbox-btn {
-            border: none; background: rgba(255,255,255,0.16); color: #fff; font-weight: 800;
-            font-size: 13px; padding: 7px 12px; border-radius: 999px; cursor: pointer;
-        }
+        .lightbox-btn { border: none; background: rgba(255,255,255,0.16); color: #fff; font-weight: 800; font-size: 13px; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
         .lightbox-close { position: fixed; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(255,255,255,0.2); color: #fff; font-size: 20px; cursor: pointer; font-weight: bold; z-index: 3002; }
 
-        /* OVERLAY APPEL HD + CHANSONS + TRADUCTION */
+        /* OVERLAY APPEL HD + VIDÉOS INTERCHANGEABLES & DÉPLAÇABLES */
         #callOverlay {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh;
             background: rgba(15, 23, 42, 0.96); z-index: 2000; display: flex;
-            flex-direction: column; align-items: center; justify-content: space-between; padding: 20px 16px; color: white;
+            flex-direction: column; align-items: center; justify-content: space-between;
+            padding: 16px 14px max(16px, env(safe-area-inset-bottom, 0px));
+            color: white; overflow: hidden; gap: 8px;
         }
-        .call-profile-view { text-align: center; margin-top: 8px; z-index: 2; display: flex; flex-direction: column; align-items: center; }
-        .call-avatar-big { width: 106px; height: 106px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-gold); box-shadow: 0 0 30px rgba(255, 215, 0, 0.5); margin-bottom: 10px; }
+        .call-profile-view { text-align: center; margin-top: 6px; z-index: 5; display: flex; flex-direction: column; align-items: center; }
+        .call-avatar-big { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-gold); box-shadow: 0 0 30px rgba(255, 215, 0, 0.5); margin-bottom: 10px; }
+
+        .video-tile { background: #000; object-fit: cover; transition: box-shadow 0.2s ease; }
+        .video-tile.video-main {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; border-radius: 0; border: none; cursor: default; touch-action: auto;
+        }
+        .video-tile.video-pip {
+            position: absolute; top: 18px; right: 16px; width: 112px; height: 158px;
+            border-radius: 14px; border: 2px solid var(--primary-gold); z-index: 8;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); cursor: grab; touch-action: none;
+        }
+        .video-tile.video-pip:active { cursor: grabbing; }
+        .video-tile.mirror { transform: scaleX(-1); }
+
+        .call-middle-stack {
+            z-index: 6; width: 100%; max-width: 480px; display: flex; flex-direction: column;
+            align-items: center; gap: 8px; margin-top: auto;
+        }
+
+        .call-optional-bar {
+            z-index: 6; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center;
+        }
 
         .song-drawer-toggle {
-            z-index: 4; border: 1px solid rgba(255, 215, 0, 0.65); background: rgba(255, 255, 255, 0.12);
+            z-index: 6; border: 1px solid rgba(255, 215, 0, 0.65); background: rgba(15, 23, 42, 0.78);
             color: var(--primary-gold); padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
         }
+        .song-drawer-toggle.active {
+            background: var(--primary-gold); color: #111;
+        }
         .ringtone-picker {
-            z-index: 4; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
-            background: rgba(255,255,255,0.09); padding: 8px 12px; border-radius: 16px; max-width: 460px;
+            z-index: 6; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+            background: rgba(15, 23, 42, 0.85); padding: 8px 12px; border-radius: 16px; max-width: 460px;
             border: 1px solid rgba(255,215,0,0.35);
         }
         .ringtone-chip {
@@ -281,7 +321,7 @@
         .ringtone-chip.active { background: var(--primary-gold); color: #111; border-color: var(--primary-gold); }
 
         .call-translation-panel {
-            z-index: 4; width: 100%; max-width: 480px; background: rgba(15, 23, 42, 0.9);
+            z-index: 6; width: 100%; max-width: 480px; background: rgba(15, 23, 42, 0.92);
             border: 1px solid rgba(255, 215, 0, 0.45); border-radius: 16px; padding: 10px 12px;
             display: flex; flex-direction: column; gap: 7px; backdrop-filter: blur(8px);
         }
@@ -296,19 +336,17 @@
         }
         .translation-btn.active { background: var(--primary-gold); color: #111; }
         .subtitle-box {
-            background: rgba(0,0,0,0.45); border-radius: 10px; padding: 7px 10px;
+            background: rgba(0,0,0,0.5); border-radius: 10px; padding: 7px 10px;
             font-size: 12px; line-height: 1.35; min-height: 44px; max-height: 82px; overflow-y: auto;
         }
         .subtitle-orig { color: #cbd5e1; font-size: 11px; }
         .subtitle-trans { color: var(--primary-gold); font-weight: 700; margin-top: 2px; }
 
-        .video-streams { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; background: #000; }
-        #localVideo { position: absolute; top: 18px; right: 18px; width: 100px; height: 142px; border-radius: 12px; border: 2px solid #fff; object-fit: cover; z-index: 3; transform: scaleX(-1); }
-        .call-controls-bottom { z-index: 4; display: flex; gap: 12px; margin-bottom: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
-        .btn-call-act { width: 56px; height: 56px; border-radius: 50%; border: none; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.3); touch-action: manipulation; }
+        .call-controls-bottom { z-index: 7; display: flex; gap: 10px; margin-bottom: 4px; align-items: center; flex-wrap: wrap; justify-content: center; }
+        .btn-call-act { width: 54px; height: 54px; border-radius: 50%; border: none; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.35); touch-action: manipulation; }
         .btn-accept { background: #2E7D32; animation: pulseCall 1.5s infinite; }
         .btn-reject { background: var(--deep-red); }
-        .btn-toggle-call { background: rgba(255,255,255,0.18); font-size: 18px; }
+        .btn-toggle-call { background: rgba(255,255,255,0.2); font-size: 18px; }
         .btn-toggle-call.muted { background: #b71c1c; }
         .btn-toggle-call.active-speaker { background: #2E7D32; }
 
@@ -381,8 +419,8 @@
                 </div>
                 <div class="call-buttons">
                     <a id="openChatLiveBtn" href="live.html" class="btn-call-head btn-live-head" title="Ouvrir le Live">🔴 Live</a>
-                    <button id="startAudioCallBtn" class="btn-call-head" title="Appel Audio">📞 Audio</button>
-                    <button id="startVideoCallBtn" class="btn-call-head btn-video-head" title="Appel Vidéo">🎥 Vidéo</button>
+                    <button type="button" id="startAudioCallBtn" class="btn-call-head" title="Appel Audio">📞 Audio</button>
+                    <button type="button" id="startVideoCallBtn" class="btn-call-head btn-video-head" title="Appel Vidéo">🎥 Vidéo</button>
                     <button id="chatMenuBtn" class="btn-menu-head" type="button" title="Options">⋮</button>
                     <div id="chatDropdown" class="chat-dropdown hidden">
                         <a href="portefeuille.html">💳 Ouvrir le portefeuille</a>
@@ -439,7 +477,7 @@
         </div>
     </div>
 
-    <!-- MENU CONTEXTUEL APPUI LONG (STICKERS / RÉAGIR / COPIER / SUPPRIMER) -->
+    <!-- MENU CONTEXTUEL APPUI LONG -->
     <div id="msgContextModal" class="msg-context-backdrop hidden">
         <div class="msg-context-sheet" role="dialog" aria-label="Actions du message">
             <div class="context-stickers-grid" id="contextStickersGrid">
@@ -516,52 +554,58 @@
         </div>
     </div>
 
-    <!-- OVERLAY APPEL HD + CHANSONS + TRADUCTION VOCALE -->
+    <!-- OVERLAY APPEL HD + OPTIONS (CHANSONS & TRADUCTION OPTIONNELLE) -->
     <div id="callOverlay" class="hidden">
         <audio id="remoteAudio" autoplay playsinline></audio>
-        <video id="remoteVideo" class="video-streams hidden" autoplay playsinline></video>
-        <video id="localVideo" class="hidden" autoplay playsinline muted></video>
+        <video id="remoteVideo" class="video-tile video-pip hidden" autoplay playsinline></video>
+        <video id="localVideo" class="video-tile video-main mirror hidden" autoplay playsinline muted></video>
 
         <div id="callProfileBox" class="call-profile-view">
             <img id="callAvatar" src="https://i.postimg.cc/760BWBjs/file-00000000740082109d651397d9fd65b6.png" class="call-avatar-big" alt="Profil">
             <h2 id="callTargetName" style="margin-bottom:6px;">Correspondant</h2>
-            <p id="callStatusText" style="color:var(--primary-gold); font-size: 15px; font-weight: 700;">Ça sonne...</p>
+            <p id="callStatusText" style="color:var(--primary-gold); font-size: 15px; font-weight: 700;">Appel...</p>
             <p id="callTimerText" style="color:#cbd5e1; font-size: 13px; margin-top:4px;"></p>
         </div>
 
-        <button type="button" id="songDrawerToggleBtn" class="song-drawer-toggle">🎵 Chansons d'appel (masquer/afficher)</button>
-
-        <div class="ringtone-picker" id="ringtonePicker">
-            <button type="button" class="ringtone-chip active" data-song="amour">🎵 Chanson d'amour</button>
-            <button type="button" class="ringtone-chip" data-song="douceur">🎶 Douceur</button>
-            <button type="button" class="ringtone-chip" data-song="victoire">🏆 Victoire</button>
-            <button type="button" class="ringtone-chip" data-song="prochain">💞 Prochain RDV</button>
-        </div>
-
-        <div class="call-translation-panel" id="callTranslationPanel">
-            <div class="translation-row">
-                <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
-                    <select id="myLangSelect" class="translation-select" title="Langue que je parle">
-                        <option value="fr-FR">🗣️ Je parle : FR</option>
-                        <option value="en-US">🗣️ Je parle : EN</option>
-                        <option value="es-ES">🗣️ Je parle : ES</option>
-                        <option value="pt-PT">🗣️ Je parle : PT</option>
-                    </select>
-                    <select id="listenLangSelect" class="translation-select" title="Langue dans laquelle j'écoute l'autre">
-                        <option value="fr">👂 J'écoute : FR</option>
-                        <option value="en">👂 J'écoute : EN</option>
-                        <option value="es">👂 J'écoute : ES</option>
-                        <option value="pt">👂 J'écoute : PT</option>
-                    </select>
-                </div>
-                <div style="display:flex; gap:5px;">
-                    <button type="button" id="toggleTranslateBtn" class="translation-btn">🌐 Traduction</button>
-                    <button type="button" id="toggleVoiceOverBtn" class="translation-btn">🔊 Voix trad.</button>
-                </div>
+        <div class="call-middle-stack">
+            <div class="call-optional-bar">
+                <button type="button" id="songDrawerToggleBtn" class="song-drawer-toggle">🎵 Chansons d'appel</button>
+                <button type="button" id="translationDrawerToggleBtn" class="song-drawer-toggle">🌐 Traduction (optionnel)</button>
             </div>
-            <div class="subtitle-box">
-                <div class="subtitle-orig" id="liveOrigText">Traduction d'appel prête (FR / EN / ES / PT).</div>
-                <div class="subtitle-trans" id="liveTransText"></div>
+
+            <div class="ringtone-picker hidden" id="ringtonePicker">
+                <button type="button" class="ringtone-chip active" data-song="amour">🎵 Chanson d'amour</button>
+                <button type="button" class="ringtone-chip" data-song="douceur">🎶 Douceur</button>
+                <button type="button" class="ringtone-chip" data-song="victoire">🏆 Victoire</button>
+                <button type="button" class="ringtone-chip" data-song="prochain">💞 Prochain RDV</button>
+            </div>
+
+            <div class="call-translation-panel hidden" id="callTranslationPanel">
+                <div class="translation-row">
+                    <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+                        <select id="listenLangSelect" class="translation-select" title="Langue dans laquelle j'écoute l'autre">
+                            <option value="en">👂 J'écoute : Anglais (EN)</option>
+                            <option value="fr">👂 J'écoute : Français (FR)</option>
+                            <option value="es">👂 J'écoute : Espagnol (ES)</option>
+                            <option value="pt">👂 J'écoute : Portugais (PT)</option>
+                        </select>
+                        <select id="myLangSelect" class="translation-select" title="Langue que je parle">
+                            <option value="fr-FR">🗣️ Je parle : Français (FR)</option>
+                            <option value="en-US">🗣️ Je parle : Anglais (EN)</option>
+                            <option value="es-ES">🗣️ Je parle : Espagnol (ES)</option>
+                            <option value="pt-PT">🗣️ Je parle : Portugais (PT)</option>
+                        </select>
+                    </div>
+                    <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                        <button type="button" id="quickFrEnBtn" class="translation-btn" title="Inverser EN ↔ FR">EN↔FR</button>
+                        <button type="button" id="toggleTranslateBtn" class="translation-btn">🌐 Activer</button>
+                        <button type="button" id="toggleVoiceOverBtn" class="translation-btn">🔊 Voix trad.</button>
+                    </div>
+                </div>
+                <div class="subtitle-box">
+                    <div class="subtitle-orig" id="liveOrigText">Appel normal par défaut (langue locale). Activez « Activer » si vous voulez traduire.</div>
+                    <div class="subtitle-trans" id="liveTransText"></div>
+                </div>
             </div>
         </div>
 
@@ -569,6 +613,7 @@
             <button type="button" id="toggleMuteBtn" class="btn-call-act btn-toggle-call" title="Micro">🎤</button>
             <button type="button" id="toggleSpeakerBtn" class="btn-call-act btn-toggle-call active-speaker" title="Haut-parleur">🔊</button>
             <button type="button" id="toggleCamBtn" class="btn-call-act btn-toggle-call hidden" title="Caméra">📷</button>
+            <button type="button" id="swapVideoBtn" class="btn-call-act btn-toggle-call hidden" title="Inverser grand/petit">⇄</button>
             <button type="button" id="acceptCallBtn" class="btn-call-act btn-accept hidden" title="Décrocher">📞</button>
             <button type="button" id="endCallBtn" class="btn-call-act btn-reject" title="Raccrocher">❌</button>
         </div>
@@ -598,6 +643,7 @@
         let activeCallChannelUid = null;
         let activeCallPeerUid = null;
         let isVideoCall = true;
+        let isLocalMain = true;
         let cloudinaryConfig = null;
         let translateEndpoint = null;
         let mediaRecorder = null;
@@ -613,20 +659,23 @@
         let callSeconds = 0;
         let pendingIncomingCallData = null;
 
-        // LECTEUR VOCAL UNIQUE
         let currentVoicePlayer = null;
 
-        // TRADUCTION VOCALE EN APPEL
+        // TRADUCTION AUDIO ↔ AUDIO (DÉSACTIVÉE PAR DÉFAUT POUR LAISSER L'APPEL NORMAL)
         let translationEnabled = false;
         let voiceOverEnabled = false;
         let speechRecognizer = null;
         let translationUnsubscribe = null;
         let lastSpokenKey = "";
         let lastSentTranscriptKey = "";
+        let isSpeakingTranslation = false;
+        const speechQueue = [];
+        let isProcessingSpeechQueue = false;
 
         let incomingCallUnsubscribe = null;
         let myStatusViewsUnsubscribe = null;
         let statusUnsubscribe = null;
+        let callPeerStatusUnsubscribe = null;
         let chatUnsubscribe = null;
         let typingUnsubscribe = null;
         let callSignalUnsubscribe = null;
@@ -694,7 +743,7 @@
         window.addEventListener('offline', syncNetworkBanner);
         syncNetworkBanner();
 
-        // LIGHTBOX AVEC ZOOM FLUIDE (PINCEMENT / MOLETTE / PAN)
+        // LIGHTBOX ZOOM
         const imageLightbox = document.getElementById('imageLightbox');
         const lightboxImg = document.getElementById('lightboxImg');
         const zoomResetBtn = document.getElementById('zoomResetBtn');
@@ -770,7 +819,7 @@
             }
         }, { passive: false });
 
-        // MENU CONTEXTUEL APPUI LONG
+        // MENU CONTEXTUEL
         const msgContextModal = document.getElementById('msgContextModal');
         const ctxDeleteBtn = document.getElementById('ctxDeleteBtn');
         const ctxCopyBtn = document.getElementById('ctxCopyBtn');
@@ -808,7 +857,15 @@
             closeMessageContext();
         };
 
-        // MOTEUR DE TRADUCTION VOCALE D'APPEL
+        // TRADUCTION VOCALE AUDIO ↔ AUDIO (OPTIONNELLE — N'AFFECTE PAS L'APPEL NORMAL)
+        const translationDrawerToggleBtn = document.getElementById('translationDrawerToggleBtn');
+        const callTranslationPanel = document.getElementById('callTranslationPanel');
+
+        translationDrawerToggleBtn.onclick = () => {
+            const isHidden = callTranslationPanel.classList.toggle('hidden');
+            translationDrawerToggleBtn.classList.toggle('active', !isHidden);
+        };
+
         async function translateText(text, sourceLang, targetLang) {
             const src = (sourceLang || "fr").slice(0, 2);
             const tgt = (targetLang || "en").slice(0, 2);
@@ -831,25 +888,47 @@
             return text;
         }
 
-        function speakTranslation(text, targetLang) {
-            if (!voiceOverEnabled || !text || !("speechSynthesis" in window)) return;
-            window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(text);
-            utter.lang = LANG_TO_LOCALE[(targetLang || "fr").slice(0, 2)] || "fr-FR";
-            utter.rate = 1.02;
-            window.speechSynthesis.speak(utter);
+        function applyVoiceOverDucking() {
+            const baseVol = isSpeakerOn ? 1.0 : 0.55;
+            const vol = isSpeakingTranslation ? 0.14 : baseVol;
+            remoteAudio.volume = vol;
+            remoteVideo.volume = vol;
         }
 
-        function applyVoiceOverDucking() {
-            const duck = voiceOverEnabled && translationEnabled;
-            remoteAudio.volume = duck ? 0.14 : (isSpeakerOn ? 1.0 : 0.45);
-            remoteVideo.volume = duck ? 0.14 : (isSpeakerOn ? 1.0 : 0.45);
+        function enqueueTranslationSpeech(text, targetLang) {
+            if (!voiceOverEnabled || !text || !("speechSynthesis" in window)) return;
+            speechQueue.push({ text, targetLang });
+            processSpeechQueue();
+        }
+
+        function processSpeechQueue() {
+            if (isProcessingSpeechQueue || !speechQueue.length || !("speechSynthesis" in window)) return;
+            isProcessingSpeechQueue = true;
+            const item = speechQueue.shift();
+
+            const utter = new SpeechSynthesisUtterance(item.text);
+            utter.lang = LANG_TO_LOCALE[(item.targetLang || "en").slice(0, 2)] || "en-US";
+            utter.rate = 1.02;
+
+            isSpeakingTranslation = true;
+            applyVoiceOverDucking();
+
+            const done = () => {
+                isSpeakingTranslation = false;
+                applyVoiceOverDucking();
+                isProcessingSpeechQueue = false;
+                if (speechQueue.length) processSpeechQueue();
+            };
+
+            utter.onend = done;
+            utter.onerror = done;
+            window.speechSynthesis.speak(utter);
         }
 
         function startSpeechRecognition() {
             const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
             if (!SR) {
-                document.getElementById("liveOrigText").textContent = "Micro/STT non supporté sur ce navigateur (sous-titres actifs).";
+                document.getElementById("liveOrigText").textContent = "Reconnaissance vocale non supportée sur ce navigateur (sous-titres reçus actifs).";
                 return;
             }
             if (speechRecognizer) return;
@@ -858,7 +937,7 @@
             rec.continuous = true;
             rec.interimResults = false;
             rec.onresult = async (event) => {
-                if (!translationEnabled || !activeCallChannelUid || !currentUser) return;
+                if (!translationEnabled || !activeCallChannelUid || !currentUser || isSpeakingTranslation) return;
                 for (let i = event.resultIndex; i < event.results.length; i++) {
                     const res = event.results[i];
                     if (!res.isFinal) continue;
@@ -875,12 +954,24 @@
                 }
             };
             rec.onerror = () => {};
-            rec.onend = () => { if (translationEnabled && speechRecognizer) { try { rec.start(); } catch (_) {} } };
+            rec.onend = () => {
+                if (translationEnabled && speechRecognizer) {
+                    setTimeout(() => {
+                        if (translationEnabled && speechRecognizer) {
+                            try { rec.start(); } catch (_) {}
+                        }
+                    }, 250);
+                }
+            };
             speechRecognizer = rec;
             try { rec.start(); } catch (_) {}
         }
 
         function stopSpeechRecognition() {
+            speechQueue.length = 0;
+            isProcessingSpeechQueue = false;
+            isSpeakingTranslation = false;
+            applyVoiceOverDucking();
             if (speechRecognizer) { const r = speechRecognizer; speechRecognizer = null; try { r.stop(); } catch (_) {} }
             if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         }
@@ -893,23 +984,54 @@
                 if (!snap.exists() || !translationEnabled) return;
                 const item = snap.val();
                 if (!item || item.speakerUid === currentUser?.uid || !item.original) return;
-                const listenLang = document.getElementById("listenLangSelect").value || "fr";
+                const listenLang = document.getElementById("listenLangSelect").value || "en";
                 const key = `${item.ts}_${listenLang}`;
                 if (key === lastSpokenKey) return;
                 lastSpokenKey = key;
-                const translated = await translateText(item.original, item.sourceLang || "auto", listenLang);
-                document.getElementById("liveOrigText").textContent = `Interlocuteur (${(item.sourceLang || "?").toUpperCase()}) : ${item.original}`;
-                document.getElementById("liveTransText").textContent = `Écoute (${listenLang.toUpperCase()}) : ${translated}`;
-                speakTranslation(translated, listenLang);
+                const srcLang = (item.sourceLang || "fr").slice(0, 2);
+                const translated = await translateText(item.original, srcLang, listenLang);
+                document.getElementById("liveOrigText").textContent = `Interlocuteur (${srcLang.toUpperCase()}) : ${item.original}`;
+                document.getElementById("liveTransText").textContent = `Traduction (${listenLang.toUpperCase()}) : ${translated}`;
+                enqueueTranslationSpeech(translated, listenLang);
             });
             translationUnsubscribe = () => off(tRef, "value", cb);
         }
 
+        document.getElementById("quickFrEnBtn").onclick = () => {
+            const mySel = document.getElementById("myLangSelect");
+            const listenSel = document.getElementById("listenLangSelect");
+            if (listenSel.value === "en") {
+                listenSel.value = "fr";
+                mySel.value = "en-US";
+            } else {
+                listenSel.value = "en";
+                mySel.value = "fr-FR";
+            }
+            lastSpokenKey = "";
+            if (speechRecognizer) {
+                const wasEnabled = translationEnabled;
+                stopSpeechRecognition();
+                if (wasEnabled) startSpeechRecognition();
+            }
+            if (!translationEnabled) {
+                translationEnabled = true;
+                voiceOverEnabled = true;
+                document.getElementById("toggleTranslateBtn").classList.add("active");
+                document.getElementById("toggleVoiceOverBtn").classList.add("active");
+                startSpeechRecognition();
+                if (activeCallChannelUid) subscribeLiveTranslation(activeCallChannelUid);
+            }
+        };
+
         document.getElementById("toggleTranslateBtn").onclick = () => {
             translationEnabled = !translationEnabled;
             document.getElementById("toggleTranslateBtn").classList.toggle("active", translationEnabled);
-            if (translationEnabled) { startSpeechRecognition(); if (activeCallChannelUid) subscribeLiveTranslation(activeCallChannelUid); }
-            else stopSpeechRecognition();
+            if (translationEnabled) {
+                startSpeechRecognition();
+                if (activeCallChannelUid) subscribeLiveTranslation(activeCallChannelUid);
+            } else {
+                stopSpeechRecognition();
+            }
             applyVoiceOverDucking();
         };
 
@@ -946,7 +1068,6 @@
             statusEditorCard.className = `status-modal-card ${selectedStatusTheme}`;
             document.querySelectorAll('.theme-dot').forEach(dot => dot.classList.toggle('active', dot.dataset.theme === selectedStatusTheme));
         }
-
         statusTextInput.oninput = () => { statusCharCount.textContent = `${statusTextInput.value.length}/160`; };
         document.querySelectorAll('.theme-dot').forEach(dot => { dot.onclick = () => setEditorTheme(dot.dataset.theme); });
 
@@ -1171,7 +1292,10 @@
         }
 
         function initSongPicker() {
-            songDrawerToggleBtn.onclick = () => ringtonePicker.classList.toggle('hidden');
+            songDrawerToggleBtn.onclick = () => {
+                const isHidden = ringtonePicker.classList.toggle('hidden');
+                songDrawerToggleBtn.classList.toggle('active', !isHidden);
+            };
             document.querySelectorAll('.ringtone-chip').forEach(btn => {
                 btn.onclick = () => {
                     selectedSong = btn.dataset.song;
@@ -1206,7 +1330,12 @@
         }
         function stopCallTimer() { if (callTimerInterval) { clearInterval(callTimerInterval); callTimerInterval = null; } document.getElementById('callTimerText').textContent = ""; }
 
-        const rtcConfig = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:stun2.l.google.com:19302'] }] };
+        const rtcConfig = {
+            iceServers: [
+                { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:stun2.l.google.com:19302'] }
+            ]
+        };
+
         const callOverlay = document.getElementById('callOverlay');
         const callProfileBox = document.getElementById('callProfileBox');
         const remoteVideo = document.getElementById('remoteVideo');
@@ -1217,6 +1346,7 @@
         const toggleMuteBtn = document.getElementById('toggleMuteBtn');
         const toggleSpeakerBtn = document.getElementById('toggleSpeakerBtn');
         const toggleCamBtn = document.getElementById('toggleCamBtn');
+        const swapVideoBtn = document.getElementById('swapVideoBtn');
         const contactsList = document.getElementById('contactsList');
         const searchInput = document.getElementById('searchInput');
         const messagesArea = document.getElementById('messagesArea');
@@ -1230,6 +1360,86 @@
         const stickersBar = document.getElementById('stickersBar');
         const stickerToggleBtn = document.getElementById('stickerToggleBtn');
         const backBtn = document.getElementById('backBtn');
+
+        // GESTION VIDÉO GRAND / PETIT + DÉPLAÇABLE + CLIC POUR INVERSER
+        function resetVideoTilePosition(el) {
+            el.style.left = '';
+            el.style.top = '';
+            el.style.right = '';
+            el.style.bottom = '';
+        }
+
+        function updateVideoLayout() {
+            if (!isVideoCall) return;
+            resetVideoTilePosition(localVideo);
+            resetVideoTilePosition(remoteVideo);
+            if (isLocalMain) {
+                localVideo.classList.add('video-main');
+                localVideo.classList.remove('video-pip');
+                remoteVideo.classList.add('video-pip');
+                remoteVideo.classList.remove('video-main');
+            } else {
+                remoteVideo.classList.add('video-main');
+                remoteVideo.classList.remove('video-pip');
+                localVideo.classList.add('video-pip');
+                localVideo.classList.remove('video-main');
+            }
+        }
+
+        function swapVideos() {
+            if (!isVideoCall) return;
+            isLocalMain = !isLocalMain;
+            updateVideoLayout();
+        }
+
+        swapVideoBtn.onclick = swapVideos;
+
+        function makeVideoDraggableAndSwappable(videoEl) {
+            let dragging = false, moved = false;
+            let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+            videoEl.addEventListener('pointerdown', (e) => {
+                if (!videoEl.classList.contains('video-pip')) return;
+                dragging = true;
+                moved = false;
+                startX = e.clientX;
+                startY = e.clientY;
+                const rect = videoEl.getBoundingClientRect();
+                origLeft = rect.left;
+                origTop = rect.top;
+                videoEl.setPointerCapture(e.pointerId);
+            });
+
+            videoEl.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+                if (!moved) return;
+
+                const maxLeft = window.innerWidth - videoEl.offsetWidth - 6;
+                const maxTop = window.innerHeight - videoEl.offsetHeight - 6;
+                const nextLeft = Math.max(6, Math.min(maxLeft, origLeft + dx));
+                const nextTop = Math.max(6, Math.min(maxTop, origTop + dy));
+                videoEl.style.left = `${nextLeft}px`;
+                videoEl.style.top = `${nextTop}px`;
+                videoEl.style.right = 'auto';
+                videoEl.style.bottom = 'auto';
+            });
+
+            const finish = () => {
+                if (!dragging) return;
+                dragging = false;
+                if (!moved && videoEl.classList.contains('video-pip')) {
+                    swapVideos();
+                }
+            };
+            videoEl.addEventListener('pointerup', finish);
+            videoEl.addEventListener('pointercancel', finish);
+        }
+
+        makeVideoDraggableAndSwappable(localVideo);
+        makeVideoDraggableAndSwappable(remoteVideo);
 
         onAuthStateChanged(auth, async (user) => {
             if (!user) return window.location.href = "connexion.html";
@@ -1663,9 +1873,12 @@
         };
 
         function getMediaConstraints(videoEnabled) {
-            if (!videoEnabled) return { video: false, audio: true };
+            if (!videoEnabled) return { video: false, audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } };
             const isPortrait = window.innerHeight >= window.innerWidth;
-            return { audio: true, video: { facingMode: "user", width: { ideal: isPortrait ? 720 : 1280 }, height: { ideal: isPortrait ? 1280 : 720 }, aspectRatio: { ideal: isPortrait ? 9 / 16 : 16 / 9 } } };
+            return {
+                audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+                video: { facingMode: "user", width: { ideal: isPortrait ? 720 : 1280 }, height: { ideal: isPortrait ? 1280 : 720 }, aspectRatio: { ideal: isPortrait ? 9 / 16 : 16 / 9 } }
+            };
         }
 
         async function acquireCallStream(videoEnabled) {
@@ -1673,12 +1886,30 @@
             catch (_) {
                 if (!videoEnabled) throw _;
                 try { return await navigator.mediaDevices.getUserMedia({ audio: true, video: { facingMode: "user" } }); }
-                catch (__) { isVideoCall = false; toggleCamBtn.classList.add('hidden'); return await navigator.mediaDevices.getUserMedia({ audio: true, video: false }); }
+                catch (__) { isVideoCall = false; toggleCamBtn.classList.add('hidden'); swapVideoBtn.classList.add('hidden'); return await navigator.mediaDevices.getUserMedia({ audio: true, video: false }); }
+            }
+        }
+
+        function attachRemoteStream(stream) {
+            if (isVideoCall) {
+                remoteVideo.srcObject = stream;
+                remoteVideo.muted = false;
+                remoteVideo.volume = 1.0;
+                remoteVideo.classList.remove('hidden');
+                remoteVideo.play().catch(() => {});
+                callProfileBox.classList.add('hidden');
+                updateVideoLayout();
+            } else {
+                remoteAudio.srcObject = stream;
+                remoteAudio.muted = false;
+                remoteAudio.volume = 1.0;
+                remoteAudio.play().catch(() => {});
             }
         }
 
         function clearCallListeners() {
             if (callSignalUnsubscribe) { callSignalUnsubscribe(); callSignalUnsubscribe = null; }
+            if (callPeerStatusUnsubscribe) { callPeerStatusUnsubscribe(); callPeerStatusUnsubscribe = null; }
             if (callerCandUnsub) { callerCandUnsub(); callerCandUnsub = null; }
             if (receiverCandUnsub) { receiverCandUnsub(); receiverCandUnsub = null; }
             if (translationUnsubscribe) { translationUnsubscribe(); translationUnsubscribe = null; }
@@ -1697,47 +1928,74 @@
             if (!activeTarget) return alert("Sélectionnez un contact à appeler.");
             unlockAudioContext();
             isVideoCall = videoEnabled;
+            isLocalMain = true;
             activeCallPeerUid = activeTarget.uid;
             activeCallChannelUid = activeTarget.uid;
             isMicMuted = false; isCamOff = false; lastSpokenKey = ""; lastSentTranscriptKey = "";
             toggleMuteBtn.textContent = "🎤"; toggleMuteBtn.classList.remove('muted');
-            applySpeakerMode(true); toggleCamBtn.classList.toggle('hidden', !isVideoCall);
+            applySpeakerMode(true);
+            toggleCamBtn.classList.toggle('hidden', !isVideoCall);
+            swapVideoBtn.classList.toggle('hidden', !isVideoCall);
             toggleCamBtn.textContent = "📷"; toggleCamBtn.classList.remove('muted');
 
-            const statusSnap = await get(ref(database, `status/${activeTarget.uid}`));
+            const callStatusEl = document.getElementById('callStatusText');
+            const peerStatusRef = ref(database, `status/${activeTarget.uid}`);
+            const statusSnap = await get(peerStatusRef);
+            const isPeerOnline = statusSnap.exists() && statusSnap.val().state === "online";
+
             callOverlay.classList.remove('hidden'); acceptCallBtn.classList.add('hidden');
-            document.getElementById('callStatusText').textContent = (statusSnap.exists() && statusSnap.val().state === "online") ? "Ça sonne... (En ligne)" : "Ça sonne... (Hors ligne)";
+            callStatusEl.textContent = isPeerOnline ? "En direct • Appel en cours..." : "Appel...";
             startLoveRingtone();
 
             try {
                 localStream = await acquireCallStream(isVideoCall);
                 if (isVideoCall && localStream.getVideoTracks().length) {
-                    localVideo.srcObject = localStream; localVideo.classList.remove('hidden'); localVideo.play().catch(() => {});
+                    localVideo.srcObject = localStream;
+                    localVideo.classList.remove('hidden');
+                    localVideo.play().catch(() => {});
+                    updateVideoLayout();
                 }
             } catch (err) { alert("Impossible d'accéder à la caméra ou au micro."); endCall(); return; }
 
             clearCallListeners();
+
+            // Mise à jour en direct du statut pendant la sonnerie
+            const pCb = onValue(peerStatusRef, (snap) => {
+                if (remoteDescriptionReady || !peerConnection) return;
+                const onlineNow = snap.exists() && snap.val().state === "online";
+                callStatusEl.textContent = onlineNow ? "En direct • Appel en cours..." : "Appel...";
+            });
+            callPeerStatusUnsubscribe = () => off(peerStatusRef, "value", pCb);
+
             peerConnection = new RTCPeerConnection(rtcConfig);
             localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
 
             peerConnection.ontrack = (event) => {
                 stopLoveRingtone();
-                const remoteStream = event.streams[0];
-                if (isVideoCall) { remoteVideo.srcObject = remoteStream; callProfileBox.classList.add('hidden'); remoteVideo.classList.remove('hidden'); remoteVideo.play().catch(() => {}); }
-                else { remoteAudio.srcObject = remoteStream; remoteAudio.play().catch(() => {}); }
-                document.getElementById('callStatusText').textContent = "Connecté";
+                if (callPeerStatusUnsubscribe) { callPeerStatusUnsubscribe(); callPeerStatusUnsubscribe = null; }
+                attachRemoteStream(event.streams[0]);
+                callStatusEl.textContent = "Connecté";
                 if (!callTimerInterval) startCallTimer();
             };
 
             peerConnection.onicecandidate = (event) => {
-                if (event.candidate && activeCallPeerUid) push(ref(database, `calls/${activeCallPeerUid}/callerCandidates`), event.candidate.toJSON()).catch(() => {});
+                if (event.candidate && activeCallChannelUid) {
+                    push(ref(database, `calls/${activeCallChannelUid}/callerCandidates`), event.candidate.toJSON()).catch(() => {});
+                }
             };
 
-            const callRef = ref(database, `calls/${activeCallPeerUid}`);
+            const callRef = ref(database, `calls/${activeCallChannelUid}`);
             currentCallRef = callRef;
+            await remove(ref(database, `calls/${activeCallChannelUid}`)).catch(() => {});
+
             const offer = await peerConnection.createOffer();
             await peerConnection.setLocalDescription(offer);
-            await set(callRef, { callerUid: currentUser.uid, type: isVideoCall ? 'video' : 'audio', song: selectedSong, offer: { type: offer.type, sdp: offer.sdp } });
+            await set(callRef, {
+                callerUid: currentUser.uid,
+                type: isVideoCall ? 'video' : 'audio',
+                song: selectedSong,
+                offer: { type: offer.type, sdp: offer.sdp }
+            });
 
             const sigCb = onValue(callRef, async (snap) => {
                 if (snap.exists()) {
@@ -1745,15 +2003,16 @@
                     if (data.ended) return peerConnection && endCall(false);
                     if (data.answer && peerConnection && !peerConnection.currentRemoteDescription) {
                         stopLoveRingtone();
+                        if (callPeerStatusUnsubscribe) { callPeerStatusUnsubscribe(); callPeerStatusUnsubscribe = null; }
                         await peerConnection.setRemoteDescription(new RTCSessionDescription(data.answer));
                         remoteDescriptionReady = true; await flushPendingIce();
-                        document.getElementById('callStatusText').textContent = "Connecté"; startCallTimer();
+                        callStatusEl.textContent = "Connecté"; startCallTimer();
                     }
                 } else if (peerConnection) endCall(false);
             });
             callSignalUnsubscribe = () => off(callRef, "value", sigCb);
 
-            const rCandRef = ref(database, `calls/${activeCallPeerUid}/receiverCandidates`);
+            const rCandRef = ref(database, `calls/${activeCallChannelUid}/receiverCandidates`);
             const rCb = onValue(rCandRef, (snap) => {
                 if (snap.exists() && peerConnection) snap.forEach((childSnap) => {
                     const c = childSnap.val(), k = c.candidate || childSnap.key;
@@ -1764,7 +2023,6 @@
             receiverCandUnsub = () => off(rCandRef, "value", rCb);
 
             subscribeLiveTranslation(activeCallChannelUid);
-            if (translationEnabled) startSpeechRecognition();
         }
 
         function listenIncomingCalls() {
@@ -1782,10 +2040,15 @@
                     document.querySelectorAll('.ringtone-chip').forEach(c => c.classList.toggle('active', c.dataset.song === selectedSong));
                 }
 
-                currentCallRef = myCallRef; activeCallChannelUid = currentUser.uid; activeCallPeerUid = callData.callerUid;
-                isVideoCall = callData.type === 'video'; toggleCamBtn.classList.toggle('hidden', !isVideoCall);
+                currentCallRef = myCallRef;
+                activeCallChannelUid = currentUser.uid;
+                activeCallPeerUid = callData.callerUid;
+                isVideoCall = callData.type === 'video';
+                isLocalMain = true;
+                toggleCamBtn.classList.toggle('hidden', !isVideoCall);
+                swapVideoBtn.classList.toggle('hidden', !isVideoCall);
                 callOverlay.classList.remove('hidden'); acceptCallBtn.classList.remove('hidden');
-                document.getElementById('callStatusText').textContent = isVideoCall ? "Appel vidéo entrant... 💖" : "Appel audio entrant... 💖";
+                document.getElementById('callStatusText').textContent = isVideoCall ? "Appel vidéo entrant... 🎥" : "Appel audio entrant... 📞";
                 startLoveRingtone();
 
                 try {
@@ -1799,11 +2062,18 @@
             incomingCallUnsubscribe = () => off(myCallRef, "value", cb);
         }
 
-        acceptCallBtn.onclick = () => { unlockAudioContext(); stopLoveRingtone(); if (pendingIncomingCallData) answerCall(pendingIncomingCallData); };
+        acceptCallBtn.onclick = () => {
+            unlockAudioContext();
+            stopLoveRingtone();
+            remoteAudio.muted = false;
+            remoteVideo.muted = false;
+            if (pendingIncomingCallData) answerCall(pendingIncomingCallData);
+        };
 
         async function answerCall(callData) {
             stopLoveRingtone(); acceptCallBtn.classList.add('hidden');
-            activeCallChannelUid = currentUser.uid; activeCallPeerUid = callData.callerUid;
+            activeCallChannelUid = currentUser.uid;
+            activeCallPeerUid = callData.callerUid;
             isMicMuted = false; isCamOff = false; lastSpokenKey = ""; lastSentTranscriptKey = "";
             toggleMuteBtn.textContent = "🎤"; toggleMuteBtn.classList.remove('muted');
             applySpeakerMode(true); toggleCamBtn.textContent = "📷"; toggleCamBtn.classList.remove('muted');
@@ -1812,7 +2082,10 @@
             try {
                 localStream = await acquireCallStream(isVideoCall);
                 if (isVideoCall && localStream.getVideoTracks().length) {
-                    localVideo.srcObject = localStream; localVideo.classList.remove('hidden'); localVideo.play().catch(() => {});
+                    localVideo.srcObject = localStream;
+                    localVideo.classList.remove('hidden');
+                    localVideo.play().catch(() => {});
+                    updateVideoLayout();
                 }
             } catch (err) { alert("Erreur d'accès aux périphériques (caméra/micro)."); endCall(); return; }
 
@@ -1821,15 +2094,15 @@
             localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
 
             peerConnection.ontrack = (event) => {
-                const remoteStream = event.streams[0];
-                if (isVideoCall) { remoteVideo.srcObject = remoteStream; callProfileBox.classList.add('hidden'); remoteVideo.classList.remove('hidden'); remoteVideo.play().catch(() => {}); }
-                else { remoteAudio.srcObject = remoteStream; remoteAudio.play().catch(() => {}); }
+                attachRemoteStream(event.streams[0]);
                 document.getElementById('callStatusText').textContent = "Connecté";
                 if (!callTimerInterval) startCallTimer();
             };
 
             peerConnection.onicecandidate = (event) => {
-                if (event.candidate) push(ref(database, `calls/${callData.callerUid}/receiverCandidates`), event.candidate.toJSON()).catch(() => {});
+                if (event.candidate && activeCallChannelUid) {
+                    push(ref(database, `calls/${activeCallChannelUid}/receiverCandidates`), event.candidate.toJSON()).catch(() => {});
+                }
             };
 
             await peerConnection.setRemoteDescription(new RTCSessionDescription(callData.offer));
@@ -1841,7 +2114,7 @@
 
             document.getElementById('callStatusText').textContent = "Connecté"; startCallTimer();
 
-            const cCandRef = ref(database, `calls/${currentUser.uid}/callerCandidates`);
+            const cCandRef = ref(database, `calls/${activeCallChannelUid}/callerCandidates`);
             const cCb = onValue(cCandRef, (snap) => {
                 if (snap.exists() && peerConnection) snap.forEach((childSnap) => {
                     const c = childSnap.val(), k = c.candidate || childSnap.key;
@@ -1852,7 +2125,6 @@
             callerCandUnsub = () => off(cCandRef, "value", cCb);
 
             subscribeLiveTranslation(activeCallChannelUid);
-            if (translationEnabled) startSpeechRecognition();
         }
 
         endCallBtn.onclick = () => endCall(true);
@@ -1863,7 +2135,11 @@
             lastSpokenKey = ""; lastSentTranscriptKey = "";
             document.getElementById("toggleTranslateBtn").classList.remove("active");
             document.getElementById("toggleVoiceOverBtn").classList.remove("active");
-            document.getElementById("liveOrigText").textContent = "Traduction d'appel prête (FR / EN / ES / PT).";
+            callTranslationPanel.classList.add("hidden");
+            translationDrawerToggleBtn.classList.remove("active");
+            ringtonePicker.classList.add("hidden");
+            songDrawerToggleBtn.classList.remove("active");
+            document.getElementById("liveOrigText").textContent = "Appel normal par défaut (langue locale). Activez « Activer » si vous voulez traduire.";
             document.getElementById("liveTransText").textContent = "";
 
             if (peerConnection) { peerConnection.close(); peerConnection = null; }
@@ -1878,8 +2154,11 @@
             remoteVideo.classList.add('hidden'); remoteVideo.srcObject = null;
             remoteAudio.srcObject = null;
             localVideo.classList.add('hidden'); localVideo.srcObject = null;
+            resetVideoTilePosition(localVideo); resetVideoTilePosition(remoteVideo);
+            isLocalMain = true;
             callProfileBox.classList.remove('hidden'); acceptCallBtn.classList.add('hidden');
-            toggleCamBtn.classList.add('hidden'); document.getElementById('callStatusText').textContent = "Ça sonne...";
+            toggleCamBtn.classList.add('hidden'); swapVideoBtn.classList.add('hidden');
+            document.getElementById('callStatusText').textContent = "Appel...";
         }
     </script>
 </body>
